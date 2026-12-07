@@ -218,6 +218,28 @@ nav .sndt{flex:0 0 auto;min-width:46px;padding:4px 8px;font-size:20px;border-col
 #ap .sboard{width:min(100%,var(--fitH,560px));margin:0 auto}
 @media(max-width:600px){#arow .opts{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#arow .opts button{min-height:42px;padding:4px 6px}#ap #arow{margin-top:6px;gap:6px}#ap #arow>#bhint,#ap #arow>#chint{min-height:40px;padding:4px 10px;font-size:14px}
  .cit-info{font-size:13px;gap:2px 8px;margin-top:4px}.cit-info span{padding:2px 8px}#ap .amsg{min-height:20px;font-size:14px;margin-top:4px}}
+/* tablet genişliği: sekmeler numarasız ve eşit genişlikte, rozet köşede; menü taşmaz */
+@media(min-width:601px) and (max-width:900px){nav .wrap{gap:4px;padding:8px 10px}nav button[role=tab]{flex:1 1 0;min-width:0;padding:6px 4px;font-size:15px;white-space:nowrap;position:relative}nav .tn{display:none}nav .ti{margin-right:3px}nav .wbadge{position:absolute;top:-2px;right:-2px;font-size:11px;padding:0 5px;margin:0;line-height:1.5}}
+.okulbar{background:var(--card);border-bottom:2px solid var(--line);padding:6px max(4vw,14px)}.okulbar a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 14px;border-radius:99px;font-weight:800;font-size:15px;color:var(--ink);text-decoration:none;border:2px solid var(--line);background:var(--bg)}.okulbar a:hover,.okulbar a:focus-visible{border-color:var(--blue);outline:3px solid var(--blue);outline-offset:2px}
+.kbinfo{font-size:15px;background:light-dark(#eef4ff,#1d2744);border-radius:12px;padding:6px 10px;margin:8px 0}
+.st-sep .bsk:focus-visible,[role=button]:focus-visible{outline:4px solid #1c7ed6;outline-offset:3px}
+/* telefon yan çevrilince: soru solda, oyun alanı sağda; oyun sırasında menü sabit kalmaz */
+@media(max-height:500px) and (orientation:landscape){
+ body:has(#ap:not([hidden]):not([data-intro="1"])) nav{position:static}
+ #ap:not([data-intro="1"]){display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.35fr);grid-template-areas:"h h" "u s" "q s" "m s" "r s";grid-template-rows:auto auto auto auto 1fr;column-gap:12px;align-content:start;scroll-margin-top:4px;padding:6px 10px 8px}
+ #ap .ahead{grid-area:h}#ap .ahead h3{font-size:17px}#ap .ahead button{min-height:36px;padding:4px 10px;font-size:14px}
+ #ap .hud{grid-area:u;margin:2px 0;gap:2px 10px;font-size:14px}#ap .hearts{font-size:17px}
+ #ap .aq{grid-area:q}#ap .aq .tgt{padding:6px 10px;margin:4px 0;gap:8px}#ap .aq .tgt .fig{max-height:80px;max-width:100%}#ap .aq .tgt .qt{font-size:16px}
+ #ap:has(.st-snk) #aq{position:static}
+ #ap #astage{grid-area:s;align-self:start;min-width:0}#ap .stage{margin-top:2px}
+ #ap .amsg{grid-area:m;min-height:20px;font-size:14px;margin-top:4px}
+ #ap #arow{grid-area:r;align-self:start;margin-top:6px;gap:6px}#arow .opts{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#arow .opts button{min-height:42px;padding:4px 6px}
+ #astage:has(.st-snk){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+ #ap .mctl{margin-top:4px}#ap .pad{margin-top:4px}
+ #ap:not([data-intro="1"]):has(#astage>.qzh){display:block}
+ #astage:has(>.qzh){columns:2;column-gap:14px}#astage:has(>.qzh)>*{break-inside:avoid}
+ #astage>.qzh{column-span:all}#astage>.qzh~svg,#astage>.qzh~.fig{display:block;max-width:100%;max-height:190px;margin:0 auto}
+ #astage>.qzh~.opts{break-before:column;-webkit-column-break-before:always;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:0}#astage>.qzh~.row{margin-top:4px}}
 /* ===== Gezinme 2 (ortak): kısa başlık, konu çipleri, Karnem sekmeleri ===== */
 .kchips{position:sticky;top:var(--navH,68px);z-index:4;display:flex;gap:6px;overflow-x:auto;padding:8px 2px;margin:0 0 10px;background:var(--bg);scrollbar-width:none}
 .kchips::-webkit-scrollbar{display:none}
@@ -302,6 +324,8 @@ body.kbd:has(#ap:not([hidden]):not([style*="none"])) #kbdh{display:block}
 </style>
 </head>
 <body>
+<div class="okulbar" id="okulbar" hidden><a href="./">🏫 Okul ana sayfası</a></div>
+<script>if(/\/(harita|olcu)\.html$/i.test(location.pathname))document.getElementById("okulbar").hidden=false</script>
 <header class="band"><div class="wrap">
   <div>
     <h1>Juju'nun Ölçü Atölyesi</h1>
@@ -703,9 +727,21 @@ function drawPick(){const card=id=>{const g=GAMES[id],r=rec(id);return `<button 
   const soon=[];
   $("#apick").innerHTML=L.join("")+soon.map(([i,a])=>`<div class="acard soon" style="--ac:var(--line)"><span class="ai">${i}</span><span class="at"><b>${a}</b><span class="ad">Yakında geliyor…</span></span></div>`).join("")}
 $("#apick").onclick=$("#hzpick").onclick=e=>{const b=e.target.closest("[data-g]");if(b)openGame(b.dataset.g)};
+const KEYS={balon:"Oyun başlayınca her balonun köşesinde sarı bir numara belirir; o numaranın tuşuna basınca balon patlar.",
+ meteor:"⬅️ ➡️ oklarıyla gemiyi sür, <b>Boşluk</b> tuşuyla ateş et.",
+ yilan:"Ok tuşları (ya da W A S D) yılanı döndürür, <b>P</b> duraklatır.",
+ cit:"⬆️ ➡️ çiti büyütür, ⬇️ ⬅️ küçültür; <b>Enter</b> kontrol eder.",
+ kosu:"⬅️ ➡️ oklarıyla şerit değiştir.",
+ sepet:"⬅️ ya da <b>1</b>: ÇEVRE sepeti, ➡️ ya da <b>2</b>: ALAN sepeti. Sepetlere <b>Tab</b> ile gelip <b>Enter</b>'a da basabilirsin.",
+ atis:"Her hedefin köşesinde sarı bir numara belirir; o numaranın tuşuna basınca hedef vurulur.",
+ karinca:"Rakam tuşları (1, 2, 3, 4) cevabı seçer.",
+ ninja:"Oklarla kesme çizgisini seç, <b>Enter</b> ya da <b>Boşluk</b> keser; meyvelerdeki sarı numaraya basınca meyveyi toplarsın.",
+ savas:"Oklarla yerleştireceğin yeri seç, <b>Enter</b> ya da <b>Boşluk</b> ile yerleştir.",
+ kabarcik:"Kabarcıklarda sarı numaralar belirir: önce karenin numarasına, sonra cevabın numarasına bas.",
+ bahce:"Rakam tuşları (1, 2, 3, 4) cevabı seçer."};
 function openGame(id){closeGame();const g=GAMES[id];CUR={id,g};$("#apick").hidden=true;$("#hzwrap").hidden=true;$("#oyuntxt").hidden=true;$("#ap").hidden=false;$("#at").textContent=g.icon+" "+g.ad;
   $("#ahud").innerHTML="";$("#astage").innerHTML="";amsg("");
-  $("#aq").innerHTML=`<div class="intro">${dBtn("oyun-"+id,"Oyunu dinle")}${g.intro}<p class="muted">🏆 Rekorun: ${rec(id).best}</p></div>`;
+  $("#aq").innerHTML=`<div class="intro">${dBtn("oyun-"+id,"Oyunu dinle")}${g.intro}<p class="kbinfo">⌨️ <b>Klavyeyle:</b> ${KEYS[id]||"Rakam tuşları (1, 2, 3, 4) şıkları seçer."} <b>Enter</b> başlatır ve devam ettirir, <b>Esc</b> oyundan çıkar.</p><p class="muted">🏆 Rekorun: ${rec(id).best}</p></div>`;
   $("#arow").innerHTML=`<span></span><button class="big" id="ago">Başla ${g.icon}</button>`;$("#ago").onclick=()=>{amsg("");startFit(g)};$("#ap").scrollIntoView({block:"start"})}
 function closeGame(){if(CUR&&CUR.g.stop)CUR.g.stop();CUR=null;$$(".epop").forEach(x=>x.remove());if($("#ap")){$("#ap").hidden=true;$("#apick").hidden=false;$("#hzwrap").hidden=false;$("#oyuntxt").hidden=false}}
 $("#aback").onclick=()=>{closeGame();FX.stop();drawPick();$("#apick").scrollIntoView({block:"start"})};
@@ -903,7 +939,7 @@ GAMES.cit={ad:"Çit Ustası",icon:"🐑",ac:"#F6A04D",kisa:"Köşeyi sürükle, 
    else{const want=Math.max(1,px);w=T.dv.filter(d=>d<=GW&&T.A/d<=GH).reduce((a,b)=>Math.abs(b-want)<Math.abs(a-want)?b:a);h=T.A/w}
    if(w!==st.w||h!==st.h){st.w=w;st.h=h;FX.tick();this.upd()}},
  check(){const st=this.st,T=st.T,{w,h}=st;let ok=false;if(T.m==="P")ok=T.want?w*h===T.want:w*h===T.max;else ok=2*(w+h)===T.min;
-   if(ok){st.got++;st.score+=15;logK(T.k,true);FX.ok();amsg("✔️ "+T.exp,"g");toast("🐑🐑 Mee! Koyunlar çok mutlu!");if(st.got>=st.need)return this.win();setTimeout(()=>this.task(),1200)}
+   if(ok){st.got++;st.score+=15;logK(T.k,true);FX.ok();amsg("✔️ "+T.exp,"g");toast("🐑🐑 Mee! Koyunlar çok mutlu!");if(st.got>=st.need)return this.win();setTimeout(()=>{if(st.run&&st===this.st)this.task()},1200)}
    else{st.wrong++;logK(T.k,false);logW(T.k,T.txt.replace(/<[^>]+>/g,"")+` (Kurduğun: ${w}×${h}) `+(T.m==="P"?"Doğru ağılın alanı kaç birim kare olmalı?":"Doğru ağılın çevresi (çit) kaç birim olmalı?"),T.exp,T.m==="P"?(T.want||T.max):T.min);FX.lose(true);
      amsg(T.m==="P"?(T.want?`✖️ Bu ağıla ${w*h} koyun sığıyor, ${T.want} lazım. Köşeyi biraz daha oynat.`:`✖️ ${w*h} koyun sığdı ama daha fazlası mümkün! İpucu: kenarları birbirine yaklaştır.`):`✖️ Bu ağıl ${2*(w+h)} m tel istiyor; daha azıyla yapılabilir. İpucu: kareye yaklaştır.`,"r");this.lose()}},
  lose(){const st=this.st;st.lives--;hudStd(st,st.need);if(st.lives<=0){this.stop();overGame(st,"cit")}},
@@ -966,12 +1002,13 @@ GAMES.sepet={ad:"Doğru Sepete",icon:"🧺",ac:"#4FB477",kisa:"Bu iş etrafını
   <li>1. seviye günlük işler, 2. seviye birimler, gösterimler ve formüller, 3. seviye problem soruları.</li></ul>`,
  start(){this.stop();this.st={lv:1,lives:3,got:0,need:8,score:0,wrong:0,run:true};this.level(1)},
  level(lv){const st=this.st;Object.assign(st,{lv,lives:3,got:0,wrong:0,run:true,bag:sh(SEP[lv-1]),it:null});
-   $("#astage").innerHTML=`<div class="stage st-sep" id="stg"><div class="bsk l" id="bkP">🧺<b>📏 ÇEVRE</b><small>etrafını dolaşmak</small></div><div class="bsk r" id="bkA">🧺<b>🟩 ALAN</b><small>içini kaplamak</small></div><div class="mid"></div></div>`;$("#arow").innerHTML="";amsg("");
+   $("#astage").innerHTML=`<div class="stage st-sep" id="stg"><div class="bsk l" id="bkP" role="button" tabindex="0" aria-label="Çevre sepeti (1)">🧺<b>📏 ÇEVRE</b><small>etrafını dolaşmak</small></div><div class="bsk r" id="bkA" role="button" tabindex="0" aria-label="Alan sepeti (2)">🧺<b>🟩 ALAN</b><small>içini kaplamak</small></div><div class="mid"></div></div>`;$("#arow").innerHTML="";amsg("");
    $("#aq").innerHTML=`<div class="tgt"><div class="qt" style="max-width:none">${SEPQ[lv-1]}</div></div>`;hudStd(st,st.need);
    const stg=$("#stg");$("#bkP").onclick=()=>this.aim(0);$("#bkA").onclick=()=>this.aim(1);
+   [["#bkP",0],["#bkA",1]].forEach(([s,k])=>$(s).onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();e.stopPropagation();this.aim(k)}});
    let drag=false;stg.addEventListener("pointerdown",e=>{if(e.target.closest(".card"))drag=true});stg.addEventListener("pointermove",e=>{if(!drag||!st.it)return;const r=stg.getBoundingClientRect();st.it.tx=null;st.it.x=Math.max(60,Math.min(r.width-60,e.clientX-r.left))});
    addEventListener("pointerup",this.pu=()=>drag=false);
-   removeEventListener("keydown",this.kd);this.kd=e=>{if(!CUR||CUR.id!=="sepet"||!st.it)return;if(e.key==="ArrowLeft"){this.aim(0);e.preventDefault()}if(e.key==="ArrowRight"){this.aim(1);e.preventDefault()}};addEventListener("keydown",this.kd);
+   removeEventListener("keydown",this.kd);this.kd=e=>{if(!CUR||CUR.id!=="sepet"||!st.it)return;if(e.key==="ArrowLeft"||e.key==="1"){this.aim(0);e.preventDefault()}if(e.key==="ArrowRight"||e.key==="2"){this.aim(1);e.preventDefault()}};addEventListener("keydown",this.kd);
    st.last=performance.now();cancelAnimationFrame(st.raf);const loop=t=>{if(!st.run)return;this.tick(t);st.raf=requestAnimationFrame(loop)};st.raf=requestAnimationFrame(loop);setTimeout(()=>this.drop(),500)},
  aim(side){const st=this.st,stg=$("#stg");if(!st.it||!stg)return;st.it.tx=side?stg.clientWidth*.75:stg.clientWidth*.25;st.it.go=true;$("#bkP").classList.toggle("on",!side);$("#bkA").classList.toggle("on",!!side);FX.tick()},
  drop(){const st=this.st,stg=$("#stg");if(!st.run||!stg)return;if(!st.bag.length)st.bag=sh(SEP[st.lv-1]);const [t,c,why]=st.bag.pop();const el=document.createElement("div");el.className="card";el.innerHTML=t;stg.appendChild(el);
@@ -1156,7 +1193,7 @@ GAMES.ninja={ad:"Şekil Ninja",icon:"🔪",ac:"#E8414E",kisa:"Şekli kılıçla 
      st.fr.forEach(f=>{if(f.t>0){f.t-=dt;return}f.vy+=g*dt;f.x+=f.vx*dt;f.y+=f.vy*dt;if(f.y>H+60&&f.vy>0){f.y=H+40;f.vy=-(H*1.25+ri(0,60));f.x=ri(40,W-40)}f.el.style.left=f.x+"px";f.el.style.top=f.y+"px"});st.raf=requestAnimationFrame(loop)};st.raf=requestAnimationFrame(loop)},
  slice(el){const st=this.st,f=st.fr.find(x=>x.el===el);if(!f||f.dead)return;const P=st.qt==="P",area=P?perim(st.cells):st.cells.length,stg=$("#stg");const ex=P?`Şeklin dış kenarlarını tek tek say: çevre ${area} birim. (İçerideki kesik çizgiler çevreye katılmaz.)`:`Parçaların alanlarını topla: ${st.pieces.map(p=>{const[w,h]=dimOf(p);return w*h}).join(" + ")} = ${area} birim kare.`;
    if(f.v===area){f.dead=1;el.classList.add("cut");FX.pop();FX.ok();st.got++;st.score+=15;logK("birlesik",true);floatTxt(stg,f.x,f.y,"+15","g");amsg("✔️ "+ex,"g");st.phase="done";cancelAnimationFrame(st.raf);hudStd(st,st.need);
-     setTimeout(()=>{st.fr.forEach(x=>x.el.remove());if(st.got>=st.need){this.stop();return lvlDone(st,"ninja",st.lv,()=>this.level(st.lv+1))}this.round()},1300)}
+     setTimeout(()=>{st.fr.forEach(x=>x.el.remove());if(!st.run||st!==this.st)return;if(st.got>=st.need){this.stop();return lvlDone(st,"ninja",st.lv,()=>this.level(st.lv+1))}this.round()},1300)}
    else{el.classList.add("bad");setTimeout(()=>el.classList.remove("bad"),300);st.wrong++;st.lives--;logK("birlesik",false);logW("birlesik",P?"Bu birleşik şeklin çevresi kaç birim?":"Bu birleşik şeklin alanı kaç birim kare?",ex,area,undefined,figCells(st.cells,{max:180}));FX.lose(true);amsg(`✖️ ${f.v} değil. ${ex}`,"r");hudStd(st,st.need);if(st.lives<=0){this.stop();overGame(st,"ninja")}}},
  stop(){const st=this.st;if(st){st.run=false;cancelAnimationFrame(st.raf)}}};
 
@@ -1185,7 +1222,7 @@ GAMES.savas={ad:"Alan Savaşı",icon:"🎲",ac:"#2B3A8C",kisa:"Robot'la sırayla
    if(e.key==="Enter"||e.key===" "){if(document.activeElement!==document.body&&document.activeElement)return;e.preventDefault();if(st.can)this.place(st.cur,1);else{const r=$("#sroll");if(r&&!r.disabled)r.click()}}},
  cursor(){const st=this.st;$$("#sbd i.cur").forEach(x=>x.classList.remove("cur"));const c=$("#sbd").children[st.cur];if(c)c.classList.add("cur");this.preview(st.cur)},
  fits(i,w,h,b){const N=this.N,x=i%N,y=Math.floor(i/N);if(x+w>N||y+h>N)return false;for(let dx=0;dx<w;dx++)for(let dy=0;dy<h;dy++)if(b[(y+dy)*N+x+dx])return false;return true},
- roll(){const st=this.st;if(st.dice&&st.can)return;$("#sroll").disabled=true;$("#dwho").textContent="🧒 Sen zar atıyorsun…";$("#dnum").textContent="";let n=0;const tm=setInterval(()=>{$("#dice").textContent=`⚀⚁⚂⚃⚄⚅`[ri(0,5)]+" "+`⚀⚁⚂⚃⚄⚅`[ri(0,5)];if(++n>8){clearInterval(tm);st.dice=[ri(1,6),ri(1,6)];FX.tick();this.ask()}},70)},
+ roll(){const st=this.st;if(st.dice&&st.can)return;$("#sroll").disabled=true;$("#dwho").textContent="🧒 Sen zar atıyorsun…";$("#dnum").textContent="";let n=0;const tm=setInterval(()=>{if(!st.run||st!==this.st||!$("#dice")){clearInterval(tm);return}$("#dice").textContent=`⚀⚁⚂⚃⚄⚅`[ri(0,5)]+" "+`⚀⚁⚂⚃⚄⚅`[ri(0,5)];if(++n>8){clearInterval(tm);st.dice=[ri(1,6),ri(1,6)];FX.tick();this.ask()}},70)},
  ask(){const st=this.st,[a,b]=st.dice;$("#dice").textContent=`⚀⚁⚂⚃⚄⚅`[a-1]+" "+`⚀⚁⚂⚃⚄⚅`[b-1];$("#dwho").textContent="🧒 Senin zarların";$("#dnum").innerHTML=`<b>${a}</b> ve <b>${b}</b> → ${a} × ${b}\x27lik dikdörtgen`;const per=st.lv>=2&&Math.random()<.5,ans=per?2*(a+b):a*b;
    const opts=sh([ans].concat(distr(ans,per?[a*b,a+b]:[2*(a+b),a+b],3)));$("#squiz").innerHTML=`<p class="sq">Zarlar <b>${a}</b> ve <b>${b}</b>: ${a}×${b}'lik dikdörtgenin <b>${per?"çevresi":"alanı"}</b> kaç?</p><div class="opts">${opts.map(v=>`<button data-v="${v}">${v}</button>`).join("")}</div>`;
    $$("#squiz [data-v]").forEach(btn=>btn.onclick=()=>{const ok=+btn.dataset.v===ans;$$("#squiz [data-v]").forEach(x=>x.disabled=true);
@@ -1203,7 +1240,7 @@ GAMES.savas={ad:"Alan Savaşı",icon:"🎲",ac:"#2B3A8C",kisa:"Robot'la sırayla
  botTurn(){const st=this.st;if(!st.run)return;const a=ri(1,6),b=ri(1,6),N=this.N,F=`⚀⚁⚂⚃⚄⚅`;let best=null;
    for(const[w,h]of[[a,b],[b,a]])for(let i=0;i<N*N;i++)if(this.fits(i,w,h,st.board)){const sc=st.lv>=3?-(i%N+Math.floor(i/N)):Math.random();if(!best||sc>best.sc)best={i,w,h,sc}}
    $("#aq").innerHTML=`<div class="tgt"><div class="qt">🤖 Şimdi <b>Robot Bilgin</b>'in sırası. Robot zar atıyor, izle!</div></div>`;$("#dwho").textContent="🤖 Robot zar atıyor…";$("#dnum").textContent="";$("#sroll").disabled=true;
-   let n=0;const tm=setInterval(()=>{if(!st.run){clearInterval(tm);return}$("#dice").textContent=F[ri(0,5)]+" "+F[ri(0,5)];if(++n>10){clearInterval(tm);FX.tick();
+   let n=0;const tm=setInterval(()=>{if(!st.run||st!==this.st||!$("#dice")){clearInterval(tm);return}$("#dice").textContent=F[ri(0,5)]+" "+F[ri(0,5)];if(++n>10){clearInterval(tm);FX.tick();
      $("#dice").textContent=F[a-1]+" "+F[b-1];$("#dwho").textContent="🤖 Robot'un zarları";$("#dnum").innerHTML=`<b>${a}</b> ve <b>${b}</b> → ${a} × ${b} = <b>${a*b} kare</b>`;
      setTimeout(()=>{if(!st.run)return;if(best){this.botDims=[best.w,best.h];this.place(best.i,2);amsg(`🤖 Robot ${a} ve ${b} attı: ${a} × ${b} = ${a*b} kare aldı (mavi).`,"")}else amsg(`🤖 Robot ${a} ve ${b} attı ama ${a} × ${b}'lik dikdörtgen tahtaya sığmadı!`,"");
        setTimeout(()=>{if(!st.run)return;st.turn++;st.dice=null;this.hud();if(st.turn>=st.rounds)return this.end();$("#sroll").disabled=false;$("#dwho").textContent="🧒 Senin sıran";$("#dice").textContent="🎲 🎲";$("#dnum").textContent="";
@@ -1356,7 +1393,7 @@ const curTab=()=>{const p=document.querySelector(".page.on");return p?p.id:""};
 function leaveGame(){closeGame();FX.stop();drawPick();$("#apick").scrollIntoView({block:"start"})}
 function goTab(t){if(CUR){closeGame();FX.stop()}if(t!==curTab()||(history.state&&history.state.g))history.pushState(null,"","#"+t);show(t);scrollTo({top:$("nav").offsetTop,behavior:"smooth"})}
 $$("nav [data-t]").forEach(b=>b.onclick=()=>goTab(b.dataset.t));$$("[data-go]").forEach(b=>b.onclick=()=>goTab(b.dataset.go));
-{const _o=openGame;openGame=function(id){_o(id);{const r=rec(id);r.p=(r.p||0)+1;save()}const s={g:id};(history.state&&history.state.g)?history.replaceState(s,"","#oyunlar"):history.pushState(s,"","#oyunlar");fitSoon()}}
+{const _o=openGame;openGame=function(id){_o(id);const s={g:id};(history.state&&history.state.g)?history.replaceState(s,"","#oyunlar"):history.pushState(s,"","#oyunlar");fitSoon()}}
 $("#aback").onclick=()=>{if(history.state&&history.state.g)history.back();else leaveGame()};
 addEventListener("popstate",()=>{const g=history.state&&history.state.g,t=location.hash.slice(1)||"ogren";if(!g&&CUR)leaveGame();if(t!==curTab())show(t)});
 /* ses düğmesi (efektler + Lyan tezahüratları) */
@@ -1368,12 +1405,14 @@ addEventListener("popstate",()=>{const g=history.state&&history.state.g,t=locati
 const OTH={};
 function fitGame(){const ap=$("#ap"),nav=$("nav"),D=document.documentElement.style;D.setProperty("--navH",nav.offsetHeight+"px");if(!ap||ap.hidden||!CUR)return;
   const stg=ap.querySelector(".stage");if(!stg)return;const med=stg.querySelector(":scope>canvas,:scope>svg,:scope .sboard"),cur=med||stg,ch=cur.getBoundingClientRect().height;if(!ch)return;
+  if(shortL()){const a=$("#astage").getBoundingClientRect(),other=a.bottom-ap.getBoundingClientRect().top-ch;setFit(other,!!med);return}
   const ab=$("#arow"),btm=ab&&ab.querySelector("button")&&ab.getClientRects().length?ab.getBoundingClientRect().bottom:$("#astage").getBoundingClientRect().bottom,other=btm-ap.getBoundingClientRect().top-ch;OTH[CUR.id]=other;setFit(other,!!med)}
-function setFit(other,med){const D=document.documentElement.style,v=Math.round(Math.max(med?170:230,innerHeight-$("nav").offsetHeight-other-10)),old=parseFloat(D.getPropertyValue("--fitH"))||9999;if(v<old-2||v>old+20)D.setProperty("--fitH",v+"px")}
+function shortL(){return matchMedia("(max-height:500px) and (orientation:landscape)").matches}
+function setFit(other,med){const D=document.documentElement.style,v=Math.round(Math.max(med?170:230,innerHeight-(shortL()?0:$("nav").offsetHeight)-other-10)),old=parseFloat(D.getPropertyValue("--fitH"))||9999;if(v<old-2||v>old+20)D.setProperty("--fitH",v+"px")}
 let fitT;function fitSoon(){clearTimeout(fitT);fitT=setTimeout(fitGame,80)}
 addEventListener("resize",fitSoon);try{new ResizeObserver(fitSoon).observe($("#ap"))}catch(e){}
 /* Başla: önce bilinen ölçüyle sığdır, oyunu kur, hemen ölç, paneli menünün altına kaydır */
-function startFit(g,n){if(CUR&&OTH[CUR.id])setFit(OTH[CUR.id],false);if(n>1&&typeof g.level==="function"){const L=g.level;g.level=function(){g.level=L;return L.call(g,n)}}g.start();fitGame();$("#ap").scrollIntoView({block:"start"})}
+function startFit(g,n){if(CUR){const r=rec(CUR.id);r.p=(r.p||0)+1;save()}if(CUR&&OTH[CUR.id]&&!shortL())setFit(OTH[CUR.id],false);if(n>1&&typeof g.level==="function"){const L=g.level;g.level=function(){g.level=L;return L.call(g,n)}}g.start();fitGame();$("#ap").scrollIntoView({block:"start"})}
 /* kaldığı seviyeden devam: açılan en yüksek seviye (lv) ve bitirilen seviye sayısı (dn) saklanır */
 {const _l=lvlDone;lvlDone=function(st,id,lv,next){const r=rec(id);r.lv=Math.max(r.lv||1,Math.min(3,lv+1));r.dn=Math.max(r.dn||0,lv);save();return _l(st,id,lv,next)}}
 {const _o=openGame;openGame=function(id){_o(id);const g=GAMES[id],r=rec(id);if(g.hz||typeof g.level!=="function"||(r.lv||1)<2)return;
