@@ -296,7 +296,22 @@ nav .sndt{flex:0 0 auto;min-width:46px;padding:4px 8px;font-size:20px;border-col
  #ap[data-intro="0"]:has(#am svg.map):not(:has(#am.minimap)) .hud{font-size:14px;gap:2px 10px;margin:2px 0}
  #ap[data-intro="0"]:has(#am svg.map):not(:has(#am.minimap)) #am .mapwrap{margin:0}
  #ap[data-intro="0"]:has(#am svg.map):not(:has(#am.minimap)) #actl.stk{position:static;margin:0;padding:0}
- #ap>.row:first-child h3{font-size:17px}#aback,#gback,#ageri,#ggeri{min-height:36px;padding:4px 10px;font-size:14px}}
+ #ap>.row:first-child h3{font-size:17px}#aback,#gback,#ageri,#ggeri{min-height:36px;padding:4px 10px;font-size:14px}
+ /* Sepet oyunu: il kartı ve sepetler solda, ipucu haritası sağda */
+ #ap[data-intro="0"]:has(#spb){display:grid!important;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:repeat(7,auto) 1fr;column-gap:12px;align-content:start;padding:6px 10px 8px}
+ #ap[data-intro="0"]:has(#spb)>*{grid-column:1;min-width:0}
+ #ap[data-intro="0"]:has(#spb)>.row:first-child{grid-column:1/-1;grid-row:1;margin-bottom:2px}
+ #ap[data-intro="0"]:has(#spb)>#amsg{grid-column:2;grid-row:2/4;align-self:start;font-size:13px;margin:0 0 4px}
+ #ap[data-intro="0"]:has(#spb)>#am{grid-column:2;grid-row:4/-1;align-self:start;position:sticky;top:4px}
+ #ap[data-intro="0"]:has(#spb) #am .mapwrap{margin:0}
+ #ap[data-intro="0"]:has(#spb) .hud{font-size:14px;gap:2px 10px;margin:2px 0}
+ #ap[data-intro="0"]:has(#spb) .spq{font-size:14px;line-height:1.3;gap:6px}
+ #ap[data-intro="0"]:has(#spb) .spq button{min-height:32px;padding:2px 8px;font-size:13px}
+ #ap[data-intro="0"]:has(#spb) #actl.stk{position:static;margin:0;padding:0}
+ #ap[data-intro="0"]:has(#spb) .bcard{min-height:44px;font-size:26px;margin:4px 0 6px;padding:4px}
+ #ap[data-intro="0"]:has(#spb) .bask{grid-template-columns:repeat(auto-fit,minmax(68px,1fr));gap:5px}
+ #ap[data-intro="0"]:has(#spb) .bask button{min-height:44px;font-size:13px;padding:2px 3px}
+ #ap[data-intro="0"]:has(#spb) .bask button i{font-size:16px}}
 /* ===== Gezinme 2 (ortak): kısa başlık, konu çipleri, Karnem sekmeleri ===== */
 .kchips{position:sticky;top:var(--navH,68px);z-index:4;display:flex;gap:6px;overflow-x:auto;padding:8px 2px;margin:0 0 10px;background:var(--bg);scrollbar-width:none}
 .kchips::-webkit-scrollbar{display:none}
@@ -948,7 +963,8 @@ function startG(i,go){$("#gbt").style.display="none";G=GL[i];NQ=G[3]?999:G[2]?S.
   /* Zamana karşı: önce açıklama ekranı; süre ancak "Başla"ya basınca çalışır (anlatım dinlenirken süre işlemez) */
   const tz=(G[3]||!G[2])&&!go;["#gm",".hints","#gnext"].forEach(s=>{const e=$("#gp "+s);if(e)e.style.display=tz?"none":""});$("#gpr").parentNode.style.display=tz?"none":"";
   if(tz){$("#gn").textContent="";$("#gsc").textContent="";$("#gfb").className="fb";$("#hb").className="hintbox";
-    $("#gq").innerHTML=!G[3]?`<div class="tzi">🏃 <b>${NQ} soruluk maraton!</b> Bütün konulardan karışık sorular gelecek: bölgeler, iller, yönler, denizler, uç noktalar ve ünlü yerler.<ul><li>Her soruda doğru şıkka ya da haritada doğru yere dokun.</li><li>Süre yok, acele etme; düşünerek cevap ver.</li><li>Zorlanırsan her soruda <b>İpucu 1</b> ve <b>İpucu 2</b> düğmelerini kullanabilirsin.</li><li>Cevaptan sonra kısa bir açıklama çıkar; okuyunca <b>Sıradaki</b> ile devam et.</li><li>Her doğru cevap 1 yıldız kazandırır. Yanlışların Karnem'deki <b>Yanlışlarım</b> listesine eklenir.</li></ul></div>`:`<div class="tzi">⏱️ <b>60 saniyen var!</b> Bütün konulardan karışık sorular gelecek: bölgeler, iller, yönler, denizler ve ünlü yerler.<ul><li>Her soruda doğru şıkka ya da haritada doğru yere dokun.</li><li>Cevap verince hemen yeni soru gelir. Ne kadar çok doğru, o kadar iyi!</li><li>Bu oyunda ipucu yok. Sayaç kırmızıya dönünce son 10 saniyen kaldı, acele et!</li><li>Süre, <b>Başla</b> düğmesine bastığında çalışmaya başlar.</li></ul><span class="muted">🏆 Rekorun: ${S.rec||0} doğru</span></div>`;
+    const kbi=`<p class="kbinfo">⌨️ <b>Klavyeyle:</b> Rakam tuşları (1, 2, 3, 4) şıkları seçer. Haritada yer sorulunca yerin adını yazmaya başla, çıkan kutuda <b>Enter</b>'a bas.${G[3]?"":" İpucu düğmelerine <b>Tab</b> ile gelebilirsin."} <b>Enter</b> başlatır${G[3]?"":" ve sıradaki soruya geçer"}, <b>Esc</b> çıkar.</p>`;
+    $("#gq").innerHTML=!G[3]?`<div class="tzi">🏃 <b>${NQ} soruluk maraton!</b> Bütün konulardan karışık sorular gelecek: bölgeler, iller, yönler, denizler, uç noktalar ve ünlü yerler.<ul><li>Her soruda doğru şıkka ya da haritada doğru yere dokun.</li><li>Süre yok, acele etme; düşünerek cevap ver.</li><li>Zorlanırsan her soruda <b>İpucu 1</b> ve <b>İpucu 2</b> düğmelerini kullanabilirsin.</li><li>Cevaptan sonra kısa bir açıklama çıkar; okuyunca <b>Sıradaki</b> ile devam et.</li><li>Her doğru cevap 1 yıldız kazandırır. Yanlışların Karnem'deki <b>Yanlışlarım</b> listesine eklenir.</li></ul>${kbi}</div>`:`<div class="tzi">⏱️ <b>60 saniyen var!</b> Bütün konulardan karışık sorular gelecek: bölgeler, iller, yönler, denizler ve ünlü yerler.<ul><li>Her soruda doğru şıkka ya da haritada doğru yere dokun.</li><li>Cevap verince hemen yeni soru gelir. Ne kadar çok doğru, o kadar iyi!</li><li>Bu oyunda ipucu yok. Sayaç kırmızıya dönünce son 10 saniyen kaldı, acele et!</li><li>Süre, <b>Başla</b> düğmesine bastığında çalışmaya başlar.</li></ul>${kbi}<span class="muted">🏆 Rekorun: ${S.rec||0} doğru</span></div>`;
     $("#go").innerHTML=`<button class="big" id="tzgo">${G[3]?"Başla ⏱️":"Başla 🏃"}</button>`;$("#tzgo").onclick=()=>{if(typeof VO!=="undefined"&&VO&&!VO.paused)VO.pause();startG(i,1)};$("#gp").scrollIntoView({block:"start"});return}
   if(G[3]){tEnd=Date.now()+60000;timer=setInterval(()=>{const r=Math.max(0,Math.ceil((tEnd-Date.now())/1000));$("#gn").textContent=`Kalan süre: ${r} sn`;bigT($("#gbt"),r,60);$("#gpr").style.width=((60-r)/60*100)+"%";if(r<=0){clearInterval(timer);clearTimeout(nextT);summary()}},250)}
   ask();$("#gp").scrollIntoView({block:"start"})}
