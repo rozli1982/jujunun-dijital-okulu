@@ -1646,7 +1646,7 @@ function tnPick(n,ax,gap,pool){for(let t=0;t<600;t++){const s=sh(pool).slice(0,n
 function tnIntro(){TNq=null;clearA();
   $("#aq").innerHTML="Juju'nun treni yola çıkıyor! 🚂 Haritada parlayan illere <b>istenen sırayla</b> dokun: vagonlar birbirine bağlansın. Bazı turlarda <b>en uçtaki</b> ili, bazen de Türkiye'nin uç noktalarını bulacaksın. Yanlış dokunuş 1 can götürür.";
   introRow("tren","Trene bin 🚂",tnRun)}
-function tnRun(){TNq={lv:1,lives:3,score:0,n:0,over:false};const svg=trMap($("#am"),{tap:i=>tnTap(i)});TNq.svg=svg;requestAnimationFrame(()=>fitLab(svg));
+function tnRun(){TNq={lv:1,lives:3,score:0,n:0,over:false};$("#aq").innerHTML="";const svg=trMap($("#am"),{tap:i=>tnTap(i)});TNq.svg=svg;requestAnimationFrame(()=>fitLab(svg));
   $("#arow").innerHTML=`<span></span><button id="tnx">Oyundan çık</button>`;$("#tnx").onclick=tnIntro;tnRound();$("#ap").scrollIntoView({block:"start"})}
 function tnHud(){$("#ahud").innerHTML=`${hearts(TNq.lives)}<span>🚂 Tur ${TNq.n+1}</span><span>📈 Seviye ${TNq.lv}</span><span>⭐ ${TNq.score} puan</span><span class="muted">🏆 Rekor: ${S.A.tren.best}</span>`}
 function tnClear(){const s=TNq.svg;s.querySelectorAll(".trn,.trnw").forEach(x=>x.remove());cellsOf(s).forEach(c=>c.classList.remove("dim"));mark(s,[])}

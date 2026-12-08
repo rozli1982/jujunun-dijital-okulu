@@ -221,6 +221,7 @@ nav .sndt{flex:0 0 auto;min-width:46px;padding:4px 8px;font-size:20px;border-col
 /* tablet genişliği: sekmeler numarasız ve eşit genişlikte, rozet köşede; menü taşmaz */
 @media(min-width:601px) and (max-width:900px){nav .wrap{gap:4px;padding:8px 10px}nav button[role=tab]{flex:1 1 0;min-width:0;padding:6px 4px;font-size:15px;white-space:nowrap;position:relative}nav .tn{display:none}nav .ti{margin-right:3px}nav .wbadge{position:absolute;top:-2px;right:-2px;font-size:11px;padding:0 5px;margin:0;line-height:1.5}}
 .okulbar{background:var(--card);border-bottom:2px solid var(--line);padding:6px max(4vw,14px)}.okulbar a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 14px;border-radius:99px;font-weight:800;font-size:15px;color:var(--ink);text-decoration:none;border:2px solid var(--line);background:var(--bg)}.okulbar a:hover,.okulbar a:focus-visible{border-color:var(--blue);outline:3px solid var(--blue);outline-offset:2px}
+.igo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px}.igo .big{margin:0}
 .kbinfo{font-size:15px;background:light-dark(#eef4ff,#1d2744);border-radius:12px;padding:6px 10px;margin:8px 0}
 .st-sep .bsk:focus-visible,[role=button]:focus-visible{outline:4px solid #1c7ed6;outline-offset:3px}
 /* telefon yan çevrilince: soru solda, oyun alanı sağda; oyun sırasında menü sabit kalmaz */
@@ -239,7 +240,14 @@ nav .sndt{flex:0 0 auto;min-width:46px;padding:4px 8px;font-size:20px;border-col
  #ap:not([data-intro="1"]):has(#astage>.qzh){display:block}
  #astage:has(>.qzh){columns:2;column-gap:14px}#astage:has(>.qzh)>*{break-inside:avoid}
  #astage>.qzh{column-span:all}#astage>.qzh~svg,#astage>.qzh~.fig{display:block;max-width:100%;max-height:190px;margin:0 auto}
- #astage>.qzh~.opts{break-before:column;-webkit-column-break-before:always;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:0}#astage>.qzh~.row{margin-top:4px}}
+ #astage>.qzh~.opts{break-before:column;-webkit-column-break-before:always;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:0}#astage>.qzh~.row{margin-top:4px}
+ /* Alan Savaşı: tahta solda, zar ve "Zar at" sağda */
+ #ap:not([data-intro="1"]):has(.st-sav){grid-template-columns:minmax(0,.62fr) minmax(0,1.5fr)}
+ #ap .st-sav{padding:6px}#ap .savw{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:8px;align-items:center}
+ #ap .st-sav .sboard{width:min(100%,calc(100vh - 96px))}
+ #ap .st-sav .dice{font-size:40px;line-height:1.1;margin:2px 0}#ap .st-sav .dturn{font-size:15px}#ap .st-sav .row{margin-top:4px}#ap .st-sav #sroll{min-height:44px;padding:6px 14px}
+ #ap .st-sav #squiz .sq{font-size:14px;margin:2px 0 4px}#ap .st-sav #squiz .opts{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0}#ap .st-sav #squiz .opts button{min-height:42px;padding:4px}
+ #ap .st-sav .sside:has(#squiz .opts) .dice,#ap .st-sav .sside:has(#squiz .opts)>.row{display:none}}
 /* ===== Gezinme 2 (ortak): kısa başlık, konu çipleri, Karnem sekmeleri ===== */
 .kchips{position:sticky;top:var(--navH,68px);z-index:4;display:flex;gap:6px;overflow-x:auto;padding:8px 2px;margin:0 0 10px;background:var(--bg);scrollbar-width:none}
 .kchips::-webkit-scrollbar{display:none}
@@ -742,8 +750,8 @@ const KEYS={balon:"Oyun başlayınca her balonun köşesinde sarı bir numara be
  bahce:"Rakam tuşları (1, 2, 3, 4) cevabı seçer."};
 function openGame(id){closeGame();const g=GAMES[id];CUR={id,g};$("#apick").hidden=true;$("#hzwrap").hidden=true;$("#oyuntxt").hidden=true;$("#ap").hidden=false;$("#at").textContent=g.icon+" "+g.ad;
   $("#ahud").innerHTML="";$("#astage").innerHTML="";amsg("");
-  $("#aq").innerHTML=`<div class="intro">${dBtn("oyun-"+id,"Oyunu dinle")}${g.intro}<p class="kbinfo">⌨️ <b>Klavyeyle:</b> ${KEYS[id]||"Rakam tuşları (1, 2, 3, 4) şıkları seçer."} <b>Enter</b> başlatır ve devam ettirir, <b>Esc</b> oyundan çıkar.</p><p class="muted">🏆 Rekorun: ${rec(id).best}</p></div>`;
-  $("#arow").innerHTML=`<span></span><button class="big" id="ago">Başla ${g.icon}</button>`;$("#ago").onclick=()=>{amsg("");startFit(g)};$("#ap").scrollIntoView({block:"start"})}
+  $("#aq").innerHTML=`<div class="intro"><div class="igo">${dBtn("oyun-"+id,"Oyunu dinle")}<button class="big" id="agoT">Başla ${g.icon}</button></div>${g.intro}<p class="kbinfo">⌨️ <b>Klavyeyle:</b> ${KEYS[id]||"Rakam tuşları (1, 2, 3, 4) şıkları seçer."} <b>Enter</b> başlatır ve devam ettirir, <b>Esc</b> oyundan çıkar.</p><p class="muted">🏆 Rekorun: ${rec(id).best}</p></div>`;
+  $("#arow").innerHTML=`<span></span><button class="big" id="ago">Başla ${g.icon}</button>`;$("#ago").onclick=()=>{amsg("");startFit(g)};$("#agoT").onclick=()=>$("#ago").click();$("#ap").scrollIntoView({block:"start"})}
 function closeGame(){if(CUR&&CUR.g.stop)CUR.g.stop();CUR=null;$$(".epop").forEach(x=>x.remove());if($("#ap")){$("#ap").hidden=true;$("#apick").hidden=false;$("#hzwrap").hidden=false;$("#oyuntxt").hidden=false}}
 $("#aback").onclick=()=>{closeGame();FX.stop();drawPick();$("#apick").scrollIntoView({block:"start"})};
 function amsg(t,c){const m=$("#amsg");m.innerHTML=t;m.className="amsg "+(c||"")}
