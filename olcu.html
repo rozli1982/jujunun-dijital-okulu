@@ -268,6 +268,7 @@ body.kbd .kbn{display:flex}
 body.kbd .opts>button::before,body.kbd #go>button::before{content:counter(o);display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:11px;background:#ffd23f;color:#1f2550;font:800 13px Nunito,sans-serif;margin-right:6px;vertical-align:1px}
 #kbdh{display:none;position:fixed;left:50%;bottom:8px;transform:translateX(-50%);z-index:40;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:6px 12px;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.25);max-width:92vw;text-align:center}
 body.kbd:has(#ap:not([hidden]):not([style*="none"])) #kbdh{display:block}
+@media(max-height:500px) and (orientation:landscape){body.kbd #kbdh{display:none!important}}
 #kmap{position:fixed;left:50%;top:30%;transform:translateX(-50%);z-index:60;background:var(--card);color:var(--ink);border:3px solid #ffd23f;border-radius:18px;padding:12px 16px;box-shadow:0 10px 30px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:6px;min-width:min(92vw,380px)}
 /* gelişim raporu (ebeveyn): açıklamalı özet, hep açık öneriler, açılır bölümler */
 .rgen{font-size:17px;font-weight:700;background:var(--bluebg,#e3e8ff);border-radius:14px;padding:10px 14px;margin:8px 0 12px;line-height:1.4}
