@@ -221,13 +221,14 @@ nav .sndt{flex:0 0 auto;min-width:46px;padding:4px 8px;font-size:20px;border-col
  #ap .stage{margin-top:2px}#ap .mctl{margin-top:4px}#ap .mctl button{min-height:44px}
  #astage>.qzh~svg,#astage>.qzh~.fig{max-height:110px}#astage>.qzh~.opts{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}}
 @media(max-height:760px) and (orientation:portrait){#astage>.qzh~svg,#astage>.qzh~.fig{max-height:150px}}
+@media(max-height:600px) and (orientation:portrait){#astage:has(.qzh)>.row{margin-top:6px}#astage #qzh{min-height:38px;padding:4px 10px}#astage #qzf{margin-top:6px;padding:8px 12px}#astage .qzq{margin:4px 0}#astage .prog{margin-bottom:6px}}
 /* yılan: soru oyun alanında, telefonda tek sıra yön düğmeleri */
 .snkq{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(90%,480px);max-height:92%;overflow:hidden;background:rgba(255,255,255,.96);color:#1f2550;border-radius:18px;padding:10px 14px;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.25);pointer-events:none;z-index:2}
 .snkq .qt{font-size:clamp(17px,4.2vw,22px);font-weight:800;line-height:1.3}.snkq .fig{max-height:90px;width:auto}.snkq small{display:block;margin-top:6px;font-weight:800;color:#3f6d2f;font-size:14px}
 #ap:has(.st-snk) #aq{position:sticky;top:var(--navH,68px);z-index:4;background:var(--card)}
 @media(min-width:700px){#astage:has(.st-snk){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}#astage:has(.st-snk) .pad{margin-top:8px}}#ap:has(.st-snk) .aq .tgt .fig{max-height:90px}
 @media(max-width:600px){#ap .pad{grid-template-columns:repeat(5,minmax(0,1fr));width:100%;max-width:360px}#ap .pad span{display:none}#ap .pad [data-d="-1,0"]{order:1}#ap .pad [data-d="0,-1"]{order:2}#ap .pad [data-d="0,1"]{order:3}#ap .pad [data-d="1,0"]{order:4}}
-#ap .st-ninja #nwrap{width:100%;height:100%;display:grid;place-items:center}#ap .st-ninja #nwrap svg{width:auto;max-width:100%;max-height:100%;height:auto;display:block}
+#ap .st-ninja #nwrap{width:100%;height:100%;display:grid;place-items:center}#ap .st-ninja #nwrap svg{width:auto;max-width:100%;max-height:100%;height:auto;display:block}#ap .st-ninja #nwrap{max-height:100%;overflow:hidden}#ap .st-ninja #nwrap svg{max-height:min(calc(var(--fitH,440px) - 4px),436px)}
 #ap .sboard{width:min(100%,var(--fitH,560px));margin:0 auto}
 @media(max-width:600px){#arow .opts{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#arow .opts button{min-height:42px;padding:4px 6px}#ap #arow{margin-top:6px;gap:6px}#ap #arow>#bhint,#ap #arow>#chint{min-height:40px;padding:4px 10px;font-size:14px}
  .cit-info{font-size:13px;gap:2px 8px;margin-top:4px}.cit-info span{padding:2px 8px}#ap .amsg{min-height:20px;font-size:14px;margin-top:4px}}
@@ -1361,7 +1362,8 @@ function quiz(host,cfg){/* cfg: {title,n,gen|list,timer,hints,onEnd,key} */
     if(ok){Q.ok++;FX.ok();logK(q.k,true);if(cfg.stars!==false)star()}else{b.classList.add("bad");FX.lose(true);logK(q.k,false);logW(q.k,q.q.replace(/<[^>]+>/g,""),q.exp,q.ans,q.opts,q.fig);Q.wr.push(q)}
     if(cfg.onAnswer)cfg.onAnswer(q,ok);
     if(cfg.timer){setTimeout(next,ok?350:1200);const f=host.querySelector("#qzf");f.className="fb show "+(ok?"g":"r");f.innerHTML=ok?"✔️ Doğru!":`✖️ Doğrusu: <b>${q.ans}</b>`}
-    else{const f=host.querySelector("#qzf");f.className="fb show "+(ok?"g":"r");f.innerHTML=(ok?"<b>✔️ Doğru!</b> ":"<b>✖️ Bu sefer olmadı.</b> ")+q.exp;host.querySelector("#qzn").style.visibility="visible";host.querySelector("#qzn").textContent=Q.i>=cfg.n?"Sonucu gör 🏁":"Sıradaki ▶"}};
+    else{const f=host.querySelector("#qzf");f.className="fb show "+(ok?"g":"r");f.innerHTML=(ok?"<b>✔️ Doğru!</b> ":"<b>✖️ Bu sefer olmadı.</b> ")+q.exp;host.querySelector("#qzn").style.visibility="visible";host.querySelector("#qzn").textContent=Q.i>=cfg.n?"Sonucu gör 🏁":"Sıradaki ▶";
+      {const nb=host.querySelector("#qzn"),r=nb.getBoundingClientRect();if(r.bottom>innerHeight-4)scrollBy({top:r.bottom-innerHeight+10,behavior:"smooth"})}}};
   const end=()=>{if(Q.over)return;Q.over=true;clearInterval(tm);cfg.onEnd&&cfg.onEnd(Q)};
   if(cfg.limit){tm=setInterval(()=>{Q.lim--;const t=host.querySelector("#qzl");if(t){t.textContent=mmss(Q.lim);t.style.color=Q.lim<=60?"#e0344f":"inherit"}if(Q.lim<=0){Q.to=true;end()}},1000)}
   if(cfg.timer){tm=setInterval(()=>{Q.left--;const t=host.querySelector("#qzt");if(t)t.textContent=Q.left;bigT($("#bigt"),Q.left,cfg.timer);if(Q.left<=0)end()},1000)}
@@ -1436,6 +1438,8 @@ function shortP(){return matchMedia("(max-height:700px) and (orientation:portrai
 function setFit(other,med){const D=document.documentElement.style,v=Math.round(Math.max(med?150:200,innerHeight-(shortL()||shortP()?0:$("nav").offsetHeight)-other-10)),old=parseFloat(D.getPropertyValue("--fitH"))||9999;if(v<old-2||v>old+20)D.setProperty("--fitH",v+"px")}
 let fitT;function fitSoon(){clearTimeout(fitT);fitT=setTimeout(fitGame,80)}
 addEventListener("resize",fitSoon);try{new ResizeObserver(fitSoon).observe($("#ap"))}catch(e){}
+/* telefon döndürülünce açık oyun ekranın başına gelsin (soru aşağıda kalmasın) */
+{let o=innerWidth>innerHeight;const go=()=>{const b=$("#ap");if(b&&!b.hidden&&b.getClientRects().length&&CUR){const nv=document.querySelector("nav"),nh=getComputedStyle(nv).position==="static"?0:nv.offsetHeight;scrollTo(0,b.getBoundingClientRect().top+scrollY-nh-4)}};addEventListener("resize",()=>{const n=innerWidth>innerHeight;if(n===o)return;o=n;setTimeout(go,300);setTimeout(go,900)})}
 /* Başla: önce bilinen ölçüyle sığdır, oyunu kur, hemen ölç, paneli menünün altına kaydır */
 function startFit(g,n){if(CUR){const r=rec(CUR.id);r.p=(r.p||0)+1;save()}if(CUR&&OTH[CUR.id]&&!shortL())setFit(OTH[CUR.id],false);if(n>1&&typeof g.level==="function"){const L=g.level;g.level=function(){g.level=L;return L.call(g,n)}}g.start();fitGame();$("#ap").scrollIntoView({block:"start"})}
 /* kaldığı seviyeden devam: açılan en yüksek seviye (lv) ve bitirilen seviye sayısı (dn) saklanır */
