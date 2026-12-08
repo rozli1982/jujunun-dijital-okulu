@@ -67,7 +67,7 @@ nav button[aria-selected=true]{background:var(--blue);color:light-dark(#fff,#162
 .dot{fill:#1f2550;stroke:#fff;stroke-width:1.5;pointer-events:none}
 .grey .dot{opacity:.35}
 .lab{font:700 var(--fs,11px) Nunito,sans-serif;fill:#1f2550;stroke:#fff;stroke-width:var(--sw,3px);paint-order:stroke;pointer-events:none;text-anchor:middle;display:none}
-.names .lab{display:block}.names .lab.off{display:none}.hit{fill:transparent;cursor:pointer}
+.names .lab{display:block}.names .lab.off{display:none}.map .lab.cull{display:none!important}.cullnote{font-size:13px;font-weight:700;color:var(--muted,#7a86a8);text-align:center;margin:4px 0 0}.hit{fill:transparent;cursor:pointer}
 .rlab{font:800 15px "Baloo 2",sans-serif;fill:#1f2550;stroke:#fff;stroke-width:4px;paint-order:stroke;text-anchor:middle;pointer-events:none}
 .sl{font:700 13px Nunito,sans-serif;fill:var(--seaink);text-anchor:middle;letter-spacing:.5px;pointer-events:none}
 .nb{font:700 11px Nunito,sans-serif;fill:var(--soft);pointer-events:none}
@@ -283,6 +283,8 @@ nav .sndt{flex:0 0 auto;min-width:46px;padding:4px 8px;font-size:20px;border-col
 /* tablet genişliği: sekmeler numarasız ve eşit genişlikte, rozet köşede; menü taşmaz */
 @media(min-width:601px) and (max-width:900px){nav .wrap{gap:4px;padding:8px 10px}nav button[role=tab]{flex:1 1 0;min-width:0;padding:6px 4px;font-size:15px;white-space:nowrap;position:relative}nav .tn{display:none}nav .ti{margin-right:3px}nav .wbadge{position:absolute;top:-2px;right:-2px;font-size:11px;padding:0 5px;margin:0;line-height:1.5}}
 .okulbar{background:var(--card);border-bottom:2px solid var(--line);padding:6px max(4vw,14px)}.okulbar a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 14px;border-radius:99px;font-weight:800;font-size:15px;color:var(--ink);text-decoration:none;border:2px solid var(--line);background:var(--bg)}.okulbar a:hover,.okulbar a:focus-visible{border-color:var(--blue);outline:3px solid var(--blue);outline-offset:2px}
+#gp #gm svg.map{max-height:max(240px,calc(100vh - 380px))}
+.igo{display:flex;margin:0 0 8px}.igo .big{margin:0}#actl.pulseo{outline:4px solid #ffd23f;outline-offset:4px;border-radius:14px;transition:outline-color .3s}
 .kbinfo{font-size:15px;font-weight:400;background:light-dark(#eef4ff,#1d2744);border-radius:12px;padding:6px 10px;margin:8px 0}
 /* telefon yan çevrilince: görev solda, harita sağda; oyun sırasında menü sabit kalmaz */
 @media(max-height:500px) and (orientation:landscape){
@@ -325,6 +327,25 @@ nav .sndt{flex:0 0 auto;min-width:46px;padding:4px 8px;font-size:20px;border-col
  #ap[data-intro="0"]:has(#am svg.map):not(:has(#am.minimap)){grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
  #ap[data-intro="0"]:has(#spb){grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
  #ap[data-intro="0"]:has(#spb) .spq>span{font-size:13px}#ap[data-intro="0"]:has(#spb) .bcard{min-height:38px;font-size:22px;margin:2px 0 4px}#ap[data-intro="0"]:has(#spb) .bask button{min-height:40px}}
+/* telefon yan: menü hiç sabit kalmaz; hızlı tekrarda soru solda harita sağda; yarışma şıkları 2×2; hafızada harita sağda */
+@media(max-height:500px) and (orientation:landscape){
+ body nav{position:static}body .kchips{top:0}
+ #gp[style*="block"]{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);column-gap:12px;align-items:start;align-content:start;padding:8px 10px}
+ #gp>*{grid-column:1;min-width:0}#gp>#gm{grid-column:2;grid-row:1/span 9;position:sticky;top:4px;margin:0}
+ #gp .q{font-size:16px;line-height:1.3;margin:4px 0}#gp .prog{margin-top:4px!important}#gp .opts{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#gp .opts button{min-height:40px;padding:4px 6px}
+ #gp .hints{margin:4px 0;gap:6px}#gp .hints button{min-height:36px;padding:3px 10px;font-size:14px}#gp .tzi{font-size:15px}#gp>.row:first-child h3{font-size:17px}
+ #sinav .opts{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px}#sinav .opts button{min-height:42px;padding:4px 8px}
+ #ap[data-intro="0"]:has(#mg){display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:repeat(7,auto) 1fr;column-gap:12px;align-content:start;padding:6px 10px 8px}
+ #ap[data-intro="0"]:has(#mg)>*{grid-column:1;min-width:0}#ap[data-intro="0"]:has(#mg)>.row:first-child{grid-column:1/-1;grid-row:1}
+ #ap[data-intro="0"]:has(#mg)>#amsg{grid-column:2;grid-row:2/4;align-self:start;font-size:13px;margin:0 0 4px}
+ #ap[data-intro="0"]:has(#mg)>#am{grid-column:2;grid-row:4/-1;align-self:start;position:sticky;top:4px}#ap[data-intro="0"]:has(#mg) #am .mapwrap{margin:0}}
+/* kısa dikey telefon: oyunda ve hızlı tekrarda menü sabit kalmaz */
+@media(max-height:700px) and (orientation:portrait){
+ body:has(#ap[data-intro="0"]:not([style*="none"])) nav,body:has(#gp[style*="block"]) nav{position:static}
+ #ap[data-intro="0"] #actl.stk{position:static;margin:0;padding:0}
+ #ap[data-intro="0"]>.row:first-child h3{font-size:16px}#ap[data-intro="0"] .hud{font-size:13px;gap:0 8px;margin:2px 0}
+ #ap[data-intro="0"]:has(#spb) .spq>span{display:none}#ap[data-intro="0"]:has(#spb) #am.minimap .zbs{display:none}#ap[data-intro="0"]:has(#spb) #am .mapwrap{margin:0;padding:4px}#ap[data-intro="0"]:has(#spb) .hud .muted{display:none}#ap[data-intro="0"]:has(#spb) #amsg{margin:4px 0;font-size:15px}
+ #gp .q{font-size:16px;margin:4px 0}#gp .hints{margin:4px 0}}
 /* çok kısa dikey telefon (320×568 gibi): sepet oyununda kart ve sepetler ilk ekrana sığsın */
 @media(max-height:600px) and (orientation:portrait){
  #ap .spq{font-size:14px;line-height:1.3;gap:6px}#ap .spq button{font-size:13px;padding:4px 10px}
@@ -778,7 +799,18 @@ function zoomBtn(wr,svg,zs){let L=1,base=null;const bp=zs.querySelector(".zp"),b
   wr.addEventListener("pointermove",e=>{if(!dr||e.pointerId!==dr.id)return;const dx=e.clientX-dr.x,dy=e.clientY-dr.y;if(!mv){if(Math.hypot(dx,dy)<6)return;mv=1;wr.classList.add("drag");try{wr.setPointerCapture(dr.id)}catch(_){}}wr.scrollLeft=dr.sl-dx;wr.scrollTop=dr.st-dy});
   const up=()=>{if(!dr)return;dr=null;wr.classList.remove("drag");if(mv)setTimeout(()=>{mv=0},0)};
   wr.addEventListener("pointerup",up);wr.addEventListener("pointercancel",up);
-  wr.addEventListener("click",e=>{if(mv){e.stopPropagation();e.preventDefault();mv=0}},true)}function fitLab(svg){const vb=svg.viewBox.baseVal,pw=svg.getBoundingClientRect().width||1000,k=vb.width/pw,f=+svg.dataset.fs||13;svg.style.setProperty("--fs",(f*k).toFixed(2)+"px");svg.style.setProperty("--sw",(3*k).toFixed(2)+"px");svg.style.setProperty("--rd",(5*k).toFixed(2));svg.style.setProperty("--mkf",pw<560?"1.02":"1.3");deLab(svg.querySelector(".mk"))}
+  wr.addEventListener("click",e=>{if(mv){e.stopPropagation();e.preventDefault();mv=0}},true)}function fitLab(svg){const vb=svg.viewBox.baseVal,rr=svg.getBoundingClientRect(),k=Math.max(vb.width/(rr.width||1000),rr.height?vb.height/rr.height:0),pw=vb.width/k,f=+svg.dataset.fs||(pw<420?10:pw<700?11:13);svg.style.setProperty("--fs",(f*k).toFixed(2)+"px");svg.style.setProperty("--sw",(3*k).toFixed(2)+"px");svg.style.setProperty("--rd",(5*k).toFixed(2));svg.style.setProperty("--mkf",pw<560?(13/f).toFixed(2):"1.3");deLab(svg.querySelector(".mk"));cullLabs(svg)}
+/* il adları birbirine girmesin: sığmayan adları gizle (önce işaretli ve parlayan adlar kalır); Büyüt'e basınca yer açılır, geri gelir */
+function cullLabs(svg){try{const L=[...svg.querySelectorAll(".lab")];L.forEach(l=>l.classList.remove("cull"));const V=L.filter(l=>getComputedStyle(l).display!=="none");
+  const vb0=svg.viewBox.baseVal,rr=svg.getBoundingClientRect(),pad=2*Math.max(vb0.width/(rr.width||1000),rr.height?vb0.height/rr.height:0),B=[],hit=r=>B.some(o=>r.x<o.x+o.w&&o.x<r.x+r.w&&r.y<o.y+o.h&&o.y<r.y+r.h),box=b=>({x:b.x-pad,y:b.y-pad,w:b.width+2*pad,h:b.height+2*pad});
+  svg.querySelectorAll(".mk text").forEach(t=>{const b=t.getBBox();if(b.width)B.push(box(b))});
+  V.sort((a,b)=>(b.classList.contains("on")?1:0)-(a.classList.contains("on")?1:0));let n=0;
+  V.forEach(l=>{const b=l.getBBox();if(!b.width)return;const r=box(b);if(hit(r)){l.classList.add("cull");n++}else B.push(r)});
+  const w=svg.closest(".mapwrap");if(!w)return;let el=w.nextElementSibling;if(!el||!el.classList.contains("cullnote")){if(!n)return;el=document.createElement("div");el.className="cullnote";w.after(el)}
+  const zp=w.querySelector(".zp"),can=zp&&!zp.disabled;
+  el.hidden=!n;el.textContent=n?`🔎 Yer darlığından ${n} il adı gizlendi.`+(can?" Görmek için ➕ Büyüt'e bas.":""):""}catch(e){}}
+/* harita boyutu, yakınlaştırma ya da ad gösterimi değişince yazı boyunu ve gizlenen adları yenile */
+setInterval(()=>{document.querySelectorAll("svg.map").forEach(s=>{const r=s.getBoundingClientRect();if(!r.width)return;const sig=Math.round(r.width)+"|"+s.getAttribute("viewBox")+"|"+s.getAttribute("class")+"|"+s.querySelectorAll(".lab.on,.lab.off").length+"|"+s.querySelectorAll(".mk text").length;if(s.dataset.sig===sig)return;s.dataset.sig=sig;fitLab(s)})},350);
 /* Öğren */
 trMap($("#ovMap"),{rlab:1});
 $("#rcards").innerHTML=RK.map(k=>{const r=R[k];return `<div class="box rc" style="--rc:${r.c}"><span class="yon">${r.yon==="Orta"?"Ortada":r.yon+(r.yon.endsWith("y")?"de":"da")}</span><h3>${r.ad} Bölgesi</h3><ul><li><b>Deniz:</b> ${r.de}</li><li>${r.oz}</li><li><b>Önemli iller:</b> ${r.il}</li></ul></div>`}).join("");
@@ -799,7 +831,9 @@ function hApply(){$("#leg").querySelectorAll("button").forEach(x=>x.setAttribute
   const L=$("#rList");if(!hSel){L.style.display="none";return}
   const cs=C.filter(c=>c[1]===hSel);L.style.display="block";
   L.innerHTML=`<h3>${R[hSel].ad} Bölgesi · ${cs.length} il</h3><div class="muted">${R[hSel].oz}</div><div class="chips">${cs.map(c=>`<span>${c[0]}</span>`).join("")}</div>`}
-$("#leg").onclick=e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.r;hSel=k==="all"||hSel===k?null:k;hApply()};
+$("#leg").onclick=e=>{const b=e.target.closest("button");if(!b)return;const k=b.dataset.r;hSel=k==="all"||hSel===k?null:k;hApply();
+  /* seçilen bölge görünsün: harita ekranda değilse haritaya kaydır */
+  setTimeout(()=>{const w=hSvg.closest(".mapwrap"),r=w.getBoundingClientRect(),nh=matchMedia("(max-height:500px) and (orientation:landscape)").matches?0:$("nav").offsetHeight;if(r.top<nh||r.bottom>innerHeight)w.scrollIntoView({block:r.height>innerHeight-nh?"start":"center",behavior:"smooth"})},60)};
 $("#nmT").onclick=()=>{const on=hSvg.classList.toggle("names");$("#nmT").setAttribute("aria-pressed",on);$("#nmT").textContent=on?"İl adlarını gizle":"İl adlarını göster";hApply()};
 addEventListener("resize",()=>document.querySelectorAll("svg.map").forEach(fitLab));
 setTimeout(()=>fitLab(hSvg),0);
@@ -1956,8 +1990,12 @@ const pushG=g=>{inG()?history.replaceState({g},"",location.hash):history.pushSta
 {const _o=openA;openA=function(g){_o(g);pushG(g);fitSoon()}}document.addEventListener("click",e=>{if(e.target.closest("#ap button"))setTimeout(()=>{fitGame();focusPlay()},150)},true);
 /* her ekranda: oyun haritası / balon alanı ekranın altında kaldıysa, harita tamamen görünecek kadar kaydır (soru ve ipuçları görünür kalsın) */
 function shortL(){return matchMedia("(max-height:500px) and (orientation:landscape)").matches}
-function focusPlay(){if(!gOpen())return;if(shortL()){const m=[...document.querySelectorAll("#ap .bz, #ap svg.map")].find(x=>x.getClientRects().length&&!x.closest("#am.minimap"));if(!m)return;const r=m.getBoundingClientRect();if(r.top<0)scrollBy(0,r.top-4);else if(r.bottom>innerHeight)scrollBy(0,Math.min(r.bottom-innerHeight+4,r.top-4));return}{const t=$("#ap").getBoundingClientRect().top,nh0=$("nav").offsetHeight;if(t>nh0+12)scrollBy(0,t-nh0-4)}const m=[...document.querySelectorAll("#ap .bz, #ap svg.map")].find(x=>x.getClientRects().length&&!x.closest("#am.minimap"));if(!m)return;
-  const r=m.getBoundingClientRect(),nh=$("nav").offsetHeight,pw=$("#ap .padw"),ih=innerHeight-(pw&&getComputedStyle(pw).position==="sticky"?pw.offsetHeight:0);if(r.bottom>ih-4){const d=Math.min(r.bottom-ih+8,r.top-nh-8);if(d>0)scrollBy(0,d)}}
+/* hızlı tekrarda cevaptan sonra "Sıradaki" düğmesi ekranın altında kaldıysa görünür yap */
+try{new MutationObserver(()=>{const b=$("#gnext");if(!b||b.style.visibility!=="visible")return;const r=b.getBoundingClientRect();if(r.bottom>innerHeight&&r.top>0)setTimeout(()=>b.scrollIntoView({block:"nearest",behavior:"smooth"}),250)}).observe($("#gnext"),{attributes:true,attributeFilter:["style"]})}catch(e){}
+/* üst menü sabitse yüksekliği, sabit değilse (kısa ekranda oyun sırasında) 0 */
+function navH0(){const n=$("nav");return getComputedStyle(n).position==="static"?0:n.offsetHeight}
+function focusPlay(){if(!gOpen())return;if(shortL()){const m=[...document.querySelectorAll("#ap .bz, #ap svg.map")].find(x=>x.getClientRects().length&&!x.closest("#am.minimap"));if(!m)return;const r=m.getBoundingClientRect();if(r.top<0)scrollBy(0,r.top-4);else if(r.bottom>innerHeight)scrollBy(0,Math.min(r.bottom-innerHeight+4,r.top-4));return}{const t=$("#ap").getBoundingClientRect().top,nh0=navH0();if(t>nh0+12)scrollBy(0,t-nh0-4)}const m=[...document.querySelectorAll("#ap .bz, #ap svg.map")].find(x=>x.getClientRects().length&&!x.closest("#am.minimap"));if(!m)return;
+  const r=m.getBoundingClientRect(),nh=navH0(),pw=$("#ap .padw"),ih=innerHeight-(pw&&getComputedStyle(pw).position==="sticky"?pw.offsetHeight:0);if(r.bottom>ih-4){const d=Math.min(r.bottom-ih+8,r.top-nh-8);if(d>0)scrollBy(0,d)}}
 {const _s=startG;startG=function(i,go){_s(i,go);pushG("hz")}}
 $("#aback").onclick=()=>{inG()?history.back():closeA()};
 $("#gback").onclick=()=>{inG()?history.back():gbackFn()};
@@ -1976,9 +2014,13 @@ $("#gback").onclick=()=>{inG()?history.back():gbackFn()};
   hiz:"⬅️ doğru, ➡️ yanlış.",
   bil:"Bölgenin adını yazmaya başla ve <b>Enter</b>'a bas.",
   tren:"Sıradaki ilin adını yazmaya başla ve <b>Enter</b>'a bas."};
- const _o=openA;openA=function(g){curA=g;_o(g);ap.dataset.intro="1";if(KEYS[g])$("#aq").insertAdjacentHTML("beforeend",`<p class="kbinfo">⌨️ <b>Klavyeyle:</b> ${KEYS[g]} <b>Enter</b> başlatır, <b>Esc</b> oyundan çıkar.</p>`)};
+ const _o=openA;openA=function(g){curA=g;_o(g);ap.dataset.intro="1";if(KEYS[g])$("#aq").insertAdjacentHTML("beforeend",`<p class="kbinfo">⌨️ <b>Klavyeyle:</b> ${KEYS[g]} <b>Enter</b> başlatır, <b>Esc</b> oyundan çıkar.</p>`);
+  /* açıklama uzunsa da başlamak kolay olsun: en üste Başla (seçmeli oyunlarda seçeneklere götürür) */
+  const an=$("#anext"),hasA=!!(an&&an.isConnected),ch=$("#actl").querySelectorAll("button").length;
+  if(hasA||ch){$("#aq").insertAdjacentHTML("afterbegin",`<div class="igo"><button class="big${hasA?"":" noint"}" id="anextT">${hasA?an.textContent:"Başla ⬇"}</button></div>`);
+   $("#anextT").onclick=()=>{if(hasA){const a=$("#anext");if(a)a.click()}else{const c=$("#actl");c.scrollIntoView({block:"center",behavior:"smooth"});c.classList.add("pulseo");setTimeout(()=>c.classList.remove("pulseo"),1600)}}}};
  const _s=startG;startG=function(i,go){curGi=i;_s(i,go);gp.dataset.intro=go?"0":"1"};
- document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.closest("#ageri,#ggeri,#aback,#gback,.dinle"))return;if(b.closest("#ap")){if(ap.dataset.intro==="1"&&curA&&S.A[curA]){S.A[curA].p=(S.A[curA].p||0)+1;save()}ap.dataset.intro="0"}if(b.closest("#gp"))gp.dataset.intro="0"},true);
+ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.closest("#ageri,#ggeri,#aback,#gback,.dinle,.noint"))return;if(b.closest("#ap")){if(ap.dataset.intro==="1"&&curA&&S.A[curA]){S.A[curA].p=(S.A[curA].p||0)+1;save()}ap.dataset.intro="0"}if(b.closest("#gp"))gp.dataset.intro="0"},true);
  $("#ageri").onclick=()=>{if(ap.dataset.intro==="1"||!curA)return $("#aback").click();const r=S.A[curA],p=r&&r.p;openA(curA);if(r&&p!=null){r.p=p;save()}ap.scrollIntoView({block:"start"})};
  $("#ggeri").onclick=()=>{if(gp.dataset.intro==="1"||curGi==null)return $("#gback").click();startG(curGi,false);gp.dataset.intro="1";gp.scrollIntoView({block:"start"})}}
 addEventListener("popstate",()=>{if(inG())return;if(gOpen())closeA();if(hzOpen())gbackFn()});
@@ -1988,10 +2030,10 @@ addEventListener("popstate",()=>{if(inG())return;if(gOpen())closeA();if(hzOpen()
 {const a=$("#stars"),b=$("#stars2"),f=()=>{b.textContent=a.textContent};f();new MutationObserver(f).observe(a,{childList:true,characterData:true,subtree:true})}
 function fitGame(){const D=document.documentElement.style,nav=$("nav");D.setProperty("--navH",nav.offsetHeight+"px");if(!gOpen())return;
   /* oyun haritası kalan ekrana sığsın (yakınlaştırılmışsa ya da küçük ipucu haritasıysa dokunma) */
-  {const at=$("#ap").getBoundingClientRect().top,nh=shortL()?0:nav.offsetHeight;document.querySelectorAll("#ap svg.map").forEach(m=>{if(!m.getClientRects().length||m.closest("#am.minimap"))return;const wr=m.closest(".mapwrap");if(wr&&wr.classList.contains("zoomed")){m.style.maxHeight="";return}
+  {const at=$("#ap").getBoundingClientRect().top,nh=navH0();document.querySelectorAll("#ap svg.map").forEach(m=>{if(!m.getClientRects().length||m.closest("#am.minimap"))return;const wr=m.closest(".mapwrap");if(wr&&wr.classList.contains("zoomed")){m.style.maxHeight="";return}
     const v=Math.max(200,Math.round(innerHeight-nh-(m.getBoundingClientRect().top-at)-12));if(Math.abs((parseFloat(m.style.maxHeight)||0)-v)>8)m.style.maxHeight=v+"px"})}
   const z=$("#bz");if(!z)return;
-  const other=z.getBoundingClientRect().top-$("#ap").getBoundingClientRect().top,v=Math.round(Math.max(240,innerHeight-(shortL()?0:nav.offsetHeight)-other-10)),old=parseFloat(D.getPropertyValue("--fitH"))||9999;
+  const other=z.getBoundingClientRect().top-$("#ap").getBoundingClientRect().top,v=Math.round(Math.max(240,innerHeight-navH0()-other-10)),old=parseFloat(D.getPropertyValue("--fitH"))||9999;
   if(v<old-2||v>old+20)D.setProperty("--fitH",v+"px")}
 let fitT;function fitSoon(){clearTimeout(fitT);fitT=setTimeout(fitGame,80)}
 addEventListener("resize",fitSoon);try{new ResizeObserver(fitSoon).observe($("#ap"))}catch(e){}fitGame();

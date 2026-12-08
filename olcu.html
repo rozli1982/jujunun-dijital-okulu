@@ -210,6 +210,17 @@ nav .sndt{flex:0 0 auto;min-width:46px;padding:4px 8px;font-size:20px;border-col
  #ap .hud{margin:4px 0 2px;gap:2px 10px;font-size:14px}#ap .hearts{font-size:17px}
  #ap .aq .tgt{padding:6px 10px;margin:4px 0;gap:8px}#ap .aq .tgt .fig{max-height:120px}#ap .aq .tgt .qt{font-size:17px}#ap .stage{margin-top:4px}
  #ap .mctl{margin-top:6px}#ap .mctl button{min-height:48px}#ap .pad{margin-top:6px}#ap .pad button{min-height:44px}}
+/* kısa dikey telefon (320×568 gibi): oyunda menü sabit kalmaz, başlık tek satır, soru şekli küçük */
+@media(max-height:700px) and (orientation:portrait){
+ body:has(#ap:not([hidden]):not([data-intro="1"])) nav{position:static}
+ #ap{scroll-margin-top:2px}
+ #ap:not([data-intro="1"]) .ahead{flex-wrap:nowrap;gap:6px}#ap:not([data-intro="1"]) .ahead h3{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+ #ap:not([data-intro="1"]) .ahead button{min-height:34px;padding:2px 8px;font-size:13px;flex:none}
+ #ap:not([data-intro="1"]) .hud{font-size:13px;margin:2px 0;gap:0 8px}#ap:not([data-intro="1"]) .hearts{font-size:15px}
+ #ap:not([data-intro="1"]) .aq .tgt{padding:4px 8px;margin:2px 0;gap:6px}#ap:not([data-intro="1"]) .aq .tgt .fig{max-height:64px}#ap:not([data-intro="1"]) .aq .tgt .qt{font-size:15px}
+ #ap .stage{margin-top:2px}#ap .mctl{margin-top:4px}#ap .mctl button{min-height:44px}
+ #astage>.qzh~svg,#astage>.qzh~.fig{max-height:110px}#astage>.qzh~.opts{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}}
+@media(max-height:760px) and (orientation:portrait){#astage>.qzh~svg,#astage>.qzh~.fig{max-height:150px}}
 /* yılan: soru oyun alanında, telefonda tek sıra yön düğmeleri */
 .snkq{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(90%,480px);max-height:92%;overflow:hidden;background:rgba(255,255,255,.96);color:#1f2550;border-radius:18px;padding:10px 14px;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.25);pointer-events:none;z-index:2}
 .snkq .qt{font-size:clamp(17px,4.2vw,22px);font-weight:800;line-height:1.3}.snkq .fig{max-height:90px;width:auto}.snkq small{display:block;margin-top:6px;font-weight:800;color:#3f6d2f;font-size:14px}
@@ -243,6 +254,8 @@ nav .sndt{flex:0 0 auto;min-width:46px;padding:4px 8px;font-size:20px;border-col
  #astage:has(>.qzh){columns:2;column-gap:14px}#astage:has(>.qzh)>*{break-inside:avoid}
  #astage>.qzh{column-span:all}#astage>.qzh~svg,#astage>.qzh~.fig{display:block;max-width:100%;max-height:190px;margin:0 auto}
  #astage>.qzh~.opts{break-before:column;-webkit-column-break-before:always;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:0}#astage>.qzh~.row{margin-top:4px}
+ body nav{position:static}body .kchips{top:0}
+ #yarisma .opts{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px}#yarisma .opts button{min-height:42px;padding:4px 8px}
  /* Alan Savaşı: tahta solda, zar ve "Zar at" sağda */
  #ap:not([data-intro="1"]):has(.st-sav){grid-template-columns:minmax(0,.62fr) minmax(0,1.5fr)}
  #ap .st-sav{padding:6px}#ap .savw{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:8px;align-items:center}
@@ -1419,7 +1432,8 @@ function fitGame(){const ap=$("#ap"),nav=$("nav"),D=document.documentElement.sty
   if(shortL()){const a=$("#astage").getBoundingClientRect(),other=a.bottom-ap.getBoundingClientRect().top-ch;setFit(other,!!med);return}
   const ab=$("#arow"),btm=ab&&ab.querySelector("button")&&ab.getClientRects().length?ab.getBoundingClientRect().bottom:$("#astage").getBoundingClientRect().bottom,other=btm-ap.getBoundingClientRect().top-ch;OTH[CUR.id]=other;setFit(other,!!med)}
 function shortL(){return matchMedia("(max-height:500px) and (orientation:landscape)").matches}
-function setFit(other,med){const D=document.documentElement.style,v=Math.round(Math.max(med?170:230,innerHeight-(shortL()?0:$("nav").offsetHeight)-other-10)),old=parseFloat(D.getPropertyValue("--fitH"))||9999;if(v<old-2||v>old+20)D.setProperty("--fitH",v+"px")}
+function shortP(){return matchMedia("(max-height:700px) and (orientation:portrait)").matches}
+function setFit(other,med){const D=document.documentElement.style,v=Math.round(Math.max(med?150:200,innerHeight-(shortL()||shortP()?0:$("nav").offsetHeight)-other-10)),old=parseFloat(D.getPropertyValue("--fitH"))||9999;if(v<old-2||v>old+20)D.setProperty("--fitH",v+"px")}
 let fitT;function fitSoon(){clearTimeout(fitT);fitT=setTimeout(fitGame,80)}
 addEventListener("resize",fitSoon);try{new ResizeObserver(fitSoon).observe($("#ap"))}catch(e){}
 /* Başla: önce bilinen ölçüyle sığdır, oyunu kur, hemen ölç, paneli menünün altına kaydır */
