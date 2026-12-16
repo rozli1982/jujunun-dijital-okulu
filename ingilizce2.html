@@ -324,7 +324,7 @@ table.tb th{background:var(--bluebg)}
 .enpic{font-size:64px;line-height:1.1;display:inline-block}.enpic.sm{font-size:40px}.enpic.xl{font-size:110px}
 .enhint{display:flex;align-items:center;justify-content:center;gap:10px;font-size:19px;flex-wrap:wrap}
 .enslots,.enword,.entype{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
-.enslots span,.enword span,.entype span{display:inline-block;width:34px;height:42px;border-bottom:4px solid var(--ink,#333);font-weight:800;font-size:26px;line-height:42px;text-align:center;text-transform:lowercase}
+.enslots span,.enword span,.entype span{display:inline-block;width:34px;height:42px;border-bottom:4px solid var(--ink,#333);font-weight:800;font-size:26px;line-height:42px;text-align:center}
 .entype span i{color:#aaa;font-style:normal}.entype b{font-size:28px;letter-spacing:2px}
 .entiles{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:420px}
 .entiles button{width:48px;height:52px;font-weight:800;font-size:24px;border-radius:12px;background:#FFE7C2;border:2px solid #F6A04D}
@@ -343,12 +343,12 @@ table.tb th{background:var(--bluebg)}
 .ensnow i{position:absolute;right:8px;top:4px;font-style:normal;font-size:calc(22px + 26px*var(--m))}
 .enwg{display:flex;flex-direction:column;gap:4px}
 .enwr{display:flex;gap:4px;justify-content:center}
-.enwr span{display:inline-block;width:38px;height:38px;border:2px solid #ccd;border-radius:6px;font-weight:800;font-size:21px;line-height:34px;text-align:center;text-transform:uppercase}
+.enwr span{display:inline-block;width:38px;height:38px;border:2px solid #ccd;border-radius:6px;font-weight:800;font-size:21px;line-height:34px;text-align:center}
 .enwr span.cur{border-color:#6C9BF2}
 .enlist{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
 .enlist span{padding:4px 10px;border-radius:20px;background:#efe9ff;font-weight:700}.enlist span.fd{background:#4FB477;color:#fff;text-decoration:line-through}
 .engrid{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:3px;width:min(100%,380px)}
-.engrid button{aspect-ratio:1;padding:0;font-weight:800;font-size:clamp(15px,4.4vw,21px);text-transform:uppercase;border-radius:6px;min-width:0}
+.engrid button{aspect-ratio:1;padding:0;font-weight:800;font-size:clamp(15px,4.4vw,21px);border-radius:6px;min-width:0}
 .engrid button.sel{background:#F2C14E}.engrid button.fd{background:#B08FE8;color:#fff}
 .enpaper{display:inline-flex;flex-direction:column;align-items:center;background:#fffdf3;border:2px dashed #c9b98a;border-radius:10px;padding:6px 22px}
 .enpaper small{color:#777}
@@ -375,7 +375,7 @@ table.tb th{background:var(--bluebg)}
 .enxq{font-size:17px}.enxq .read{text-align:left}
 .enerr{font-size:21px;line-height:2.1}.enerr button{font:inherit;padding:2px 8px;border-radius:8px;background:#fff;border:2px solid #ddd}
 .enerr button.bug{background:#FFE1E1;border-color:#E5484D}.enerr button.fixed{background:#DDF5E5;border-color:#4FB477}
-.enhid{position:relative;width:170px;height:170px;display:flex;align-items:center;justify-content:center;border-radius:16px;background:#f6f1ff;overflow:hidden}
+.enhid{position:relative;width:170px;height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:16px;background:#f6f1ff;overflow:hidden}
 .encov{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr)}
 .encov i{background:linear-gradient(135deg,#B08FE8,#7e5fd0);border:1px solid #fff;transition:.4s}.encov i.op{opacity:0;transform:scale(.3)}
 .enmini{text-align:center;width:100%}.enmini b{font-size:17px}
@@ -414,6 +414,7 @@ table.tb th{background:var(--bluebg)}
 .stage.gs[class*="en-"] .muted{color:#6b7090}
 .stage.gs[class*="en-"] .clk text{stroke:none;fill:#1f2550}
 .stage.gs[class*="en-"] .clk circle:first-child{fill:#fff;stroke:#1f2550}
+.enhid .hidtr{font-weight:800;font-size:15px;color:#4a3a8a;text-align:center;padding:0 6px}
 .tower{display:flex;flex-direction:column;align-items:center;background:linear-gradient(#c9b48a,#a88d5f);padding:12px 18px 8px;border-radius:50% 50% 10px 10px/30% 30% 10px 10px;box-shadow:inset 0 0 0 4px #7a6440}
 .tower .dig{font:800 18px monospace;color:#fff;min-height:22px}
 .tctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
@@ -1252,7 +1253,7 @@ const srnd=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.
 /* kelimeler: [en,tr,emoji,k,cümle] */
 const EV=(()=>{const seen=new Set(),out=[];EO.VOC.forEach(v=>{if(!v[0]||v[5])return;const w=String(v[0]).trim();if(seen.has(w.toLowerCase()))return;seen.add(w.toLowerCase());out.push({en:w,tr:String(v[1]),e:v[2]||"",k:enK(v[3]),s:v[4]||""})});return out})();
 /* resimli tek kelimeler (yazım oyunları için): yalnız harf, 3-9 harf, emojisi benzersiz */
-const NOPIC=/^(organise|solve|arrange|department|noise|shouting|assistant|fight|celebrate|start|finish|borrow|lend|bring|forget)$/i;
+const NOPIC=/^(organise|solve|arrange|department|noise|shouting|assistant|fight|celebrate|start|finish|borrow|lend|bring|forget|mine|yours|his|hers|ours|theirs|only child|free time|never|always|usually|often|sometimes|rarely|whose|than|weekday)$/i;
 const EW=(()=>{const em=new Set();return EV.filter(v=>!NOPIC.test(v.en)&&/^[a-z]{3,9}$/i.test(v.en)&&v.e&&!em.has(v.e)&&em.add(v.e))})();
 const EPIC=(()=>{const em=new Set();return EV.filter(v=>!NOPIC.test(v.en)&&v.e&&!em.has(v.e)&&em.add(v.e))})();
 const trOf=v=>v.tr.split(/[,;(]/)[0].trim();
@@ -1377,7 +1378,7 @@ EG.sifre=o=>enG(Object.assign({id:"sifre",ad:"Renkli Tahmin",icon:"🟩",ac:"#4F
    $("#eq").innerHTML=`<div class="enhint">${lv!==2?`<span class="enpic sm">${v.e}</span>`:""}${lv<3?`<b>${v.tr}</b>`:""} <span class="muted">(${st.w.length} harf)</span></div>`;this.draw();enT("🟩 Gizli kelimeyi bul!");
    return{k:v.k,q:`${v.e} ${v.tr}`,ans:v.en,opts:[v.en],exp:`${v.e} <b>${v.en}</b> = ${v.tr}`}},
  extra:{col(g){const w=st=>st,W=this.st.w.split(""),res=Array(g.length).fill("x"),left={};W.forEach((c,i)=>{if(g[i]===c)res[i]="g";else left[c]=(left[c]||0)+1});g.split("").forEach((c,i)=>{if(res[i]!=="g"&&left[c]){res[i]="y";left[c]--}});return res},
-  draw(){const st=this.st,L=st.w.length,rows=[];for(let r=0;r<st.max;r++){const g=st.rows[r];rows.push(`<div class="enwr">${Array.from({length:L},(_,i)=>{if(g)return `<span class="c${g.c[i]}">${g.w[i]}</span>`;if(r===st.rows.length)return `<span class="cur">${st.cur[i]||""}</span>`;return "<span></span>"}).join("")}</div>`)}
+  draw(){const st=this.st,L=st.w.length,rows=[];for(let r=0;r<st.max;r++){const g=st.rows[r];rows.push(`<div class="enwr">${Array.from({length:L},(_,i)=>{if(g)return `<span class="c${g.c[i]}">${g.w[i].toUpperCase()}</span>`;if(r===st.rows.length)return `<span class="cur">${(st.cur[i]||"").toUpperCase()}</span>`;return "<span></span>"}).join("")}</div>`)}
    $("#eb").innerHTML=`<div class="enwg">${rows.join("")}</div>`;const used={};st.rows.forEach(g=>g.w.split("").forEach((c,i)=>{const v=g.c[i];if(used[c]!=="g")used[c]=v==="g"?"g":(used[c]==="y"?"y":v)}));
    $("#ec").innerHTML=`<div class="enk">${["qwertyuiop","asdfghjkl","zxcvbnm"].map(r=>`<div>${r.split("").map(c=>`<button data-k="${c}" class="${used[c]?"c"+used[c]:""}">${c}</button>`).join("")}</div>`).join("")}<div><button data-k="bs">⌫</button><button class="big" data-k="ent">✔ Dene</button></div></div>`}},
  tap(b){const st=this.st,c=b.dataset.k;if(!st.run||st.busy||!c)return;const L=st.w.length;
@@ -1396,7 +1397,7 @@ EG.avi=o=>enG(Object.assign({id:"avi",ad:"Kelime Avı",icon:"🔎",ac:"#B08FE8",
        if(w.split("").every((ch,i)=>{const x=grid[r0+dr*i][c0+dc*i];return !x||x===ch})){w.split("").forEach((ch,i)=>grid[r0+dr*i][c0+dc*i]=ch);pl.push({v,w,a:[r0,c0],b:[r0+dr*(w.length-1),c0+dc*(w.length-1)],d:[dr,dc]});put=true}}if(!put){ok=false;break}}if(ok)break}
    grid.forEach(r=>r.forEach((x,i)=>{if(!x)r[i]=R(AZ)}));st.pl=pl;st.N=N;st.sel=null;st.found=new Set();
    $("#eq").innerHTML=`<div class="enlist">${pl.map((p,i)=>`<span data-w="${i}">${lv===1?p.w:lv===2?p.v.e+" "+trOf(p.v):trOf(p.v)}</span>`).join("")}</div>`;
-   $("#eb").innerHTML=`<div class="engrid" style="--n:${N}">${grid.map((r,i)=>r.map((x,j)=>`<button data-t="1" data-r="${i}" data-c="${j}">${x}</button>`).join("")).join("")}</div>`;$("#ec").innerHTML="";
+   $("#eb").innerHTML=`<div class="engrid" style="--n:${N}">${grid.map((r,i)=>r.map((x,j)=>`<button data-t="1" data-r="${i}" data-c="${j}">${x.toUpperCase()}</button>`).join("")).join("")}</div>`;$("#ec").innerHTML="";
    enT("🔎 Kelimeleri bul: ilk harf → son harf");return{k:pl[0].v.k,q:"Kelime avı: "+pl.map(p=>p.v.tr).join(", "),ans:pl.map(p=>p.w).join(", "),opts:[],exp:pl.map(p=>`${p.v.e} <b>${p.w}</b> = ${p.v.tr}`).join(" · ")}},
  tap(b){const st=this.st;if(!st.run||st.busy||b.dataset.r==null)return;const r=+b.dataset.r,c=+b.dataset.c;
    if(!st.sel){st.sel=[r,c];b.classList.add("sel");FX.tick();return}const [r0,c0]=st.sel;st.sel=null;$$("#eb .engrid .sel").forEach(x=>x.classList.remove("sel"));
@@ -1493,10 +1494,10 @@ EG.hata=o=>enG(Object.assign({id:"hata",ad:"Hata Avcısı",icon:"🐞",ac:"#4FB4
  auto(ok,st){if(!ok){const b=$('#eq [data-h="0"]');if(b)return this.tap(b);this.tap($('#eq [data-h="1"]'));return this.tap($$("#eb .opts button")[st.opts.findIndex(x=>x!==st.F.a)])}this.tap($('#eq [data-h="1"]'));this.tap($$("#eb .opts button")[st.opts.indexOf(st.F.a)])}},o));
 /* ===== 12. Gizli Resim: soruları bil, kareler açılsın, resmi tahmin et ===== */
 EG.resim=o=>enG(Object.assign({id:"resim",ad:"Gizli Resim",icon:"🖼️",ac:"#B08FE8",kisa:"Bildikçe perde açılır: arkadaki resmin İngilizcesini tahmin et!",k:o.k||"gram",need:4,noMiss:true,
- intro:`<p><b>Perdenin arkasında bir resim var!</b> Küçük soruları bildikçe perdenin bir karesi açılır.</p><ul><li>Resmi tanıdığın an aşağıdan <b>İngilizce adını</b> seç. Ne kadar az kare açıkken bilirsen o kadar çok puan!</li><li>Küçük soruyu yanlış bilirsen kare açılmaz, can gitmez.</li><li>Resmin adını yanlış seçersen <b>bir can</b> gider. 2. ve 3. seviyede seçenekler çoğalır.</li></ul>`,
+ intro:`<p><b>Perdenin arkasında bir resim ve Türkçe adı var!</b> Küçük soruları bildikçe perdenin bir karesi açılır.</p><ul><li>Resmi ya da Türkçe adı görebildiğin an aşağıdan <b>İngilizcesini</b> seç. Ne kadar az kare açıkken bilirsen o kadar çok puan!</li><li>Küçük soruyu yanlış bilirsen kare açılmaz, can gitmez.</li><li>Resmin adını yanlış seçersen <b>bir can</b> gider. 2. ve 3. seviyede seçenekler çoğalır.</li></ul>`,
  extra:{mini(){const st=this.st;const pool=EV.filter(v=>v!==st.v);const v=R(pool);const ws=sh(pool.filter(x=>x.tr!==v.tr)).slice(0,2);const tr=Math.random()<.5;const opts=sh([v].concat(ws));st.mq={v,opts,tr};
    $("#ec").innerHTML=`<div class="enmini"><b>${tr?`"${v.tr}" = ?`:`"${v.en}" = ?`}</b><div class="opts">${opts.map((x,i)=>`<button data-m="${i}">${tr?x.en:x.tr}</button>`).join("")}</div></div>`},
-  cov(){const st=this.st;$("#eb").innerHTML=`<div class="enhid"><span class="enpic xl">${st.v.e}</span><div class="encov">${st.open.map((x,i)=>`<i class="${x?"op":""}"></i>`).join("")}</div></div><div class="opts engs">${st.g.map((x,i)=>`<button data-gs="${i}">${x.en}</button>`).join("")}</div>`}},
+  cov(){const st=this.st;$("#eb").innerHTML=`<div class="enhid"><span class="enpic xl">${st.v.e}</span><small class="hidtr">${st.v.tr}</small><div class="encov">${st.open.map((x,i)=>`<i class="${x?"op":""}"></i>`).join("")}</div></div><div class="opts engs">${st.g.map((x,i)=>`<button data-gs="${i}">${x.en}</button>`).join("")}</div>`}},
  round(lv,st){const v=pickN(EPIC.filter(x=>x.e.length<=4),st,x=>x.en);st.v=v;st.open=Array(9).fill(false);st.g=sh([v].concat(sh(EPIC.filter(x=>x!==v&&x.k===v.k)).concat(sh(EPIC.filter(x=>x!==v))).filter((x,i,a)=>a.indexOf(x)===i).slice(0,enLv(lv,[2,3,4]))));
    this.cov();this.mini();$("#eq").innerHTML=`<div class="muted">Soruyu bil, bir kare açılsın. Resmi tanıyınca adını seç!</div>`;enT("🖼️ Perdenin arkasında ne var?");return{k:v.k,q:`Gizli resim: ${v.e}`,ans:v.en,opts:st.g.map(x=>x.en),exp:`${v.e} <b>${v.en}</b> = ${v.tr}`}},
  tap(b){const st=this.st;if(!st.run||st.busy)return;
