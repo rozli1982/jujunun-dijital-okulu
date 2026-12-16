@@ -294,6 +294,12 @@ button.stk i{display:block;height:12px;border-radius:6px;background:linear-gradi
  .st-eti .fig,.st-ded .fig,.st-dil .fig,.st-mak2 .fig,.st-per .fig,.st-cub .fig{max-height:120px;width:auto}.fig.cokf{max-width:170px}.fig.rayf{max-width:300px}.st-top .fig.prot{max-width:300px}
  .erow{margin-top:2px;gap:4px}.erow button{min-height:34px;padding:2px 8px;font-size:14px}.st-eti .fig{max-height:100px!important}
  .cnt input,.mins input{min-height:40px;font-size:22px}button.stk{min-height:32px}.sticks{gap:3px}}
+/* süre çubuğu */
+.fuel{position:absolute;left:10px;right:10px;top:8px;height:12px;border-radius:9px;background:rgba(0,0,0,.12);overflow:hidden;z-index:2}
+.fuel i{display:block;height:100%;width:100%;background:#4FB477;transition:width .2s linear}
+.fuel.low i{background:#e8414e}
+.fuel:before{content:"⛽";position:absolute;left:4px;top:-5px;font-size:13px}
+.fuel[data-i]:before{content:attr(data-i)}
 /* ===== Gezinme (ortak): ikonlu sekmeler, ses düğmesi, yıldız, oyunu ekrana sığdırma ===== */
 nav .ti{margin-right:5px}
 .navx{display:flex;gap:6px;align-items:center;flex:0 0 auto}

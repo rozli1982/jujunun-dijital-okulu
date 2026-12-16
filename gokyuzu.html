@@ -363,6 +363,12 @@ text.sunt2{fill:#78350f}
 @media(max-height:760px) and (orientation:portrait){.st-evr .fig.orbit{max-width:310px}.sky .moon{width:84px;height:84px}.danc{height:110px}.danc .ea{left:80px}}
 @media(max-height:600px) and (orientation:portrait){.st-evr .fig.orbit{max-width:260px}.sky .moon{width:66px;height:66px}}
 @media(max-height:500px) and (orientation:landscape){.st-arc .cards3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:4px 0}.st-arc .cards3 button{font-size:12px;min-height:34px;padding:2px 4px}.st-evr .fig.orbit{max-width:250px}.sky{margin:0}.sky .moon{width:60px;height:60px}.st-goz2 .opts{grid-template-columns:repeat(4,minmax(0,1fr))}.danc{height:80px}.danc .ea{left:60px;font-size:22px}.st-kup .fig.cubes{max-width:140px}}
+/* süre çubuğu */
+.fuel{position:absolute;left:10px;right:10px;top:8px;height:12px;border-radius:9px;background:rgba(0,0,0,.12);overflow:hidden;z-index:2}
+.fuel i{display:block;height:100%;width:100%;background:#4FB477;transition:width .2s linear}
+.fuel.low i{background:#e8414e}
+.fuel:before{content:"⛽";position:absolute;left:4px;top:-5px;font-size:13px}
+.fuel[data-i]:before{content:attr(data-i)}
 /* ===== Gezinme (ortak): ikonlu sekmeler, ses düğmesi, yıldız, oyunu ekrana sığdırma ===== */
 nav .ti{margin-right:5px}
 .navx{display:flex;gap:6px;align-items:center;flex:0 0 auto}

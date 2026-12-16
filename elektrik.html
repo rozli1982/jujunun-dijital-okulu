@@ -298,6 +298,12 @@ table.dt td:first-child{text-align:left}
 @media(max-height:760px) and (orientation:portrait){.st-kur .fig,.st-yan .fig{max-height:170px;width:auto}.tile{min-height:58px}.glow{font-size:36px}}
 @media(max-height:500px) and (orientation:landscape){.ring{grid-template-columns:repeat(3,minmax(0,1fr));max-width:360px}.tile{min-height:40px;font-size:12px;padding:2px}.glow{font-size:26px;max-height:44px}
  .st-kur .fig{max-height:110px;width:auto}.real{padding:2px;margin:2px 0}.real span{font-size:18px}.st-yan .fig{max-height:150px;width:auto}.cirs{grid-template-columns:repeat(5,minmax(0,1fr))}.cirs button{min-height:72px}.cirs button span{font-size:15px}.st-sem .mcols button{min-height:36px}.st-sem .sym{height:30px;width:auto}}
+/* süre çubuğu */
+.fuel{position:absolute;left:10px;right:10px;top:8px;height:12px;border-radius:9px;background:rgba(0,0,0,.12);overflow:hidden;z-index:2}
+.fuel i{display:block;height:100%;width:100%;background:#4FB477;transition:width .2s linear}
+.fuel.low i{background:#e8414e}
+.fuel:before{content:"⛽";position:absolute;left:4px;top:-5px;font-size:13px}
+.fuel[data-i]:before{content:attr(data-i)}
 /* ===== Gezinme (ortak): ikonlu sekmeler, ses düğmesi, yıldız, oyunu ekrana sığdırma ===== */
 nav .ti{margin-right:5px}
 .navx{display:flex;gap:6px;align-items:center;flex:0 0 auto}

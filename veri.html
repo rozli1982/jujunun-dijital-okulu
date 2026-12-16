@@ -296,6 +296,12 @@ input.ok{border-color:#1f8a4c!important;background:#dcf5e6!important}input.no{bo
  .st-yan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:4px 10px;align-items:center}.st-yan #yf{grid-column:1;grid-row:1}.st-yan .claim{grid-column:2;grid-row:1;margin:0;font-size:14px}.st-yan .opts{grid-column:1/-1;grid-row:2;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.st-yan .opts button{min-height:30px;font-size:12px;padding:1px 5px}.st-yan .fig{max-height:115px}.st-yan .claim{padding:3px 8px}.st-yan table.tb{font-size:12px}
  .st-sut{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:2px 8px;align-items:center}.st-sut #ut{grid-column:1/-1}.st-sut #ug{grid-column:1;grid-row:2/span 2}.st-sut .cbt2{grid-column:2;flex-direction:column;gap:3px;padding:0}.st-sut .cbt2>div{flex-direction:row;justify-content:space-between;gap:6px}.st-sut .gctl{grid-column:2}.st-sut .fig.bars{max-height:170px}
  .pbuild{columns:2;column-gap:10px;padding:4px 8px}.pbuild .prow{break-inside:avoid;padding:1px 0}.pst{font-size:15px}.pbt button{min-height:30px;padding:0 6px}.pk2{column-span:all;font-size:13px;margin-bottom:2px}}
+/* süre çubuğu */
+.fuel{position:absolute;left:10px;right:10px;top:8px;height:12px;border-radius:9px;background:rgba(0,0,0,.12);overflow:hidden;z-index:2}
+.fuel i{display:block;height:100%;width:100%;background:#4FB477;transition:width .2s linear}
+.fuel.low i{background:#e8414e}
+.fuel:before{content:"⛽";position:absolute;left:4px;top:-5px;font-size:13px}
+.fuel[data-i]:before{content:attr(data-i)}
 /* ===== Gezinme (ortak): ikonlu sekmeler, ses düğmesi, yıldız, oyunu ekrana sığdırma ===== */
 nav .ti{margin-right:5px}
 .navx{display:flex;gap:6px;align-items:center;flex:0 0 auto}

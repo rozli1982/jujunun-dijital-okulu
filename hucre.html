@@ -326,6 +326,12 @@ table.dt td:first-child{text-align:left}
 @media(max-height:500px) and (orientation:landscape){.st-avc,.st-rob{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center}.st-avc .fig.cellf{max-width:290px;max-height:200px}.fig.robot{max-height:220px;max-width:220px}
  .lens{width:118px;border-width:6px}.knob{gap:2px;font-size:16px}.knob button.big{min-height:34px;min-width:44px;font-size:18px}.mscope{gap:6px;flex-wrap:nowrap}.st-mik .opts{margin-top:4px}
  .stair{margin:2px 0}.stair span{height:calc(18px + var(--h)*8px);font-size:11px;padding:2px 4px}.st-merdiven .opts{grid-template-columns:repeat(4,minmax(0,1fr))}.bone{font-size:26px;display:inline}.belt{height:110px}.bcard{min-height:70px;top:14px}}
+/* süre çubuğu */
+.fuel{position:absolute;left:10px;right:10px;top:8px;height:12px;border-radius:9px;background:rgba(0,0,0,.12);overflow:hidden;z-index:2}
+.fuel i{display:block;height:100%;width:100%;background:#4FB477;transition:width .2s linear}
+.fuel.low i{background:#e8414e}
+.fuel:before{content:"⛽";position:absolute;left:4px;top:-5px;font-size:13px}
+.fuel[data-i]:before{content:attr(data-i)}
 /* ===== Gezinme (ortak): ikonlu sekmeler, ses düğmesi, yıldız, oyunu ekrana sığdırma ===== */
 nav .ti{margin-right:5px}
 .navx{display:flex;gap:6px;align-items:center;flex:0 0 auto}

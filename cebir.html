@@ -321,6 +321,12 @@ button.card2{width:58px;height:76px;border-radius:10px;background:linear-gradien
  .gctl{margin-top:4px}.gctl button{min-height:38px;padding:4px 10px}button.mag{min-height:52px;font-size:22px}.cnt input{min-height:42px;font-size:22px}
  .fchart{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:4px}.fchart>i{transform:rotate(-90deg)}.fyn{gap:8px}.fyn>div{flex-direction:row;gap:3px}.fyn>div>i{transform:rotate(-90deg)}.fchart span{padding:2px 8px}.st-mak .opts{grid-template-columns:repeat(4,minmax(0,1fr))!important}.st-mak .opts button{min-height:40px}
  .eq{padding:2px 8px;font-size:17px}button.slot2{min-height:36px}button.card2{height:56px;width:50px}.hand{margin-top:4px}.fig.bah{max-width:260px}}
+/* süre çubuğu */
+.fuel{position:absolute;left:10px;right:10px;top:8px;height:12px;border-radius:9px;background:rgba(0,0,0,.12);overflow:hidden;z-index:2}
+.fuel i{display:block;height:100%;width:100%;background:#4FB477;transition:width .2s linear}
+.fuel.low i{background:#e8414e}
+.fuel:before{content:"⛽";position:absolute;left:4px;top:-5px;font-size:13px}
+.fuel[data-i]:before{content:attr(data-i)}
 /* ===== Gezinme (ortak): ikonlu sekmeler, ses düğmesi, yıldız, oyunu ekrana sığdırma ===== */
 nav .ti{margin-right:5px}
 .navx{display:flex;gap:6px;align-items:center;flex:0 0 auto}
