@@ -14,18 +14,25 @@ header{text-align:center;margin-bottom:26px}
 @media(prefers-reduced-motion:no-preference){.juju{animation:bob 3s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-8px) scaleX(1.03)}}}
 h1{margin:8px 0 6px;font-size:clamp(28px,6vw,42px);color:#e8590c}
 header p{margin:0;font-size:18px;color:#4a5878}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
-.card{display:flex;gap:16px;align-items:center;text-decoration:none;color:inherit;background:#fff;border-radius:22px;padding:22px;box-shadow:0 6px 18px rgba(31,42,68,.10);border:3px solid transparent;transition:transform .15s,border-color .15s}
-a.card:hover,a.card:focus-visible{transform:translateY(-3px);border-color:var(--c);outline:none}
-.ic{flex:none;width:72px;height:72px;border-radius:18px;display:grid;place-items:center;font-size:40px;background:var(--b)}
-.card h2{margin:0 0 4px;font-size:21px;color:var(--c)}
-.card p{margin:0 0 6px;font-size:15px;color:#4a5878}
-.ders{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--b);color:var(--c)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:20px}
+.card{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:linear-gradient(160deg,var(--b) 0%,#fff 55%);border-radius:24px;overflow:hidden;box-shadow:0 8px 20px rgba(31,42,68,.12);border:3px solid var(--b);transition:transform .15s,border-color .15s,box-shadow .15s}
+a.card:hover,a.card:focus-visible{transform:translateY(-4px) rotate(-.4deg);border-color:var(--c);box-shadow:0 12px 26px rgba(31,42,68,.18);outline:none}
+.band{background:var(--c);color:#fff;font-size:13px;font-weight:700;padding:6px 14px;line-height:1.3;opacity:.92}
+.body{display:flex;align-items:center;gap:14px;padding:16px 16px 8px}
+.ic{flex:none;width:84px;height:84px;border-radius:22px;display:grid;place-items:center;font-size:50px;background:#fff;box-shadow:inset 0 0 0 3px var(--b),0 4px 10px rgba(31,42,68,.10)}
+.tt{flex:1;min-width:0}
+.card h2{margin:0 0 6px;font-size:25px;line-height:1.15;font-weight:900;color:var(--c)}
+.cnt{display:inline-block;white-space:nowrap;font-size:14px;font-weight:800;color:#1f2a44}
+.go{margin:auto 16px 16px;text-align:center;background:var(--c);color:#fff;font-weight:900;font-size:18px;padding:11px 14px;border-radius:16px;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+a.card:hover .go{filter:brightness(1.08)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:4px 16px 14px}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:700;padding:5px 10px 5px 6px;border-radius:99px;background:#fff;border:2px solid var(--b);color:#1f2a44}
+.chip i{font-style:normal;font-size:17px}
+.chip.more{background:var(--c);color:#fff;border-color:var(--c);padding-left:10px}
+@media(max-width:420px){.card h2{font-size:22px}.ic{width:70px;height:70px;font-size:42px}}
 .sinif{display:inline-block;margin-top:12px;font-size:16px;font-weight:800;padding:5px 16px;border-radius:99px;background:#e8590c;color:#fff}
 .ders-b{margin:34px 0 4px;font-size:26px;color:#1f2a44;display:flex;align-items:center;gap:10px}
 .donem{margin:18px 0 10px;font-size:17px;font-weight:800;color:#4a5878;border-bottom:2px dashed #c9d3e6;padding-bottom:6px}
-.uno{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.3px;text-transform:uppercase;color:var(--c);margin-bottom:2px}
-.oyunad{display:block;font-size:14px;font-weight:700;color:#4a5878;margin:0 0 6px}
 .no{display:inline-block;min-width:24px;font-size:13px;font-weight:800;color:#fff;background:var(--c);border-radius:99px;padding:2px 8px;margin-right:6px;vertical-align:2px}
 div.card.yakinda{background:#f6f8fc;box-shadow:none;border:2px dashed #c9d3e6;opacity:.8}
 div.card.yakinda .ic{filter:grayscale(1);opacity:.6}
@@ -54,202 +61,280 @@ div.card.yakinda .ic{filter:grayscale(1);opacity:.6}
 <h2 class="ders-b">🔢 Matematik</h2>
 <div class="donem">1. Dönem</div>
 <div class="grid">
-<a class="card" href="geometri.html" style="--c:#6C63E8;--b:#6C63E822">
-<div class="ic">📐</div>
-<div><span class="uno">1. Tema</span><h2>Geometrik Şekiller</h2><span class="oyunad">🎮 Juju'nun Geometri Kampı</span><p>Doğru, ışın, açılar, çokgenler, üçgenler ve çember</p><span class="ders">Oyna →</span></div>
+<a class="card" href="geometri.html" style="--c:#6C63E8;--b:#6C63E822" title="Doğru, ışın, açılar, çokgenler, üçgenler ve çember">
+<div class="band">1. Tema · Geometrik Şekiller</div>
+<div class="body"><div class="ic">📐</div><div class="tt"><h2>Geometri Kampı</h2><span class="cnt">🎮 10 oyun</span></div></div>
+<div class="chips"><span class="chip"><i>🔦</i>Uç Ustası</span><span class="chip"><i>🎯</i>Açı Topçusu</span><span class="chip"><i>✂️</i>Makas Açıları</span><span class="chip"><i>🍰</i>Açı Dilimleri</span><span class="chip more">+6 oyun</span></div>
+<span class="go">Oyna ▶</span>
 </a>
-<a class="card" href="sayi.html" style="--c:#7048e8;--b:#f0ebff">
-<div class="ic">🏙️</div>
-<div><span class="uno">2. Tema</span><h2>Sayılar ve Nicelikler (1)</h2><span class="oyunad">🎮 Juju'nun Sayı Şehri</span><p>Doğal sayılar: basamak, okuma-yazma, yuvarlama, karşılaştırma</p><span class="ders">Oyna →</span></div>
+<a class="card" href="sayi.html" style="--c:#7048e8;--b:#f0ebff" title="Doğal sayılar: basamak, okuma-yazma, yuvarlama, karşılaştırma">
+<div class="band">2. Tema · Sayılar ve Nicelikler (1)</div>
+<div class="body"><div class="ic">🏙️</div><div class="tt"><h2>Sayı Şehri</h2><span class="cnt">🎮 12 oyun</span></div></div>
+<div class="chips"><span class="chip"><i>🧮</i>Abaküs Yarışı</span><span class="chip"><i>⛰️</i>Yuvarlama Tepesi</span><span class="chip"><i>🧤</i>Kaleci Juju</span><span class="chip"><i>🏰</i>Bölük Kulesi</span><span class="chip more">+8 oyun</span></div>
+<span class="go">Oyna ▶</span>
 </a>
-<a class="card" href="olcu.html" style="--c:#1c7ed6;--b:#e7f1ff">
-<div class="ic">📏</div>
-<div><span class="uno">3. Tema</span><h2>Geometrik Nicelikler</h2><span class="oyunad">🎮 Juju'nun Ölçü Atölyesi</span><p>Dikdörtgen ve karenin çevresi ve alanı</p><span class="ders">Oyna →</span></div>
+<a class="card" href="olcu.html" style="--c:#1c7ed6;--b:#e7f1ff" title="Dikdörtgen ve karenin çevresi ve alanı">
+<div class="band">3. Tema · Geometrik Nicelikler</div>
+<div class="body"><div class="ic">📏</div><div class="tt"><h2>Ölçü Atölyesi</h2><span class="cnt">🎮 12 oyun</span></div></div>
+<div class="chips"><span class="chip"><i>🎈</i>Balon Patlat</span><span class="chip"><i>☄️</i>Meteor Avcısı</span><span class="chip"><i>🐍</i>Sayı Yılanı</span><span class="chip"><i>🐑</i>Çit Ustası</span><span class="chip more">+8 oyun</span></div>
+<span class="go">Oyna ▶</span>
 </a>
 </div>
 <div class="donem">2. Dönem</div>
 <div class="grid">
-<a class="card" href="kesir.html" style="--c:#e8590c;--b:#fff0e0">
-<div class="ic">🍕</div>
-<div><span class="uno">4. Tema</span><h2>Sayılar ve Nicelikler (2)</h2><span class="oyunad">🎮 Juju'nun Kesir Pastanesi</span><p>Kesir gösterimleri, denk kesirler, ondalık gösterim, yüzde, karşılaştırma</p><span class="ders">Oyna →</span></div>
+<a class="card" href="kesir.html" style="--c:#e8590c;--b:#fff0e0" title="Kesir gösterimleri, denk kesirler, ondalık gösterim, yüzde, karşılaştırma">
+<div class="band">4. Tema · Sayılar ve Nicelikler (2)</div>
+<div class="body"><div class="ic">🍕</div><div class="tt"><h2>Kesir Pastanesi</h2><span class="cnt">🎮 10 oyun</span></div></div>
+<div class="chips"><span class="chip"><i>🍕</i>Pizzacı Juju</span><span class="chip"><i>🪂</i>Paraşüt İnişi</span><span class="chip"><i>⚖️</i>Kesir Terazisi</span><span class="chip"><i>🧱</i>Duvar Ustası</span><span class="chip more">+6 oyun</span></div>
+<span class="go">Oyna ▶</span>
 </a>
-<a class="card" href="veri.html" style="--c:#2E86AB;--b:#2E86AB22">
-<div class="ic">📊</div>
-<div><span class="uno">5. Tema</span><h2>İstatistiksel Araştırma Süreci</h2><span class="oyunad">🎮 Juju'nun Veri Dedektifleri</span><p>Araştırma sorusu, çetele, sıklık tablosu, sütun, daire, nokta ve şekil grafikleri</p><span class="ders">Oyna →</span></div>
+<a class="card" href="veri.html" style="--c:#2E86AB;--b:#2E86AB22" title="Araştırma sorusu, çetele, sıklık tablosu, sütun, daire, nokta ve şekil grafikleri">
+<div class="band">5. Tema · İstatistiksel Araştırma Süreci</div>
+<div class="body"><div class="ic">📊</div><div class="tt"><h2>Veri Dedektifleri</h2><span class="cnt">🎮 10 oyun</span></div></div>
+<div class="chips"><span class="chip"><i>👀</i>Gözlem Kulübesi</span><span class="chip"><i>📋</i>Sıklık Tablosu</span><span class="chip"><i>📊</i>Sütun İnşaatçısı</span><span class="chip"><i>🥧</i>Pasta Ustası</span><span class="chip more">+6 oyun</span></div>
+<span class="go">Oyna ▶</span>
 </a>
-<a class="card" href="cebir.html" style="--c:#2F9E6B;--b:#2F9E6B22">
-<div class="ic">⚖️</div>
-<div><span class="uno">6. Tema</span><h2>İşlemlerle Cebirsel Düşünme</h2><span class="oyunad">🎮 Juju'nun Cebir Laboratuvarı</span><p>Eşitlik, işlem özellikleri, işlem önceliği, örüntüler, algoritma</p><span class="ders">Oyna →</span></div>
+<a class="card" href="cebir.html" style="--c:#2F9E6B;--b:#2F9E6B22" title="Eşitlik, işlem özellikleri, işlem önceliği, örüntüler, algoritma">
+<div class="band">6. Tema · İşlemlerle Cebirsel Düşünme</div>
+<div class="body"><div class="ic">⚖️</div><div class="tt"><h2>Cebir Laboratuvarı</h2><span class="cnt">🎮 10 oyun</span></div></div>
+<div class="chips"><span class="chip"><i>🏗️</i>Vinç Dengesi</span><span class="chip"><i>🧲</i>Sayı Mıknatısı</span><span class="chip"><i>🌻</i>Dağılma Bahçesi</span><span class="chip"><i>🚦</i>İşlem Trafiği</span><span class="chip more">+6 oyun</span></div>
+<span class="go">Oyna ▶</span>
 </a>
-<a class="card" href="olasilik.html" style="--c:#7B2CBF;--b:#7B2CBF22">
-<div class="ic">🎲</div>
-<div><span class="uno">7. Tema</span><h2>Veriden Olasılığa</h2><span class="oyunad">🎮 Juju'nun Şans Laboratuvarı</span><p>İmkânsız, olası, kesin; olasılık doğrusu, torbalar, deneyle tahmin</p><span class="ders">Oyna →</span></div>
+<a class="card" href="olasilik.html" style="--c:#7B2CBF;--b:#7B2CBF22" title="İmkânsız, olası, kesin; olasılık doğrusu, torbalar, deneyle tahmin">
+<div class="band">7. Tema · Veriden Olasılığa</div>
+<div class="body"><div class="ic">🎲</div><div class="tt"><h2>Şans Laboratuvarı</h2><span class="cnt">🎮 6 oyun</span></div></div>
+<div class="chips"><span class="chip"><i>📏</i>Şans Çizgisi</span><span class="chip"><i>🎒</i>Torba Seçici</span><span class="chip"><i>🎡</i>Çark Ustası</span><span class="chip"><i>🔍</i>Durum Avcısı</span><span class="chip more">+2 oyun</span></div>
+<span class="go">Oyna ▶</span>
 </a>
 </div>
 <h2 class="ders-b">🔬 Fen Bilimleri</h2>
 <div class="donem">1. Dönem</div>
 <div class="grid">
-<a class="card" href="gokyuzu.html" style="--c:#3D348B;--b:#3D348B22">
-<div class="ic">🌙</div>
-<div><span class="uno">1. Ünite</span><h2>Gökyüzündeki Komşularımız ve Biz</h2><span class="oyunad">🎮 Juju'nun Gökyüzü Gözlemevi</span><p>Güneş, Ay, Ay'ın evreleri, dönme ve dolanma</p><span class="ders">Oyna →</span></div>
+<a class="card" href="gokyuzu.html" style="--c:#3D348B;--b:#3D348B22" title="Güneş, Ay, Ay'ın evreleri, dönme ve dolanma">
+<div class="band">1. Ünite · Gökyüzündeki Komşularımız ve Biz</div>
+<div class="body"><div class="ic">🌙</div><div class="tt"><h2>Gökyüzü Gözlemevi</h2><span class="cnt">🎮 7 oyun</span></div></div>
+<div class="chips"><span class="chip"><i>🌙</i>Evre Ustası</span><span class="chip"><i>🔭</i>Gece Gözlemcisi</span><span class="chip"><i>🌍</i>Hareket Kartları</span><span class="chip"><i>🧊</i>Küp Kulesi</span><span class="chip more">+3 oyun</span></div>
+<span class="go">Oyna ▶</span>
 </a>
-<a class="card" href="kuvvet.html" style="--c:#E76F51;--b:#E76F5122">
-<div class="ic">💪</div>
-<div><span class="uno">2. Ünite</span><h2>Kuvveti Tanıyalım</h2><span class="oyunad">🎮 Juju'nun Kuvvet Laboratuvarı</span><p>Kuvvet, dinamometre, kütle ve ağırlık, sürtünme</p><span class="ders">Oyna →</span></div>
+<a class="card" href="kuvvet.html" style="--c:#E76F51;--b:#E76F5122" title="Kuvvet, dinamometre, kütle ve ağırlık, sürtünme">
+<div class="band">2. Ünite · Kuvveti Tanıyalım</div>
+<div class="body"><div class="ic">💪</div><div class="tt"><h2>Kuvvet Laboratuvarı</h2><span class="cnt">🎮 7 oyun</span></div></div>
+<div class="chips"><span class="chip"><i>⚖️</i>Dinamometre Okuyucu</span><span class="chip"><i>⚽</i>Kuvvetin Etkileri</span><span class="chip"><i>🧺</i>Kütle mi, Ağırlık mı?</span><span class="chip"><i>🪐</i>Gezegen Tartısı</span><span class="chip more">+3 oyun</span></div>
+<span class="go">Oyna ▶</span>
 </a>
-<a class="card" href="hucre.html" style="--c:#2A9D8F;--b:#2A9D8F22">
-<div class="ic">🔬</div>
-<div><span class="uno">3. Ünite</span><h2>Canlıların Yapısına Yolculuk</h2><span class="oyunad">🎮 Juju'nun Hücre Keşfi</span><p>Hücre, organeller, hücreden organizmaya, iskelet ve kaslar</p><span class="ders">Oyna →</span></div>
+<a class="card" href="hucre.html" style="--c:#2A9D8F;--b:#2A9D8F22" title="Hücre, organeller, hücreden organizmaya, iskelet ve kaslar">
+<div class="band">3. Ünite · Canlıların Yapısına Yolculuk</div>
+<div class="body"><div class="ic">🔬</div><div class="tt"><h2>Hücre Keşfi</h2><span class="cnt">🎮 7 oyun</span></div></div>
+<div class="chips"><span class="chip"><i>🎯</i>Organel Avcısı</span><span class="chip"><i>🔬</i>Mikroskop Odak</span><span class="chip"><i>🪜</i>Yapı Merdiveni</span><span class="chip"><i>🏛️</i>Kemik Müzesi</span><span class="chip more">+3 oyun</span></div>
+<span class="go">Oyna ▶</span>
 </a>
 </div>
 <div class="donem">2. Dönem</div>
 <div class="grid">
-<a class="card" href="isik.html" style="--c:#F2A541;--b:#F2A54122">
-<div class="ic">💡</div>
-<div><span class="uno">4. Ünite</span><h2>Işığın Dünyası</h2><span class="oyunad">🎮 Juju'nun Işık Atölyesi</span><p>Işığın yayılması, saydamlık, tam gölge</p><span class="ders">Oyna →</span></div>
+<a class="card" href="isik.html" style="--c:#F2A541;--b:#F2A54122" title="Işığın yayılması, saydamlık, tam gölge">
+<div class="band">4. Ünite · Işığın Dünyası</div>
+<div class="body"><div class="ic">💡</div><div class="tt"><h2>Işık Atölyesi</h2><span class="cnt">🎮 6 oyun</span></div></div>
+<div class="chips"><span class="chip"><i>🔦</i>Gölge Ustası</span><span class="chip"><i>🕳️</i>Delikli Kartonlar</span><span class="chip"><i>🏷️</i>Madde Etiketçisi</span><span class="chip"><i>🃏</i>Gölge Hafızası</span><span class="chip more">+2 oyun</span></div>
+<span class="go">Oyna ▶</span>
 </a>
-<a class="card" href="madde.html" style="--c:#0077B6;--b:#0077B622">
-<div class="ic">🧊</div>
-<div><span class="uno">5. Ünite</span><h2>Maddenin Doğası</h2><span class="oyunad">🎮 Juju'nun Madde Mutfağı</span><p>Tanecikli yapı, ısı ve sıcaklık, hâl değişimi, iletkenlik</p><span class="ders">Oyna →</span></div>
+<a class="card" href="madde.html" style="--c:#0077B6;--b:#0077B622" title="Tanecikli yapı, ısı ve sıcaklık, hâl değişimi, iletkenlik">
+<div class="band">5. Ünite · Maddenin Doğası</div>
+<div class="body"><div class="ic">🧊</div><div class="tt"><h2>Madde Mutfağı</h2><span class="cnt">🎮 6 oyun</span></div></div>
+<div class="chips"><span class="chip"><i>🔥</i>Isıtıcı Ustası</span><span class="chip"><i>🗺️</i>Hâl Rotası</span><span class="chip"><i>🥤</i>Karışım Ustası</span><span class="chip"><i>🛠️</i>Yalıtım Mühendisi</span><span class="chip more">+2 oyun</span></div>
+<span class="go">Oyna ▶</span>
 </a>
-<a class="card" href="elektrik.html" style="--c:#3A86FF;--b:#3A86FF22">
-<div class="ic">🔌</div>
-<div><span class="uno">6. Ünite</span><h2>Yaşamımızdaki Elektrik</h2><span class="oyunad">🎮 Juju'nun Elektrik Laboratuvarı</span><p>Devre sembolleri, devre şeması, ampul parlaklığı, deney</p><span class="ders">Oyna →</span></div>
+<a class="card" href="elektrik.html" style="--c:#3A86FF;--b:#3A86FF22" title="Devre sembolleri, devre şeması, ampul parlaklığı, deney">
+<div class="band">6. Ünite · Yaşamımızdaki Elektrik</div>
+<div class="body"><div class="ic">🔌</div><div class="tt"><h2>Elektrik Laboratuvarı</h2><span class="cnt">🎮 6 oyun</span></div></div>
+<div class="chips"><span class="chip"><i>🧰</i>Devre Tamircisi</span><span class="chip"><i>🔣</i>Sembol Eşleştir</span><span class="chip"><i>🌟</i>Parlaklık Sırası</span><span class="chip"><i>🔧</i>Şemadan Devreye</span><span class="chip more">+2 oyun</span></div>
+<span class="go">Oyna ▶</span>
 </a>
-<a class="card" href="geridonusum.html" style="--c:#6A994E;--b:#6A994E22">
-<div class="ic">♻️</div>
-<div><span class="uno">7. Ünite</span><h2>Sürdürülebilir Yaşam ve Geri Dönüşüm</h2><span class="oyunad">🎮 Juju'nun Yeşil Gezegeni</span><p>Atıkları ayırma, geri ve ileri dönüşüm, sıfır atık</p><span class="ders">Oyna →</span></div>
+<a class="card" href="geridonusum.html" style="--c:#6A994E;--b:#6A994E22" title="Atıkları ayırma, geri ve ileri dönüşüm, sıfır atık">
+<div class="band">7. Ünite · Sürdürülebilir Yaşam ve Geri Dönüşüm</div>
+<div class="body"><div class="ic">♻️</div><div class="tt"><h2>Yeşil Gezegen</h2><span class="cnt">🎮 6 oyun</span></div></div>
+<div class="chips"><span class="chip"><i>🧺</i>Atık Yakalayıcı</span><span class="chip"><i>🛗</i>Sıfır Atık Asansörü</span><span class="chip"><i>🌳</i>Ağaç Kurtarıcı</span><span class="chip"><i>🪡</i>Dönüşüm Atölyesi</span><span class="chip more">+2 oyun</span></div>
+<span class="go">Oyna ▶</span>
 </a>
 </div>
 <h2 class="ders-b">📖 Türkçe</h2>
 <div class="donem">1. Dönem</div>
 <div class="grid">
-<a class="card" href="turkce1.html" style="--c:#F6A04D;--b:#F6A04D22">
-<div class="ic">🎲</div>
-<div><span class="uno">1. Tema</span><h2>Oyun Dünyası</h2><span class="oyunad">🎮 Juju'nun Türkçesi</span><p>Eş, zıt, eş sesli kelimeler, hece, nokta, isim ve fiil</p><span class="ders">Oyna →</span></div>
+<a class="card" href="turkce1.html" style="--c:#F6A04D;--b:#F6A04D22" title="Eş, zıt, eş sesli kelimeler, hece, nokta, isim ve fiil">
+<div class="band">1. Tema</div>
+<div class="body"><div class="ic">🎲</div><div class="tt"><h2>Oyun Dünyası</h2><span class="cnt">🎮 4 oyun</span></div></div>
+<div class="chips"><span class="chip"><i>✂️</i>Hece Makası</span><span class="chip"><i>🪞</i>Sihirli Ayna</span><span class="chip"><i>⏺️</i>Nokta Koyucu</span><span class="chip"><i>🏭</i>Sözcük Fabrikası</span></div>
+<span class="go">Oyna ▶</span>
 </a>
-<a class="card" href="turkce2.html" style="--c:#E5484D;--b:#E5484D22">
-<div class="ic">🇹🇷</div>
-<div><span class="uno">2. Tema</span><h2>Atatürk'ü Tanımak</h2><span class="oyunad">🎮 Juju'nun Türkçesi</span><p>İkileme, büyük harf, virgül, sıfatlar, hikâye unsurları</p><span class="ders">Oyna →</span></div>
+<a class="card" href="turkce2.html" style="--c:#E5484D;--b:#E5484D22" title="İkileme, büyük harf, virgül, sıfatlar, hikâye unsurları">
+<div class="band">2. Tema</div>
+<div class="body"><div class="ic">🎖️</div><div class="tt"><h2>Atatürk'ü Tanımak</h2><span class="cnt">🎮 4 oyun</span></div></div>
+<div class="chips"><span class="chip"><i>🔠</i>Büyük Harf Tamircisi</span><span class="chip"><i>💪</i>Kelime Kuvvetlendirici</span><span class="chip"><i>🧭</i>Hikâye Haritası</span><span class="chip"><i>🎞️</i>Atatürk Zaman Şeridi</span></div>
+<span class="go">Oyna ▶</span>
 </a>
-<a class="card" href="turkce3.html" style="--c:#F2A33A;--b:#F2A33A22">
-<div class="ic">😊</div>
-<div><span class="uno">3. Tema</span><h2>Duygularımı Tanıyorum</h2><span class="oyunad">🎮 Juju'nun Türkçesi</span><p>Deyim, atasözü, ünlem, isim türleri, duygu sözcükleri</p><span class="ders">Oyna →</span></div>
+<a class="card" href="turkce3.html" style="--c:#F2A33A;--b:#F2A33A22" title="Deyim, atasözü, ünlem, isim türleri, duygu sözcükleri">
+<div class="band">3. Tema</div>
+<div class="body"><div class="ic">😊</div><div class="tt"><h2>Duygularımı Tanıyorum</h2><span class="cnt">🎮 4 oyun</span></div></div>
+<div class="chips"><span class="chip"><i>😊</i>Duygu Yüzleri</span><span class="chip"><i>🥠</i>Atasözü Kurabiyesi</span><span class="chip"><i>🪪</i>İsim Kimliği</span><span class="chip"><i>💬</i>Konuşma Balonları</span></div>
+<span class="go">Oyna ▶</span>
 </a>
 </div>
 <div class="donem">2. Dönem</div>
 <div class="grid">
-<a class="card" href="turkce4.html" style="--c:#B08FE8;--b:#B08FE822">
-<div class="ic">🎎</div>
-<div><span class="uno">4. Tema</span><h2>Geleneklerimiz</h2><span class="oyunad">🎮 Juju'nun Türkçesi</span><p>Sayıların yazımı, kesme işareti, karşılaştırma, özetleme</p><span class="ders">Oyna →</span></div>
+<a class="card" href="turkce4.html" style="--c:#B08FE8;--b:#B08FE822" title="Sayıların yazımı, kesme işareti, karşılaştırma, özetleme">
+<div class="band">4. Tema</div>
+<div class="body"><div class="ic">🎎</div><div class="tt"><h2>Geleneklerimiz</h2><span class="cnt">🎮 4 oyun</span></div></div>
+<div class="chips"><span class="chip"><i>✏️</i>Kesme Kalemi</span><span class="chip"><i>🧰</i>Gelenek Sandığı</span><span class="chip"><i>📮</i>Zamir Postası</span><span class="chip"><i>🪣</i>Özet Elekçisi</span></div>
+<span class="go">Oyna ▶</span>
 </a>
-<a class="card" href="turkce5.html" style="--c:#2A9D8F;--b:#2A9D8F22">
-<div class="ic">💬</div>
-<div><span class="uno">5. Tema</span><h2>İletişim ve Sosyal İlişkiler</h2><span class="oyunad">🎮 Juju'nun Türkçesi</span><p>Tırnak işareti, zaman sözcükleri, açık ve örtük anlam</p><span class="ders">Oyna →</span></div>
+<a class="card" href="turkce5.html" style="--c:#2A9D8F;--b:#2A9D8F22" title="Tırnak işareti, zaman sözcükleri, açık ve örtük anlam">
+<div class="band">5. Tema</div>
+<div class="body"><div class="ic">💬</div><div class="tt"><h2>İletişim ve Sosyal İlişkiler</h2><span class="cnt">🎮 4 oyun</span></div></div>
+<div class="chips"><span class="chip"><i>👣</i>Adım Adım</span><span class="chip"><i>⚠️</i>Çelişki Avcısı</span><span class="chip"><i>❝</i>Tırnak Kıskacı</span><span class="chip"><i>🕵️</i>Gizli Mesaj</span></div>
+<span class="go">Oyna ▶</span>
 </a>
-<a class="card" href="turkce6.html" style="--c:#4FB477;--b:#4FB47722">
-<div class="ic">🥗</div>
-<div><span class="uno">6. Tema</span><h2>Sağlıklı Yaşıyorum</h2><span class="oyunad">🎮 Juju'nun Türkçesi</span><p>Bilgilendirici metin, örnekleme, tartışma</p><span class="ders">Oyna →</span></div>
+<a class="card" href="turkce6.html" style="--c:#4FB477;--b:#4FB47722" title="Bilgilendirici metin, örnekleme, tartışma">
+<div class="band">6. Tema</div>
+<div class="body"><div class="ic">🥗</div><div class="tt"><h2>Sağlıklı Yaşıyorum</h2><span class="cnt">🎮 4 oyun</span></div></div>
+<div class="chips"><span class="chip"><i>🌉</i>Gerekçe Köprüsü</span><span class="chip"><i>🗂️</i>Bilgi Kartı</span><span class="chip"><i>💡</i>Örnek Ver</span><span class="chip"><i>📰</i>Gazete Başlığı</span></div>
+<span class="go">Oyna ▶</span>
 </a>
 </div>
-<h2 class="ders-b">🇬🇧 İngilizce</h2>
+<h2 class="ders-b">🌐 İngilizce</h2>
 <div class="donem">1. Dönem</div>
 <div class="grid">
-<a class="card" href="ingilizce1.html" style="--c:#6C9BF2;--b:#6C9BF222">
-<div class="ic">🏫</div>
-<div><span class="uno">1. Tema</span><h2>School Life</h2><span class="oyunad">🎮 Juju'nun İngilizcesi</span><p>Okul, kulüpler, ülkeler, bayramlar</p><span class="ders">Oyna →</span></div>
+<a class="card" href="ingilizce1.html" style="--c:#6C9BF2;--b:#6C9BF222" title="Okul, kulüpler, ülkeler, bayramlar">
+<div class="band">1. Tema</div>
+<div class="body"><div class="ic">🏫</div><div class="tt"><h2>School Life</h2><span class="cnt">🎮 5 oyun</span></div></div>
+<div class="chips"><span class="chip"><i>🛂</i>Pasaport Ofisi</span><span class="chip"><i>🥐</i>Harf Fırını</span><span class="chip"><i>📻</i>Radyo Juju</span><span class="chip"><i>🌉</i>Cümle Köprüsü</span><span class="chip more">+1 oyun</span></div>
+<span class="go">Oyna ▶</span>
 </a>
-<a class="card" href="ingilizce2.html" style="--c:#B08FE8;--b:#B08FE822">
-<div class="ic">📚</div>
-<div><span class="uno">2. Tema</span><h2>Classroom Life</h2><span class="oyunad">🎮 Juju'nun İngilizcesi</span><p>Sınıf kuralları, dersler, eşyalar, saatler</p><span class="ders">Oyna →</span></div>
+<a class="card" href="ingilizce2.html" style="--c:#B08FE8;--b:#B08FE822" title="Sınıf kuralları, dersler, eşyalar, saatler">
+<div class="band">2. Tema</div>
+<div class="body"><div class="ic">📚</div><div class="tt"><h2>Classroom Life</h2><span class="cnt">🎮 5 oyun</span></div></div>
+<div class="chips"><span class="chip"><i>🕰️</i>Saat Kulesi</span><span class="chip"><i>⛄</i>Kardan Adam</span><span class="chip"><i>🗣️</i>Juju Diyor Ki</span><span class="chip"><i>❌</i>XOX Düellosu</span><span class="chip more">+1 oyun</span></div>
+<span class="go">Oyna ▶</span>
 </a>
-<a class="card" href="ingilizce3.html" style="--c:#F46B7F;--b:#F46B7F22">
-<div class="ic">🧑</div>
-<div><span class="uno">3. Tema</span><h2>Personal Life</h2><span class="oyunad">🎮 Juju'nun İngilizcesi</span><p>Dış görünüş, kıyafetler, günlük rutin</p><span class="ders">Oyna →</span></div>
+<a class="card" href="ingilizce3.html" style="--c:#F46B7F;--b:#F46B7F22" title="Dış görünüş, kıyafetler, günlük rutin">
+<div class="band">3. Tema</div>
+<div class="body"><div class="ic">🧑</div><div class="tt"><h2>Personal Life</h2><span class="cnt">🎮 5 oyun</span></div></div>
+<div class="chips"><span class="chip"><i>🎨</i>Portre Stüdyosu</span><span class="chip"><i>🟩</i>Renkli Tahmin</span><span class="chip"><i>📝</i>Kayıp Kelime</span><span class="chip"><i>🐞</i>Hata Avcısı</span><span class="chip more">+1 oyun</span></div>
+<span class="go">Oyna ▶</span>
 </a>
-<a class="card" href="ingilizce4.html" style="--c:#4FB477;--b:#4FB47722">
-<div class="ic">👨‍👩‍👧</div>
-<div><span class="uno">4. Tema</span><h2>Family Life</h2><span class="oyunad">🎮 Juju'nun İngilizcesi</span><p>Aile, ev işleri, şimdiki zaman, hobiler</p><span class="ders">Oyna →</span></div>
+<a class="card" href="ingilizce4.html" style="--c:#4FB477;--b:#4FB47722" title="Aile, ev işleri, şimdiki zaman, hobiler">
+<div class="band">4. Tema</div>
+<div class="body"><div class="ic">👨‍👩‍👧</div><div class="tt"><h2>Family Life</h2><span class="cnt">🎮 5 oyun</span></div></div>
+<div class="chips"><span class="chip"><i>🌳</i>Aile Ağacı</span><span class="chip"><i>🔎</i>Kelime Avı</span><span class="chip"><i>⌨️</i>Hızlı Daktilo</span><span class="chip"><i>🖼️</i>Gizli Resim</span><span class="chip more">+1 oyun</span></div>
+<span class="go">Oyna ▶</span>
 </a>
 </div>
 <div class="donem">2. Dönem</div>
 <div class="grid">
-<a class="card" href="ingilizce5.html" style="--c:#2A9D8F;--b:#2A9D8F22">
-<div class="ic">🏙️</div>
-<div><span class="uno">5. Tema</span><h2>Life in the Neighbourhood &amp; City</h2><span class="oyunad">🎮 Juju'nun İngilizcesi</span><p>Şehirdeki yerler, evler, yol tarifi</p><span class="ders">Oyna →</span></div>
+<a class="card" href="ingilizce5.html" style="--c:#2A9D8F;--b:#2A9D8F22" title="Şehirdeki yerler, evler, yol tarifi">
+<div class="band">5. Tema</div>
+<div class="body"><div class="ic">🏙️</div><div class="tt"><h2>Life in the Neighbourhood &amp; City</h2><span class="cnt">🎮 5 oyun</span></div></div>
+<div class="chips"><span class="chip"><i>🗺️</i>Şehir Rehberi</span><span class="chip"><i>🔎</i>Kelime Avı</span><span class="chip"><i>🗣️</i>Juju Diyor Ki</span><span class="chip"><i>🐞</i>Hata Avcısı</span><span class="chip more">+1 oyun</span></div>
+<span class="go">Oyna ▶</span>
 </a>
-<a class="card" href="ingilizce6.html" style="--c:#F6A04D;--b:#F6A04D22">
-<div class="ic">🍕</div>
-<div><span class="uno">6. Tema</span><h2>Life in the World</h2><span class="oyunad">🎮 Juju'nun İngilizcesi</span><p>Yiyecekler, restoranda sipariş, tarifler</p><span class="ders">Oyna →</span></div>
+<a class="card" href="ingilizce6.html" style="--c:#F6A04D;--b:#F6A04D22" title="Yiyecekler, restoranda sipariş, tarifler">
+<div class="band">6. Tema</div>
+<div class="body"><div class="ic">🍕</div><div class="tt"><h2>Life in the World</h2><span class="cnt">🎮 5 oyun</span></div></div>
+<div class="chips"><span class="chip"><i>🍽️</i>Juju'nun Restoranı</span><span class="chip"><i>⌨️</i>Hızlı Daktilo</span><span class="chip"><i>📻</i>Radyo Juju</span><span class="chip"><i>❌</i>XOX Düellosu</span><span class="chip more">+1 oyun</span></div>
+<span class="go">Oyna ▶</span>
 </a>
-<a class="card" href="ingilizce7.html" style="--c:#4FB477;--b:#4FB47722">
-<div class="ic">🦁</div>
-<div><span class="uno">7. Tema</span><h2>Life in Nature</h2><span class="oyunad">🎮 Juju'nun İngilizcesi</span><p>Hayvanlar, yetenekler, yaşam alanları</p><span class="ders">Oyna →</span></div>
+<a class="card" href="ingilizce7.html" style="--c:#4FB477;--b:#4FB47722" title="Hayvanlar, yetenekler, yaşam alanları">
+<div class="band">7. Tema</div>
+<div class="body"><div class="ic">🦁</div><div class="tt"><h2>Life in Nature</h2><span class="cnt">🎮 5 oyun</span></div></div>
+<div class="chips"><span class="chip"><i>🏅</i>Hayvan Olimpiyatı</span><span class="chip"><i>⛄</i>Kardan Adam</span><span class="chip"><i>🌼</i>Çiçek Topla</span><span class="chip"><i>🖼️</i>Gizli Resim</span><span class="chip more">+1 oyun</span></div>
+<span class="go">Oyna ▶</span>
 </a>
-<a class="card" href="ingilizce8.html" style="--c:#6C9BF2;--b:#6C9BF222">
-<div class="ic">🚀</div>
-<div><span class="uno">8. Tema</span><h2>Life in the Universe &amp; Future</h2><span class="oyunad">🎮 Juju'nun İngilizcesi</span><p>Dünya ve uzay, tatiller, be going to</p><span class="ders">Oyna →</span></div>
+<a class="card" href="ingilizce8.html" style="--c:#6C9BF2;--b:#6C9BF222" title="Dünya ve uzay, tatiller, be going to">
+<div class="band">8. Tema</div>
+<div class="body"><div class="ic">🚀</div><div class="tt"><h2>Life in the Universe &amp; Future</h2><span class="cnt">🎮 5 oyun</span></div></div>
+<div class="chips"><span class="chip"><i>🗓️</i>Tatil Takvimi</span><span class="chip"><i>🟩</i>Renkli Tahmin</span><span class="chip"><i>🥐</i>Harf Fırını</span><span class="chip"><i>💭</i>Çizgi Roman</span><span class="chip more">+1 oyun</span></div>
+<span class="go">Oyna ▶</span>
 </a>
 </div>
 <h2 class="ders-b">🌍 Sosyal Bilgiler</h2>
 <div class="donem">1. Dönem</div>
 <div class="grid">
-<a class="card" href="sosyal1.html" style="--c:#3D7DD8;--b:#3D7DD822">
-<div class="ic">🤝</div>
-<div><span class="uno">1. Ünite</span><h2>Birlikte Yaşamak</h2><span class="oyunad">🎮 Juju'nun Sosyal Bilgileri</span><p>Gruplar ve roller, kültüre saygı, yardımlaşma</p><span class="ders">Oyna →</span></div>
+<a class="card" href="sosyal1.html" style="--c:#3D7DD8;--b:#3D7DD822" title="Gruplar ve roller, kültüre saygı, yardımlaşma">
+<div class="band">1. Ünite</div>
+<div class="body"><div class="ic">🤝</div><div class="tt"><h2>Birlikte Yaşamak</h2><span class="cnt">🎮 4 oyun</span></div></div>
+<div class="chips"><span class="chip"><i>⚖️</i>Sorumluluk Terazisi</span><span class="chip"><i>🎪</i>Kültür Festivali</span><span class="chip"><i>☎️</i>Yardım Çağrı Merkezi</span><span class="chip"><i>🧭</i>Saygı Pusulası</span></div>
+<span class="go">Oyna ▶</span>
 </a>
-<a class="card" href="harita.html" style="--c:#2b8a3e;--b:#e6f7ea">
-<div class="ic">🗺️</div>
-<div><span class="uno">2. Ünite</span><h2>Evimiz Dünya</h2><span class="oyunad">🎮 Juju'nun Harita Macerası</span><p>Evimiz Dünya: Türkiye'nin bölgeleri, illeri ve yönler</p><span class="ders">Oyna →</span></div>
+<a class="card" href="harita.html" style="--c:#2b8a3e;--b:#e6f7ea" title="Evimiz Dünya: Türkiye'nin bölgeleri, illeri ve yönler">
+<div class="band">2. Ünite · Evimiz Dünya</div>
+<div class="body"><div class="ic">🗺️</div><div class="tt"><h2>Harita Macerası</h2><span class="cnt">🎮 12 oyun</span></div></div>
+<div class="chips"><span class="chip"><i>🎨</i>Haritayı Boya</span><span class="chip"><i>🕵️</i>Şehir Dedektifi</span><span class="chip"><i>🎈</i>Balon Patlat</span><span class="chip"><i>🧭</i>Pusula Yolculuğu</span><span class="chip more">+8 oyun</span></div>
+<span class="go">Oyna ▶</span>
 </a>
-<a class="card" href="sosyal3.html" style="--c:#B5651D;--b:#B5651D22">
-<div class="ic">🏺</div>
-<div><span class="uno">3. Ünite</span><h2>Ortak Mirasımız</h2><span class="oyunad">🎮 Juju'nun Sosyal Bilgileri</span><p>Kültürel miras, ilk yerleşimler, Mezopotamya ve Anadolu</p><span class="ders">Oyna →</span></div>
+<a class="card" href="sosyal3.html" style="--c:#B5651D;--b:#B5651D22" title="Kültürel miras, ilk yerleşimler, Mezopotamya ve Anadolu">
+<div class="band">3. Ünite</div>
+<div class="body"><div class="ic">🏺</div><div class="tt"><h2>Ortak Mirasımız</h2><span class="cnt">🎮 4 oyun</span></div></div>
+<div class="chips"><span class="chip"><i>⛏️</i>Kazı Katmanları</span><span class="chip"><i>🏺</i>Medeniyet Mühürleri</span><span class="chip"><i>🗺️</i>Antik Harita</span><span class="chip"><i>🏛️</i>Miras Rehberi</span></div>
+<span class="go">Oyna ▶</span>
 </a>
 </div>
 <div class="donem">2. Dönem</div>
 <div class="grid">
-<a class="card" href="sosyal4.html" style="--c:#E5484D;--b:#E5484D22">
-<div class="ic">🗳️</div>
-<div><span class="uno">4. Ünite</span><h2>Yaşayan Demokrasimiz</h2><span class="oyunad">🎮 Juju'nun Sosyal Bilgileri</span><p>Demokrasi, cumhuriyet, haklar, kurumlar</p><span class="ders">Oyna →</span></div>
+<a class="card" href="sosyal4.html" style="--c:#E5484D;--b:#E5484D22" title="Demokrasi, cumhuriyet, haklar, kurumlar">
+<div class="band">4. Ünite</div>
+<div class="body"><div class="ic">🗳️</div><div class="tt"><h2>Yaşayan Demokrasimiz</h2><span class="cnt">🎮 4 oyun</span></div></div>
+<div class="chips"><span class="chip"><i>🗳️</i>Seçim Günü</span><span class="chip"><i>🏙️</i>Şehir Turu</span><span class="chip"><i>🧩</i>Söz Yapbozu</span><span class="chip"><i>🛡️</i>Hak Kalkanı</span></div>
+<span class="go">Oyna ▶</span>
 </a>
-<a class="card" href="sosyal5.html" style="--c:#F2A33A;--b:#F2A33A22">
-<div class="ic">💰</div>
-<div><span class="uno">5. Ünite</span><h2>Hayatımızdaki Ekonomi</h2><span class="oyunad">🎮 Juju'nun Sosyal Bilgileri</span><p>Kaynaklar, bütçe, ekonomik faaliyetler</p><span class="ders">Oyna →</span></div>
+<a class="card" href="sosyal5.html" style="--c:#F2A33A;--b:#F2A33A22" title="Kaynaklar, bütçe, ekonomik faaliyetler">
+<div class="band">5. Ünite</div>
+<div class="body"><div class="ic">💰</div><div class="tt"><h2>Hayatımızdaki Ekonomi</h2><span class="cnt">🎮 4 oyun</span></div></div>
+<div class="chips"><span class="chip"><i>💰</i>Harçlık Bütçesi</span><span class="chip"><i>🏭</i>Meslek Kasabası</span><span class="chip"><i>↔️</i>İhtiyaç mı İstek mi?</span><span class="chip"><i>🔍</i>İsraf Avcısı</span></div>
+<span class="go">Oyna ▶</span>
 </a>
-<a class="card" href="sosyal6.html" style="--c:#7A5AF8;--b:#7A5AF822">
-<div class="ic">💻</div>
-<div><span class="uno">6. Ünite</span><h2>Teknoloji ve Sosyal Bilimler</h2><span class="oyunad">🎮 Juju'nun Sosyal Bilgileri</span><p>Teknolojinin etkileri, bilinçli kullanım</p><span class="ders">Oyna →</span></div>
+<a class="card" href="sosyal6.html" style="--c:#7A5AF8;--b:#7A5AF822" title="Teknolojinin etkileri, bilinçli kullanım">
+<div class="band">6. Ünite</div>
+<div class="body"><div class="ic">💻</div><div class="tt"><h2>Teknoloji ve Sosyal Bilimler</h2><span class="cnt">🎮 4 oyun</span></div></div>
+<div class="chips"><span class="chip"><i>🔐</i>Şifre Kalesi</span><span class="chip"><i>⏳</i>Zaman Makinesi</span><span class="chip"><i>🛒</i>Güvenli Alışveriş</span><span class="chip"><i>🔬</i>Bilim İnsanı Kim?</span></div>
+<span class="go">Oyna ▶</span>
 </a>
 </div>
 <h2 class="ders-b">🕌 Din Kültürü</h2>
 <div class="donem">1. Dönem</div>
 <div class="grid">
-<a class="card" href="din1.html" style="--c:#2A9D8F;--b:#2A9D8F22">
-<div class="ic">✨</div>
-<div><span class="uno">1. Ünite</span><h2>Allah İnancı</h2><span class="oyunad">🎮 Juju'nun Din Kültürü</span><p>Evrendeki düzen, tevhit, esmaülhüsna, İhlas suresi</p><span class="ders">Oyna →</span></div>
+<a class="card" href="din1.html" style="--c:#2A9D8F;--b:#2A9D8F22" title="Evrendeki düzen, tevhit, esmaülhüsna, İhlas suresi">
+<div class="band">1. Ünite</div>
+<div class="body"><div class="ic">✨</div><div class="tt"><h2>Allah İnancı</h2><span class="cnt">🎮 4 oyun</span></div></div>
+<div class="chips"><span class="chip"><i>🌍</i>Mükemmel Uyum</span><span class="chip"><i>🌸</i>Esma Bahçesi</span><span class="chip"><i>🖋️</i>Hattat Levhası</span><span class="chip"><i>🦉</i>Düşünen Baykuş</span></div>
+<span class="go">Oyna ▶</span>
 </a>
-<a class="card" href="din2.html" style="--c:#3D7DD8;--b:#3D7DD822">
-<div class="ic">🕌</div>
-<div><span class="uno">2. Ünite</span><h2>Namaz</h2><span class="oyunad">🎮 Juju'nun Din Kültürü</span><p>Namaz çeşitleri, abdest, kılınışı, Tahiyyat duası</p><span class="ders">Oyna →</span></div>
+<a class="card" href="din2.html" style="--c:#3D7DD8;--b:#3D7DD822" title="Namaz çeşitleri, abdest, kılınışı, Tahiyyat duası">
+<div class="band">2. Ünite</div>
+<div class="body"><div class="ic">🕌</div><div class="tt"><h2>Namaz</h2><span class="cnt">🎮 4 oyun</span></div></div>
+<div class="chips"><span class="chip"><i>🕰️</i>Vakit Saati</span><span class="chip"><i>💧</i>Abdest Adımları</span><span class="chip"><i>🧎</i>Namaz Yolu</span><span class="chip"><i>📚</i>Hüküm Rafları</span></div>
+<span class="go">Oyna ▶</span>
 </a>
 </div>
 <div class="donem">2. Dönem</div>
 <div class="grid">
-<a class="card" href="din3.html" style="--c:#B7791F;--b:#B7791F22">
-<div class="ic">📖</div>
-<div><span class="uno">3. Ünite</span><h2>Kur'an-ı Kerim</h2><span class="oyunad">🎮 Juju'nun Din Kültürü</span><p>Ayet, sure, cüz; ana konular; Kevser suresi</p><span class="ders">Oyna →</span></div>
+<a class="card" href="din3.html" style="--c:#B7791F;--b:#B7791F22" title="Ayet, sure, cüz; ana konular; Kevser suresi">
+<div class="band">3. Ünite</div>
+<div class="body"><div class="ic">📖</div><div class="tt"><h2>Kur'an-ı Kerim</h2><span class="cnt">🎮 4 oyun</span></div></div>
+<div class="chips"><span class="chip"><i>🧰</i>Mushaf Sandığı</span><span class="chip"><i>🔏</i>Mühür Vur</span><span class="chip"><i>🗂️</i>Konu Kutuları</span><span class="chip"><i>🌊</i>Kevser Bahçesi</span></div>
+<span class="go">Oyna ▶</span>
 </a>
-<a class="card" href="din4.html" style="--c:#7A5AF8;--b:#7A5AF822">
-<div class="ic">🌟</div>
-<div><span class="uno">4. Ünite</span><h2>Peygamber Kıssaları</h2><span class="oyunad">🎮 Juju'nun Din Kültürü</span><p>Peygamberler, Nuh, İbrahim, Musa, İsa, Kureyş suresi</p><span class="ders">Oyna →</span></div>
+<a class="card" href="din4.html" style="--c:#7A5AF8;--b:#7A5AF822" title="Peygamberler, Nuh, İbrahim, Musa, İsa, Kureyş suresi">
+<div class="band">4. Ünite</div>
+<div class="body"><div class="ic">🌟</div><div class="tt"><h2>Peygamber Kıssaları</h2><span class="cnt">🎮 4 oyun</span></div></div>
+<div class="chips"><span class="chip"><i>🎞️</i>Kıssa Şeridi</span><span class="chip"><i>🔍</i>Kim Bu Peygamber?</span><span class="chip"><i>💎</i>Öğüt Hazinesi</span><span class="chip"><i>🕊️</i>Elçi Yarışması</span></div>
+<span class="go">Oyna ▶</span>
 </a>
-<a class="card" href="din5.html" style="--c:#D9488B;--b:#D9488B22">
-<div class="ic">🏛️</div>
-<div><span class="uno">5. Ünite</span><h2>Mimarimizde Dinî Motifler</h2><span class="oyunad">🎮 Juju'nun Din Kültürü</span><p>Cami bölümleri, süsleme sanatları, ünlü camiler</p><span class="ders">Oyna →</span></div>
+<a class="card" href="din5.html" style="--c:#D9488B;--b:#D9488B22" title="Cami bölümleri, süsleme sanatları, ünlü camiler">
+<div class="band">5. Ünite</div>
+<div class="body"><div class="ic">🏛️</div><div class="tt"><h2>Mimarimizde Dinî Motifler</h2><span class="cnt">🎮 4 oyun</span></div></div>
+<div class="chips"><span class="chip"><i>🕌</i>Cami Rehberi</span><span class="chip"><i>🎨</i>Süsleme Atölyesi</span><span class="chip"><i>⚖️</i>Benzer mi Farklı mı?</span><span class="chip"><i>🏘️</i>Tarihî Şehir Turu</span></div>
+<span class="go">Oyna ▶</span>
 </a>
 </div>
-<p class="not">Her uygulamada konu anlatımı, atölye, oyunlar, yarışma ve karne var. Kartların üstünde MEB programındaki ünite/tema adı, altında oyunun adı yazar.</p>
+<p class="not">Her uygulamada konu anlatımı, atölye, oyunlar, yarışma ve karne var. Kartın üstündeki renkli şeritte MEB programındaki ünite/tema adı yazar.</p>
 </main>
 </body>
 </html>
