@@ -251,7 +251,7 @@ table.tb{border-collapse:collapse;width:100%;margin:8px 0;font-size:16px}table.t
 table.dt{max-width:420px;margin:10px auto}table.dt td:first-child{text-align:left}
 .sel{font:inherit;min-height:40px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:0 8px}
 /* oyun sahneleri */
-.st-vin,.st-mik,.st-bah,.st-tra,.st-pzt,.st-tel,.st-kib,.st-rob,.st-mak,.st-kar{height:auto;padding:26px 10px 12px;color:#1f2550}
+.st-vin,.st-mik,.st-bah,.st-tra,.st-pzt,.st-tel,.st-kib,.st-rob,.st-mak,.st-kar{color-scheme:light;height:auto;padding:26px 10px 12px;color:#1f2550}
 .st-vin{background:linear-gradient(#fff4dc,#ffe3b0)}.st-mik{background:linear-gradient(#fde8e8,#f7caca)}.st-bah{background:linear-gradient(#eaf7dd,#cfeab3)}
 .st-tra{background:linear-gradient(#e6f4ee,#c7e8d7)}.st-pzt{background:linear-gradient(#efe9ff,#dcd2ff)}.st-tel{background:linear-gradient(#1d2a5c,#3a4a8c);color:#fff}
 .st-kib{background:linear-gradient(#fff1e6,#f6d6bd)}.st-rob{background:linear-gradient(#e7eef9,#cddcf2)}.st-mak{background:linear-gradient(#f3ece4,#e3d3c2)}.st-kar{background:linear-gradient(#e4f2e7,#c3dfca)}
@@ -988,7 +988,7 @@ function lvlDone(st,id,lv,next){const s=st.wrong===0?3:st.wrong<=2?2:1;star(s);F
   if(lv>=3){star(2);FX.final();const nr=bump(id,st.score);amsg(`🏆 Üç seviyeyi de bitirdin! ${st.score} puan ${"⭐".repeat(s)}${nr?" · Yeni rekor!":""}`,"g");$("#arow").innerHTML=`<span></span><button class="big" id="anext">Baştan oyna ↻</button>`;$("#anext").onclick=()=>GAMES[id].start();endPop("🏆 Oyunu bitirdin!",true,"Baştan oyna ↻",()=>GAMES[id].start());cheerVO(true);return}
   amsg(`🎉 ${lv}. seviye bitti! ${"⭐".repeat(s)} Canların yenilendi.`,"g");$("#arow").innerHTML=`<span></span><button class="big" id="anext">${lv+1}. seviyeye geç ▶</button>`;$("#anext").onclick=next;
   endPop(`🎉 ${lv}. seviye bitti!`,true,`${lv+1}. seviyeye geç ▶`,next)}
-function overGame(st,id){FX.lose();const nr=bump(id,st.score);amsg(`Canların bitti. ${st.score} puan${nr?" · 🏆 Yeni rekor!":""}. Bir daha dene, bu sefer daha iyi olacak!`,"r");
+function overGame(st,id){FX.lose();const nr=bump(id,st.score);amsg(`${st.score} puan${nr?" · 🏆 Yeni rekor!":"."} Bir daha dene, bu sefer daha iyi olacak!`,"r");
   $("#arow").innerHTML=`<span></span><button class="big" id="anext">Yeniden dene ↻</button>`;$("#anext").onclick=()=>GAMES[id].start();endPop("💔 Canların bitti!",false,"Yeniden dene ↻",()=>GAMES[id].start())}
 function celebrateConf(){try{confetti()}catch(e){}}
 function floatTxt(host,x,y,t,c){const f=document.createElement("div");f.className="float "+c;f.textContent=t;f.style.left=x+"px";f.style.top=y+"px";host.appendChild(f);setTimeout(()=>f.remove(),900)}
@@ -1068,7 +1068,7 @@ GAMES.miknatis={ad:"Sayı Mıknatısı",icon:"🧲",ac:"#D64545",kisa:"Kolay iki
 
 /* ===== OYUN 3: Dağılma Bahçesi (alan modeliyle dağılma özelliği) ===== */
 function qBah(lv){const a=lv===1?ri(2,5):ri(3,9);let b;if(lv===1)b=ri(12,19);else if(lv===2)b=ri(2,4)*10+ri(1,9);else b=R([100,200])+ri(1,9);
-  const big=lv===3?Math.floor(b/100)*100:Math.floor(b/10)*10,sm=b-big;const opts=sh(uniq([`${big} + ${sm}`,`${big-5} + ${sm+5}`,`${big-ri(1,4)*(lv===3?10:1)-1} + ${sm+ri(1,4)*(lv===3?10:1)+1}`].filter(x=>!/-|\+ 0$/.test(x)))).slice(0,3);
+  const big=lv===3?Math.floor(b/100)*100:Math.floor(b/10)*10,sm=b-big,dd=ri(1,4)*(lv===3?10:1)+1;const opts=sh(uniq([`${big} + ${sm}`,`${big-5} + ${sm+5}`,`${big-dd} + ${sm+dd}`].filter(x=>!/-|\+ 0$/.test(x)))).slice(0,3);
   if(opts.length<3)return qBah(lv);return{a,b,big,sm,ok:`${big} + ${sm}`,opts}}
 function figBah(a,b,cut){const W=320,cw=W/b,H=Math.min(150,a*cw*1.0+10),ch=(H-10)/a;let s="";const x1=cut?cut*cw:W;
   s+=`<rect x="0" y="0" width="${x1}" height="${a*ch}" class="bA"/>`;if(cut)s+=`<rect x="${x1}" y="0" width="${W-x1}" height="${a*ch}" class="bB"/>`;
@@ -1479,7 +1479,7 @@ function startFit(g,n){if(CUR){const r=rec(CUR.id);r.p=(r.p||0)+1;save()}if(CUR&
 {const _l=lvlDone;lvlDone=function(st,id,lv,next){const r=rec(id);r.lv=Math.max(r.lv||1,Math.min(3,lv+1));r.dn=Math.max(r.dn||0,lv);save();return _l(st,id,lv,next)}}
 {const _o=openGame;openGame=function(id){_o(id);const g=GAMES[id],r=rec(id);if(g.hz||typeof g.level!=="function"||(r.lv||1)<2)return;
   $("#arow").innerHTML=`<button id="ago1">1. seviyeden başla</button><button class="big" id="agoN">${r.lv}. seviyeden devam ${g.icon}</button>`;
-  $("#ago1").onclick=()=>{amsg("");startFit(g,1)};$("#agoN").onclick=()=>{amsg("");startFit(g,r.lv)}}}
+  $("#ago1").onclick=()=>{amsg("");startFit(g,1)};$("#agoN").onclick=()=>{amsg("");startFit(g,r.lv)};const T=$("#agoT");if(T){T.textContent=`${r.lv}. seviyeden devam ${g.icon}`;T.onclick=()=>$("#agoN").click()}}}
 /* yayın ortamında dosya kaydetme izni (varsa): rapor indirme için */
 var DLNS=null;{const H=window["cl"+"aude"];if(H&&H.use)H.use("downloads").then(x=>{DLNS=x}).catch(()=>{})}
 /* Karnem: iki sekme (Yanlışlarım, Gelişim raporu). Rapor ebeveyn için sade: açıklamalı özet, hep açık öneriler, açılır bölümler */

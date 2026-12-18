@@ -263,7 +263,7 @@ table.tb{border-collapse:collapse;width:100%;margin:8px 0;font-size:16px}table.t
 .bins button span,#asb button span{font-size:24px}
 #aso,.sc3{text-align:center;font-weight:700}
 /* ===== Ortak oyun sahnesi stilleri (Fen ve sonrası) ===== */
-.stage.gs{height:auto;padding:26px 10px 12px;color:#1f2550;--ink:#1f2550;--line:#c3cbe6;--card:#fff;background:linear-gradient(var(--g1,#eef3ff),var(--g2,#d8e2ff))}
+.stage.gs{color-scheme:light;height:auto;padding:26px 10px 12px;color:#1f2550;--ink:#1f2550;--line:#c3cbe6;--card:#fff;background:linear-gradient(var(--g1,#eef3ff),var(--g2,#d8e2ff))}
 .gs .gq{text-align:center;font:800 clamp(16px,4.2vw,22px) "Baloo 2",sans-serif;margin:0 0 6px;line-height:1.25}
 .gs .gctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-top:8px}
 .gs .gctl button,.gs .opts button,.gs .cards3 button,.gs .mcols button,.gs .erow button{background:#fff;color:#1f2550;border-color:#9fb0e8}
@@ -843,7 +843,7 @@ function mcGame(cfg){const G={ad:cfg.ad,icon:cfg.icon,ac:cfg.ac,kisa:cfg.kisa,in
  start(){this.stop();this.st={score:0};this.level(1)},
  level(lv){const st=gBase(this,lv,cfg.need||6,`<div class="stage gs st-${cfg.id}" id="stg"><div class="fuel" data-i="⏳" id="fuel"><i></i></div><div class="${cfg.qcls||"gq"}" id="mq"></div><div class="mrow" id="mf"></div><div class="opts" id="mo"></div></div>`);
    $("#mo").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(b)this.pick(+b.dataset.i)});if(cfg.init)cfg.init.call(this,st);fuelLoop(this);this.newQ()},
- newQ(){const st=this.st;st.busy=false;const Q=cfg.gen.call(this,st.lv,st);st.Q=Q;st.fuelT=st.fuel=cfg.fuel[st.lv-1];$("#mq").innerHTML=Q.q;$("#mf").innerHTML=Q.fig||"";
+ newQ(){const st=this.st;st.busy=false;st.rq=st.rq||[];let Q,t=0;do{Q=cfg.gen.call(this,st.lv,st)}while(st.rq.includes(Q.q)&&++t<12);st.rq.push(Q.q);if(st.rq.length>3)st.rq.shift();st.Q=Q;st.fuelT=st.fuel=cfg.fuel[st.lv-1];$("#mq").innerHTML=Q.q;$("#mf").innerHTML=Q.fig||"";
    $("#mo").innerHTML=Q.opts.map((o,i)=>`<button data-i="${i}">${o}</button>`).join("");$("#mo").style.gridTemplateColumns=Q.cols?`repeat(${Q.cols},minmax(0,1fr))`:"";
    $("#aq").innerHTML=`<div class="tgt"><div class="qt">${cfg.icon} ${Q.tgt||cfg.tgt}</div></div>`;hudStd(st,st.need);amsg("")},
  res(i){const st=this.st,bs=$$("#mo button");bs.forEach(b=>b.disabled=true);bs[st.Q.a].classList.add("right");if(i!=null&&i!==st.Q.a)bs[i].classList.add("bad")},
@@ -862,7 +862,7 @@ const TM=Q=>Q.opts&&Q.a!=null&&!Q.kind?{q:Q.q,fig:Q.fig,opts:sh(Q.opts.slice()),
 /* ===== Fen 7. Ünite: Sürdürülebilir Yaşam ve Geri Dönüşüm ===== */
 const big=(q,a,w,e,k,h1,h2)=>mc(q,a,w,e,{k,h1,h2});
 const BINS={kagit:["Kâğıt","#3b82f6","📄"],plastik:["Plastik","#facc15","🧴"],cam:["Cam","#22c55e","🍾"],metal:["Metal","#9ca3af","🥫"],organik:["Organik","#92400e","🍌"],diger:["Geri dönüştürülemeyen","#1f2937","🗑️"]};
-const ITEMS=[["Gazete","kagit"],["Karton kutu","kagit"],["Defter","kagit"],["Dergi","kagit"],["Pet şişe","plastik"],["Plastik deterjan kutusu","plastik"],["Yoğurt kabı","plastik"],["Plastik poşet","plastik"],["Cam şişe","cam"],["Reçel kavanozu","cam"],["Cam bardak kırığı (temiz)","cam"],["Konserve kutusu","metal"],["Alüminyum içecek kutusu","metal"],["Metal kapak","metal"],["Muz kabuğu","organik"],["Elma çekirdeği","organik"],["Sebze artıkları","organik"],["Kullanılmış peçete","diger"],["Islak mendil","diger"],["Kırık seramik tabak","diger"]];
+const ITEMS=[["Gazete","kagit"],["Karton kutu","kagit"],["Defter","kagit"],["Dergi","kagit"],["Pet şişe","plastik"],["Plastik deterjan kutusu","plastik"],["Yoğurt kabı","plastik"],["Plastik poşet","plastik"],["Cam şişe","cam"],["Reçel kavanozu","cam"],["Turşu kavanozu","cam"],["Konserve kutusu","metal"],["Alüminyum içecek kutusu","metal"],["Metal kapak","metal"],["Muz kabuğu","organik"],["Elma çekirdeği","organik"],["Sebze artıkları","organik"],["Kullanılmış peçete","diger"],["Islak mendil","diger"],["Kırık seramik tabak","diger"]];
 const nmOf=k=>BINS[k][0];const shOf=k=>k==="diger"?"Dönüşmeyen":BINS[k][0];
 /* ---- bankalar ---- */
 const ATIK=[["Evlerimizde kullandıktan sonra attığımız maddelere ne denir?","Evsel atık",["Ham madde","Enerji","Doğal kaynak"],"Evlerde oluşan çöplere evsel atık denir."],
@@ -998,7 +998,7 @@ function lvlDone(st,id,lv,next){const s=st.wrong===0?3:st.wrong<=2?2:1;star(s);F
   if(lv>=3){star(2);FX.final();const nr=bump(id,st.score);amsg(`🏆 Üç seviyeyi de bitirdin! ${st.score} puan ${"⭐".repeat(s)}${nr?" · Yeni rekor!":""}`,"g");$("#arow").innerHTML=`<span></span><button class="big" id="anext">Baştan oyna ↻</button>`;$("#anext").onclick=()=>GAMES[id].start();endPop("🏆 Oyunu bitirdin!",true,"Baştan oyna ↻",()=>GAMES[id].start());cheerVO(true);return}
   amsg(`🎉 ${lv}. seviye bitti! ${"⭐".repeat(s)} Canların yenilendi.`,"g");$("#arow").innerHTML=`<span></span><button class="big" id="anext">${lv+1}. seviyeye geç ▶</button>`;$("#anext").onclick=next;
   endPop(`🎉 ${lv}. seviye bitti!`,true,`${lv+1}. seviyeye geç ▶`,next)}
-function overGame(st,id){FX.lose();const nr=bump(id,st.score);amsg(`Canların bitti. ${st.score} puan${nr?" · 🏆 Yeni rekor!":""}. Bir daha dene, bu sefer daha iyi olacak!`,"r");
+function overGame(st,id){FX.lose();const nr=bump(id,st.score);amsg(`${st.score} puan${nr?" · 🏆 Yeni rekor!":"."} Bir daha dene, bu sefer daha iyi olacak!`,"r");
   $("#arow").innerHTML=`<span></span><button class="big" id="anext">Yeniden dene ↻</button>`;$("#anext").onclick=()=>GAMES[id].start();endPop("💔 Canların bitti!",false,"Yeniden dene ↻",()=>GAMES[id].start())}
 function celebrateConf(){try{confetti()}catch(e){}}
 function floatTxt(host,x,y,t,c){const f=document.createElement("div");f.className="float "+c;f.textContent=t;f.style.left=x+"px";f.style.top=y+"px";host.appendChild(f);setTimeout(()=>f.remove(),900)}
@@ -1007,7 +1007,7 @@ function hudStd(st,need,extra){$("#ahud").innerHTML=`${hearts(st.lives)}<span>�
 const tgtHtml=Q=>`<div class="tgt">${Q.fig||""}<div class="qt">${Q.q}</div></div>`;
 function wrongLog(Q,picked){logK(Q.k,false);logW(Q.k,plain(Q.q)+` (Seçtiğin: ${picked})`,Q.exp,Q.ans,uniq([Q.ans].concat((Q.ex||[]).slice(0,3)).map(String)))}
 /* ===== Fen 7 oyunları ===== */
-const EMJ={"Gazete":"📰","Karton kutu":"📦","Defter":"📓","Dergi":"📖","Pet şişe":"🧴","Plastik deterjan kutusu":"🧴","Yoğurt kabı":"🥛","Plastik poşet":"🛍️","Cam şişe":"🍾","Reçel kavanozu":"🫙","Cam bardak kırığı (temiz)":"🥃","Konserve kutusu":"🥫","Alüminyum içecek kutusu":"🥤","Metal kapak":"🔩","Muz kabuğu":"🍌","Elma çekirdeği":"🍎","Sebze artıkları":"🥬","Kullanılmış peçete":"🧻","Islak mendil":"🧻","Kırık seramik tabak":"🍽️"};
+const EMJ={"Gazete":"📰","Karton kutu":"📦","Defter":"📓","Dergi":"📖","Pet şişe":"🧴","Plastik deterjan kutusu":"🧴","Yoğurt kabı":"🥛","Plastik poşet":"🛍️","Cam şişe":"🍾","Reçel kavanozu":"🫙","Turşu kavanozu":"🥒","Konserve kutusu":"🥫","Alüminyum içecek kutusu":"🥤","Metal kapak":"🔩","Muz kabuğu":"🍌","Elma çekirdeği":"🍎","Sebze artıkları":"🥬","Kullanılmış peçete":"🧻","Islak mendil":"🧻","Kırık seramik tabak":"🍽️"};
 const RNK={kagit:"Mavi",plastik:"Sarı",cam:"Yeşil",metal:"Gri"};
 /* ===== OYUN 1: Atık Yakalayıcı ===== */
 GAMES.yakala={ad:"Atık Yakalayıcı",icon:"🧺",ac:"#2A9D8F",kisa:"Kutuyu kaydır, yalnızca doğru atıkları yakala!",
@@ -1017,10 +1017,10 @@ GAMES.yakala={ad:"Atık Yakalayıcı",icon:"🧺",ac:"#2A9D8F",kisa:"Kutuyu kayd
   <li>3. seviyede kutunun türü her 3 yakalamada değişir. Her seviyede <b>8 doğru yakalama</b>.</li></ul>`,
  start(){this.stop();this.st={score:0};this.level(1)},
  level(lv){const st=gBase(this,lv,8,`<div class="stage gs st-yak" id="stg"><div class="gq" id="yq"></div><div class="sky2" id="ya"><div class="bin" id="yb"></div></div><div class="gctl"><button id="yl">◀</button><button id="yr">▶</button></div></div>`);
-   st.bx=50;st.items=[];st.sp=0;st.busy=false;this.setK(R(Object.keys(RNK)));$("#yl").onclick=()=>this.mv(-14);$("#yr").onclick=()=>this.mv(14);
-   $("#ya").addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;const r=$("#ya").getBoundingClientRect();st.bx=Math.max(8,Math.min(92,(e.clientX-r.left)/r.width*100));this.drawBin()});
+   st.bx=50;st.items=[];st.sp=0;st.busy=false;this.setK(R(Object.keys(RNK)));const hold=(id,d)=>{const b=$(id);let t;const s=()=>clearInterval(t);b.onclick=e=>{if(!e.detail)this.mv(d)};b.addEventListener("pointerdown",e=>{e.preventDefault();s();this.mv(d);t=setInterval(()=>{if(!st.run){s();return}this.mv(d)},120)});["pointerup","pointerleave","pointercancel"].forEach(v=>b.addEventListener(v,s))};hold("#yl",-14);hold("#yr",14);
+   const ya=$("#ya"),mvTo=e=>{const r=ya.getBoundingClientRect();st.bx=Math.max(8,Math.min(92,(e.clientX-r.left)/r.width*100));this.drawBin()};ya.style.touchAction="none";ya.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;st.drag=true;try{ya.setPointerCapture(e.pointerId)}catch(_){}mvTo(e)});ya.addEventListener("pointermove",e=>{if(st.drag)mvTo(e)});["pointerup","pointercancel"].forEach(v=>ya.addEventListener(v,()=>{st.drag=false}));
    this.kd=e=>{if(!CUR||CUR.id!=="yakala")return;if(e.key==="ArrowLeft"){e.preventDefault();this.mv(-10)}else if(e.key==="ArrowRight"){e.preventDefault();this.mv(10)}};addEventListener("keydown",this.kd);fuelLoop(this)},
- setK(k){const st=this.st;st.K=k;st.kc=0;$("#yq").innerHTML=`Kutun: <b style="color:${BINS[k][1]}">${RNK[k]} kutu · ${BINS[k][0]}</b>`;$("#aq").innerHTML=`<div class="tgt"><div class="qt">🧺 Yalnızca ${BINS[k][0].toLocaleLowerCase("tr")} atık yakala!</div></div>`;this.drawBin();hudStd(st,st.need)},
+ setK(k){const st=this.st;st.K=k;st.kc=0;$("#yq").innerHTML=`Kutun: <b style="background:${BINS[k][1]};color:#fff;padding:1px 8px;border-radius:8px;text-shadow:0 1px 2px #000a">${RNK[k]} kutu · ${BINS[k][0]}</b>`;$("#aq").innerHTML=`<div class="tgt"><div class="qt">🧺 Yalnızca ${BINS[k][0].toLocaleLowerCase("tr")} atık yakala!</div></div>`;this.drawBin();hudStd(st,st.need)},
  drawBin(){const st=this.st;const b=$("#yb");b.style.left=st.bx+"%";b.style.background=BINS[st.K][1];b.textContent=BINS[st.K][2]},
  mv(d){const st=this.st;if(!st.run)return;st.bx=Math.max(8,Math.min(92,st.bx+d));this.drawBin()},
  tick(dt){const st=this.st;if(!st.run||st.busy)return;st.sp-=dt;if(st.sp<=0){st.sp=[1.5,1.2,1][st.lv-1];const good=Math.random()<.5;const pool=ITEMS.filter(x=>good?x[1]===st.K:x[1]!==st.K);const it=R(pool);const el=document.createElement("div");el.className="drop";el.innerHTML=`<span>${EMJ[it[0]]||"🗑️"}</span><small>${it[0].replace(" (temiz)","")}</small>`;const x=ri(8,92);el.style.left=x+"%";$("#ya").appendChild(el);st.items.push({el,x,y:-8,it})}
@@ -1040,11 +1040,11 @@ GAMES.asansor={ad:"Sıfır Atık Asansörü",icon:"🛗",ac:"#6A994E",kisa:"Her 
   <li>3. seviyede kat adları <b>gizli</b>; sırayı hatırlaman gerek!</li>
   <li>Doğru: <b>+10 puan</b> ve süre bonusu. Yanlış ya da süre biterse <b>bir can</b>. Her seviyede <b>6 yolcu</b>.</li></ul>`,
  start(){this.stop();this.st={score:0};this.level(1)},
- level(lv){const st=gBase(this,lv,6,`<div class="stage gs st-asn" id="stg"><div class="fuel" data-i="⏳" id="fuel"><i></i></div><div class="asg"><div class="fact" id="af"></div><div class="tower" id="at"></div></div></div>`);
-   $("#at").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(b)this.pick(+b.dataset.f)});this.kd=e=>{if(!CUR||CUR.id!=="asansor")return;const n=+e.key;if(n>=1&&n<=6){e.preventDefault();e.stopPropagation();this.pick(6-n)}};addEventListener("keydown",this.kd,true);st.bag=sh(HEY);fuelLoop(this);this.newQ()},
+ level(lv){const st=gBase(this,lv,6,`<div class="stage gs st-asn" id="stg"><div class="fuel" data-i="⏳" id="fuel"><i></i></div><div class="asg"><div class="fact" id="af"></div><div class="tower" id="atk"></div></div></div>`);
+   $("#atk").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(b)this.pick(+b.dataset.f)});this.kd=e=>{if(!CUR||CUR.id!=="asansor")return;const n=+e.key;if(n>=1&&n<=6){e.preventDefault();e.stopPropagation();this.pick(6-n)}};addEventListener("keydown",this.kd,true);st.bag=sh(HEY);fuelLoop(this);this.newQ()},
  newQ(){const st=this.st;if(!st.bag.length)st.bag=sh(HEY);st.Q=st.bag.pop();st.busy=false;st.fuelT=st.fuel=[16,14,14][st.lv-1];$("#af").textContent=st.Q[0];
-   $("#at").innerHTML=HKT.map((h,i)=>`<button data-f="${i}"><b>${6-i}</b><span>${st.lv<3?h:"?"}</span></button>`).join("");$("#aq").innerHTML=`<div class="tgt"><div class="qt">🛗 Hangi kat?</div></div>`;hudStd(st,st.need);amsg("")},
- res(i){const st=this.st,bs=$$("#at button");bs.forEach((b,j)=>{b.disabled=true;b.querySelector("span").textContent=HKT[j]});bs[st.Q[1]].classList.add("right");if(i!=null&&i!==st.Q[1])bs[i].classList.add("bad")},
+   $("#atk").innerHTML=HKT.map((h,i)=>`<button data-f="${i}"><b>${6-i}</b><span>${st.lv<3?h:"?"}</span></button>`).join("");$("#aq").innerHTML=`<div class="tgt"><div class="qt">🛗 Hangi kat?</div></div>`;hudStd(st,st.need);amsg("")},
+ res(i){const st=this.st,bs=$$("#atk button");bs.forEach((b,j)=>{b.disabled=true;b.querySelector("span").textContent=HKT[j]});bs[st.Q[1]].classList.add("right");if(i!=null&&i!==st.Q[1])bs[i].classList.add("bad")},
  pick(i){const st=this.st,Q=st.Q;if(!st.run||st.busy)return;st.busy=true;this.res(i);const exp=`"${Q[0]}": ${HKT[Q[1]].toLocaleLowerCase("tr")} (${6-Q[1]}. kat).`;
    if(i===Q[1]){const b=Math.floor(st.fuel/2);return gOk(this,"asansor","hiyerarsi",`🛗 ${exp} Süre bonusu +${b}`,10+b,()=>this.newQ(),2200)}
    gBad(this,"asansor","hiyerarsi",`✖️ ${exp}`,`"${Q[0]}" sıfır atık hiyerarşisinin hangi basamağıdır?`,HKT[Q[1]],HKT,()=>this.newQ(),3200,exp)},
@@ -1236,7 +1236,7 @@ function startFit(g,n){if(CUR){const r=rec(CUR.id);r.p=(r.p||0)+1;save()}if(CUR&
 {const _l=lvlDone;lvlDone=function(st,id,lv,next){const r=rec(id);r.lv=Math.max(r.lv||1,Math.min(3,lv+1));r.dn=Math.max(r.dn||0,lv);save();return _l(st,id,lv,next)}}
 {const _o=openGame;openGame=function(id){_o(id);const g=GAMES[id],r=rec(id);if(g.hz||typeof g.level!=="function"||(r.lv||1)<2)return;
   $("#arow").innerHTML=`<button id="ago1">1. seviyeden başla</button><button class="big" id="agoN">${r.lv}. seviyeden devam ${g.icon}</button>`;
-  $("#ago1").onclick=()=>{amsg("");startFit(g,1)};$("#agoN").onclick=()=>{amsg("");startFit(g,r.lv)}}}
+  $("#ago1").onclick=()=>{amsg("");startFit(g,1)};$("#agoN").onclick=()=>{amsg("");startFit(g,r.lv)};const T=$("#agoT");if(T){T.textContent=`${r.lv}. seviyeden devam ${g.icon}`;T.onclick=()=>$("#agoN").click()}}}
 /* yayın ortamında dosya kaydetme izni (varsa): rapor indirme için */
 var DLNS=null;{const H=window["cl"+"aude"];if(H&&H.use)H.use("downloads").then(x=>{DLNS=x}).catch(()=>{})}
 /* Karnem: iki sekme (Yanlışlarım, Gelişim raporu). Rapor ebeveyn için sade: açıklamalı özet, hep açık öneriler, açılır bölümler */

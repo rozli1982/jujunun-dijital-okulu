@@ -977,7 +977,7 @@ function lvlDone(st,id,lv,next){const s=st.wrong===0?3:st.wrong<=2?2:1;star(s);F
   if(lv>=3){star(2);FX.final();const nr=bump(id,st.score);amsg(`🏆 Üç seviyeyi de bitirdin! ${st.score} puan ${"⭐".repeat(s)}${nr?" · Yeni rekor!":""}`,"g");$("#arow").innerHTML=`<span></span><button class="big" id="anext">Baştan oyna ↻</button>`;$("#anext").onclick=()=>GAMES[id].start();endPop("🏆 Oyunu bitirdin!",true,"Baştan oyna ↻",()=>GAMES[id].start());cheerVO(true);return}
   amsg(`🎉 ${lv}. seviye bitti! ${"⭐".repeat(s)} Canların yenilendi.`,"g");$("#arow").innerHTML=`<span></span><button class="big" id="anext">${lv+1}. seviyeye geç ▶</button>`;$("#anext").onclick=next;
   endPop(`🎉 ${lv}. seviye bitti!`,true,`${lv+1}. seviyeye geç ▶`,next)}
-function overGame(st,id){FX.lose();const nr=bump(id,st.score);amsg(`Canların bitti. ${st.score} puan${nr?" · 🏆 Yeni rekor!":""}. Bir daha dene, bu sefer daha iyi olacak!`,"r");
+function overGame(st,id){FX.lose();const nr=bump(id,st.score);amsg(`${st.score} puan${nr?" · 🏆 Yeni rekor!":"."} Bir daha dene, bu sefer daha iyi olacak!`,"r");
   $("#arow").innerHTML=`<span></span><button class="big" id="anext">Yeniden dene ↻</button>`;$("#anext").onclick=()=>GAMES[id].start();endPop("💔 Canların bitti!",false,"Yeniden dene ↻",()=>GAMES[id].start())}
 function celebrateConf(){try{confetti()}catch(e){}}
 function floatTxt(host,x,y,t,c){const f=document.createElement("div");f.className="float "+c;f.textContent=t;f.style.left=x+"px";f.style.top=y+"px";host.appendChild(f);setTimeout(()=>f.remove(),900)}
@@ -1222,7 +1222,7 @@ function startFit(g,n){if(CUR){const r=rec(CUR.id);r.p=(r.p||0)+1;save()}if(CUR&
 {const _l=lvlDone;lvlDone=function(st,id,lv,next){const r=rec(id);r.lv=Math.max(r.lv||1,Math.min(3,lv+1));r.dn=Math.max(r.dn||0,lv);save();return _l(st,id,lv,next)}}
 {const _o=openGame;openGame=function(id){_o(id);const g=GAMES[id],r=rec(id);if(g.hz||typeof g.level!=="function"||(r.lv||1)<2)return;
   $("#arow").innerHTML=`<button id="ago1">1. seviyeden başla</button><button class="big" id="agoN">${r.lv}. seviyeden devam ${g.icon}</button>`;
-  $("#ago1").onclick=()=>{amsg("");startFit(g,1)};$("#agoN").onclick=()=>{amsg("");startFit(g,r.lv)}}}
+  $("#ago1").onclick=()=>{amsg("");startFit(g,1)};$("#agoN").onclick=()=>{amsg("");startFit(g,r.lv)};const T=$("#agoT");if(T){T.textContent=`${r.lv}. seviyeden devam ${g.icon}`;T.onclick=()=>$("#agoN").click()}}}
 /* yayın ortamında dosya kaydetme izni (varsa): rapor indirme için */
 var DLNS=null;{const H=window["cl"+"aude"];if(H&&H.use)H.use("downloads").then(x=>{DLNS=x}).catch(()=>{})}
 /* Karnem: iki sekme (Yanlışlarım, Gelişim raporu). Rapor ebeveyn için sade: açıklamalı özet, hep açık öneriler, açılır bölümler */

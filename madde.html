@@ -288,7 +288,7 @@ text.tx{fill:var(--ink);font:700 16px Nunito,sans-serif}
 .mx .term{width:50px}
 .mrow .term,.hv .term{width:100px}
 /* ===== Ortak oyun sahnesi stilleri (Fen ve sonrası) ===== */
-.stage.gs{height:auto;padding:26px 10px 12px;color:#1f2550;--ink:#1f2550;--line:#c3cbe6;--card:#fff;background:linear-gradient(var(--g1,#eef3ff),var(--g2,#d8e2ff))}
+.stage.gs{color-scheme:light;height:auto;padding:26px 10px 12px;color:#1f2550;--ink:#1f2550;--line:#c3cbe6;--card:#fff;background:linear-gradient(var(--g1,#eef3ff),var(--g2,#d8e2ff))}
 .gs .gq{text-align:center;font:800 clamp(16px,4.2vw,22px) "Baloo 2",sans-serif;margin:0 0 6px;line-height:1.25}
 .gs .gctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-top:8px}
 .gs .gctl button,.gs .opts button,.gs .cards3 button,.gs .mcols button,.gs .erow button{background:#fff;color:#1f2550;border-color:#9fb0e8}
@@ -319,6 +319,8 @@ text.tx{fill:var(--ink);font:700 16px Nunito,sans-serif}
 @media(max-height:500px) and (orientation:landscape){.st-isi .term{height:100px;width:44px}.pot{min-width:120px;padding:3px 6px}.pot .pfig{width:52px;height:46px}.pot span{font-size:17px}.fig.hmapf{max-height:180px;width:auto}
  .cups{gap:4px}.cup{width:62px;min-height:74px}.cup i{width:44px;height:32px}.slots{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.slot{padding:3px}.slot small{display:none}.st-tas .cards3 button{min-height:34px;padding:2px 8px;font-size:13px}
  .holes{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.hl{height:60px}.mole{height:48px;font-size:12px;line-height:1.1}.st-termo .term{height:90px;width:44px}}
+
+.st-tas .slot{height:auto;min-height:56px;min-width:0;font-size:16px;line-height:1.2;place-items:stretch;align-items:center;justify-content:center}.st-tas .slot b{font-size:16px}.st-tas .slot span{font-size:15px}
 /* süre çubuğu */
 .fuel{position:absolute;left:10px;right:10px;top:8px;height:12px;border-radius:9px;background:rgba(0,0,0,.12);overflow:hidden;z-index:2}
 .fuel i{display:block;height:100%;width:100%;background:#4FB477;transition:width .2s linear}
@@ -876,7 +878,7 @@ function mcGame(cfg){const G={ad:cfg.ad,icon:cfg.icon,ac:cfg.ac,kisa:cfg.kisa,in
  start(){this.stop();this.st={score:0};this.level(1)},
  level(lv){const st=gBase(this,lv,cfg.need||6,`<div class="stage gs st-${cfg.id}" id="stg"><div class="fuel" data-i="⏳" id="fuel"><i></i></div><div class="${cfg.qcls||"gq"}" id="mq"></div><div class="mrow" id="mf"></div><div class="opts" id="mo"></div></div>`);
    $("#mo").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(b)this.pick(+b.dataset.i)});if(cfg.init)cfg.init.call(this,st);fuelLoop(this);this.newQ()},
- newQ(){const st=this.st;st.busy=false;const Q=cfg.gen.call(this,st.lv,st);st.Q=Q;st.fuelT=st.fuel=cfg.fuel[st.lv-1];$("#mq").innerHTML=Q.q;$("#mf").innerHTML=Q.fig||"";
+ newQ(){const st=this.st;st.busy=false;st.rq=st.rq||[];let Q,t=0;do{Q=cfg.gen.call(this,st.lv,st)}while(st.rq.includes(Q.q)&&++t<12);st.rq.push(Q.q);if(st.rq.length>3)st.rq.shift();st.Q=Q;st.fuelT=st.fuel=cfg.fuel[st.lv-1];$("#mq").innerHTML=Q.q;$("#mf").innerHTML=Q.fig||"";
    $("#mo").innerHTML=Q.opts.map((o,i)=>`<button data-i="${i}">${o}</button>`).join("");$("#mo").style.gridTemplateColumns=Q.cols?`repeat(${Q.cols},minmax(0,1fr))`:"";
    $("#aq").innerHTML=`<div class="tgt"><div class="qt">${cfg.icon} ${Q.tgt||cfg.tgt}</div></div>`;hudStd(st,st.need);amsg("")},
  res(i){const st=this.st,bs=$$("#mo button");bs.forEach(b=>b.disabled=true);bs[st.Q.a].classList.add("right");if(i!=null&&i!==st.Q.a)bs[i].classList.add("bad")},
@@ -1065,7 +1067,7 @@ function lvlDone(st,id,lv,next){const s=st.wrong===0?3:st.wrong<=2?2:1;star(s);F
   if(lv>=3){star(2);FX.final();const nr=bump(id,st.score);amsg(`🏆 Üç seviyeyi de bitirdin! ${st.score} puan ${"⭐".repeat(s)}${nr?" · Yeni rekor!":""}`,"g");$("#arow").innerHTML=`<span></span><button class="big" id="anext">Baştan oyna ↻</button>`;$("#anext").onclick=()=>GAMES[id].start();endPop("🏆 Oyunu bitirdin!",true,"Baştan oyna ↻",()=>GAMES[id].start());cheerVO(true);return}
   amsg(`🎉 ${lv}. seviye bitti! ${"⭐".repeat(s)} Canların yenilendi.`,"g");$("#arow").innerHTML=`<span></span><button class="big" id="anext">${lv+1}. seviyeye geç ▶</button>`;$("#anext").onclick=next;
   endPop(`🎉 ${lv}. seviye bitti!`,true,`${lv+1}. seviyeye geç ▶`,next)}
-function overGame(st,id){FX.lose();const nr=bump(id,st.score);amsg(`Canların bitti. ${st.score} puan${nr?" · 🏆 Yeni rekor!":""}. Bir daha dene, bu sefer daha iyi olacak!`,"r");
+function overGame(st,id){FX.lose();const nr=bump(id,st.score);amsg(`${st.score} puan${nr?" · 🏆 Yeni rekor!":"."} Bir daha dene, bu sefer daha iyi olacak!`,"r");
   $("#arow").innerHTML=`<span></span><button class="big" id="anext">Yeniden dene ↻</button>`;$("#anext").onclick=()=>GAMES[id].start();endPop("💔 Canların bitti!",false,"Yeniden dene ↻",()=>GAMES[id].start())}
 function celebrateConf(){try{confetti()}catch(e){}}
 function floatTxt(host,x,y,t,c){const f=document.createElement("div");f.className="float "+c;f.textContent=t;f.style.left=x+"px";f.style.top=y+"px";host.appendChild(f);setTimeout(()=>f.remove(),900)}
@@ -1124,7 +1126,7 @@ GAMES.rota={ad:"Hâl Rotası",icon:"🗺️",ac:"#0077B6",kisa:"Maddeyi hâl har
  tap(h){const st=this.st;if(!st.run||st.busy||h===st.cur)return;const want=st.path[st.k];
    if(h===want){const n=hName(st.cur,h);st.cur=h;st.k++;st.score+=5;FX.ok();this.draw();amsg(`✔️ ${n}! (${n==="Erime"||n==="Buharlaşma"||n==="Süblimleşme"?"ısı alındı":"ısı verildi"})`,"g");hudStd(st,st.need);
      if(st.k>=st.path.length){st.busy=true;return gOk(this,"rota","hal","🗺️ Yolculuk tamam! Madde doğru hâle ulaştı.",5,()=>this.newQ(),2000)}return}
-   st.busy=true;const n=hName(st.cur,want),exp=`${st.cur} → ${want}: ${n.toLocaleLowerCase("tr")}.`;gBad(this,"rota","hal",`✖️ Oraya gidilmez. ${exp}`,`${st.cur[0].toLocaleUpperCase("tr")+st.cur.slice(1)} hâldeki madde ${want} hâle geçerse bu olaya ne denir?`,n,sh(HD.map(x=>x[2])).filter(x=>x!==n).slice(0,3).concat([n]),()=>{st.busy=false;this.draw()},2600,exp)},
+   st.busy=true;const n=hName(st.cur,want),C=s=>s[0].toLocaleUpperCase("tr")+s.slice(1),exp=`${C(st.cur)} → ${want}: ${n.toLocaleLowerCase("tr")}.`;gBad(this,"rota","hal",`✖️ Bu adım görevi tamamlamıyor, ${want} adasına gitmeliydin. ${exp}`,`${st.cur[0].toLocaleUpperCase("tr")+st.cur.slice(1)} hâldeki madde ${want} hâle geçerse bu olaya ne denir?`,n,sh(HD.map(x=>x[2])).filter(x=>x!==n).slice(0,3).concat([n]),()=>{st.busy=false;this.draw()},2600,exp)},
  stop(){const st=this.st;if(st)st.run=false}};
 
 /* ===== OYUN 3: Karışım Ustası (bardakları karıştırıp hedef sıcaklığı bul) ===== */
@@ -1148,7 +1150,7 @@ GAMES.karisim={ad:"Karışım Ustası",icon:"🥤",ac:"#D62828",kisa:"Doğru bar
 
 /* ===== OYUN 4: Yalıtım Mühendisi (parçaları yuvalara tak) ===== */
 const PRT=[["🟠 Bakır",1],["⚪ Alüminyum",1],["⚫ Demir",1],["🔩 Çelik",1],["🪵 Tahta",0],["🧴 Plastik",0],["⬜ Strafor",0],["🧶 Yün",0],["🍾 Mantar",0]];
-const DSG=[["🍳 Tencere",[["Gövde",1,"Isıyı yemeğe iletmeli"],["Sap",0,"Eli yakmamalı"]]],["🧺 Ütü",[["Taban",1,"Isıyı kumaşa iletmeli"],["Tutma yeri",0,"Eli yakmamalı"]]],["🏠 Ev",[["Duvar arası",0,"Isı kaybını önlemeli"],["Kalorifer peteği",1,"Isıyı odaya yaymalı"]]],
+const DSG=[["🍳 Tencere",[["Gövde",1,"Isıyı yemeğe iletmeli"],["Sap",0,"Eli yakmamalı"]]],["👕 Ütü",[["Taban",1,"Isıyı kumaşa iletmeli"],["Tutma yeri",0,"Eli yakmamalı"]]],["🏠 Ev",[["Duvar arası",0,"Isı kaybını önlemeli"],["Kalorifer peteği",1,"Isıyı odaya yaymalı"]]],
  ["🫖 Çaydanlık",[["Gövde",1,"Suyu ısıtmalı"],["Kulp",0,"Eli yakmamalı"],["Kapak topuzu",0,"Eli yakmamalı"]]],["❄️ Buzdolabı",[["Duvar arası",0,"Soğuğu içeride tutmalı"],["Arka ızgara",1,"Isıyı dışarı atmalı"],["Kapı contası",0,"Isı girişini önlemeli"]]],["🍲 Fırın",[["Fırın tepsisi",1,"Isıyı yemeğe iletmeli"],["Kapak tutacağı",0,"Eli yakmamalı"],["Fırın duvarı arası",0,"Mutfağı ısıtmamalı"]]]];
 GAMES.tasarim={ad:"Yalıtım Mühendisi",icon:"🛠️",ac:"#5F0F40",kisa:"Eşyaları doğru malzemeyle tasarla: iletken mi, yalıtkan mı?",
  intro:`<p><b>Juju mühendis!</b> Her eşyanın parçalarına uygun malzemeyi seç. Önce aşağıdan bir malzemeye, sonra yuvaya dokun.</p><ul>
@@ -1307,7 +1309,7 @@ function startFit(g,n){if(CUR){const r=rec(CUR.id);r.p=(r.p||0)+1;save()}if(CUR&
 {const _l=lvlDone;lvlDone=function(st,id,lv,next){const r=rec(id);r.lv=Math.max(r.lv||1,Math.min(3,lv+1));r.dn=Math.max(r.dn||0,lv);save();return _l(st,id,lv,next)}}
 {const _o=openGame;openGame=function(id){_o(id);const g=GAMES[id],r=rec(id);if(g.hz||typeof g.level!=="function"||(r.lv||1)<2)return;
   $("#arow").innerHTML=`<button id="ago1">1. seviyeden başla</button><button class="big" id="agoN">${r.lv}. seviyeden devam ${g.icon}</button>`;
-  $("#ago1").onclick=()=>{amsg("");startFit(g,1)};$("#agoN").onclick=()=>{amsg("");startFit(g,r.lv)}}}
+  $("#ago1").onclick=()=>{amsg("");startFit(g,1)};$("#agoN").onclick=()=>{amsg("");startFit(g,r.lv)};const T=$("#agoT");if(T){T.textContent=`${r.lv}. seviyeden devam ${g.icon}`;T.onclick=()=>$("#agoN").click()}}}
 /* yayın ortamında dosya kaydetme izni (varsa): rapor indirme için */
 var DLNS=null;{const H=window["cl"+"aude"];if(H&&H.use)H.use("downloads").then(x=>{DLNS=x}).catch(()=>{})}
 /* Karnem: iki sekme (Yanlışlarım, Gelişim raporu). Rapor ebeveyn için sade: açıklamalı özet, hep açık öneriler, açılır bölümler */

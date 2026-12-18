@@ -331,7 +331,7 @@ text.sunt2{fill:#78350f}
 .ordw button .moon{width:40px;height:40px}
 .opts.svgo .moon{width:80px;height:80px}
 /* ===== Ortak oyun sahnesi stilleri (Fen ve sonrası) ===== */
-.stage.gs{height:auto;padding:26px 10px 12px;color:#1f2550;--ink:#1f2550;--line:#c3cbe6;--card:#fff;background:linear-gradient(var(--g1,#eef3ff),var(--g2,#d8e2ff))}
+.stage.gs{color-scheme:light;height:auto;padding:26px 10px 12px;color:#1f2550;--ink:#1f2550;--line:#c3cbe6;--card:#fff;background:linear-gradient(var(--g1,#eef3ff),var(--g2,#d8e2ff))}
 .gs .gq{text-align:center;font:800 clamp(16px,4.2vw,22px) "Baloo 2",sans-serif;margin:0 0 6px;line-height:1.25}
 .gs .gctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-top:8px}
 .gs .gctl button,.gs .opts button,.gs .cards3 button,.gs .mcols button,.gs .erow button{background:#fff;color:#1f2550;border-color:#9fb0e8}
@@ -363,6 +363,8 @@ text.sunt2{fill:#78350f}
 @media(max-height:760px) and (orientation:portrait){.st-evr .fig.orbit{max-width:310px}.sky .moon{width:84px;height:84px}.danc{height:110px}.danc .ea{left:80px}}
 @media(max-height:600px) and (orientation:portrait){.st-evr .fig.orbit{max-width:260px}.sky .moon{width:66px;height:66px}}
 @media(max-height:500px) and (orientation:landscape){.st-arc .cards3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:4px 0}.st-arc .cards3 button{font-size:12px;min-height:34px;padding:2px 4px}.st-evr .fig.orbit{max-width:250px}.sky{margin:0}.sky .moon{width:60px;height:60px}.st-goz2 .opts{grid-template-columns:repeat(4,minmax(0,1fr))}.danc{height:80px}.danc .ea{left:60px;font-size:22px}.st-kup .fig.cubes{max-width:140px}}
+
+.st-arac button.right::after{content:" ✓";font-weight:900}.st-arac button.bad::after{content:" ✗";font-weight:900}
 /* süre çubuğu */
 .fuel{position:absolute;left:10px;right:10px;top:8px;height:12px;border-radius:9px;background:rgba(0,0,0,.12);overflow:hidden;z-index:2}
 .fuel i{display:block;height:100%;width:100%;background:#4FB477;transition:width .2s linear}
@@ -926,6 +928,23 @@ function initEX(){$("#exsel").onclick=e=>{const b=e.target.closest("button");if(
 /* Öğren mini soruları */
 function initMini(){$("#konu").addEventListener("click",e=>{const b=e.target.closest(".mini .mo button");if(!b)return;const m=b.closest(".mini");if(m.dataset.done)return;m.dataset.done=1;
   const bs=[...m.querySelectorAll(".mo button")],a=+m.dataset.a,i=bs.indexOf(b);bs[a].classList.add("right");if(i!==a){b.classList.add("bad");FX.lose(true)}else{FX.ok();star()}m.querySelector(".mfb").classList.add("show")})}
+/* ===== şıklı oyun kalıbı: cfg {id,ad,icon,ac,kisa,intro,need,fuel:[3],k,tgt,gen(lv,st)->{q,fig,opts,a,exp,k,cols,tgt},init(st),ok(Q),ms,bon,qcls,extra} ===== */
+function mcGame(cfg){const G={ad:cfg.ad,icon:cfg.icon,ac:cfg.ac,kisa:cfg.kisa,intro:cfg.intro,
+ start(){this.stop();this.st={score:0};this.level(1)},
+ level(lv){const st=gBase(this,lv,cfg.need||6,`<div class="stage gs st-${cfg.id}" id="stg"><div class="fuel" data-i="⏳" id="fuel"><i></i></div><div class="${cfg.qcls||"gq"}" id="mq"></div><div class="mrow" id="mf"></div><div class="opts" id="mo"></div></div>`);
+   $("#mo").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(b)this.pick(+b.dataset.i)});if(cfg.init)cfg.init.call(this,st);fuelLoop(this);this.newQ()},
+ newQ(){const st=this.st;st.busy=false;st.rq=st.rq||[];let Q,t=0;do{Q=cfg.gen.call(this,st.lv,st)}while(st.rq.includes(Q.q)&&++t<12);st.rq.push(Q.q);if(st.rq.length>3)st.rq.shift();st.Q=Q;st.fuelT=st.fuel=cfg.fuel[st.lv-1];$("#mq").innerHTML=Q.q;$("#mf").innerHTML=Q.fig||"";
+   $("#mo").innerHTML=Q.opts.map((o,i)=>`<button data-i="${i}">${o}</button>`).join("");$("#mo").style.gridTemplateColumns=Q.cols?`repeat(${Q.cols},minmax(0,1fr))`:"";
+   $("#aq").innerHTML=`<div class="tgt"><div class="qt">${cfg.icon} ${Q.tgt||cfg.tgt}</div></div>`;hudStd(st,st.need);amsg("")},
+ res(i){const st=this.st,bs=$$("#mo button");bs.forEach(b=>b.disabled=true);bs[st.Q.a].classList.add("right");if(i!=null&&i!==st.Q.a)bs[i].classList.add("bad")},
+ pick(i){const st=this.st;if(!st.run||st.busy)return;st.busy=true;this.res(i);const Q=st.Q;
+   if(i===Q.a){const b=Math.floor(st.fuel*(cfg.bon||1));if(cfg.ok)cfg.ok.call(this,Q);return gOk(this,cfg.id,Q.k||cfg.k,`${cfg.icon} ${Q.exp} Süre bonusu +${b}`,10+b,()=>this.newQ(),cfg.ms||2000)}
+   gBad(this,cfg.id,Q.k||cfg.k,`✖️ ${Q.exp}`,plain(Q.q),plain(Q.opts[Q.a]),Q.opts.map(plain),()=>this.newQ(),3000,Q.exp)},
+ timeout(){const st=this.st,Q=st.Q;this.res(null);gBad(this,cfg.id,Q.k||cfg.k,`⏳ Süre bitti! ${Q.exp}`,plain(Q.q),plain(Q.opts[Q.a]),Q.opts.map(plain),()=>this.newQ(),3000,Q.exp)},
+ stop(){const st=this.st;if(st){st.run=false;cancelAnimationFrame(st.raf)}}};
+ if(cfg.extra)Object.assign(G,cfg.extra);GAMES[cfg.id]=G;return G}
+/* şıkları karıştırıp doğru dizini döndür */
+function mcPack(ans,wr){const o=sh([...new Set([ans].concat(wr))]);return{opts:o,a:o.indexOf(ans)}}
 /* ===== Öğren ===== */
 TTS.reader($("#ogren"),()=>$$("#konu .konu:not(.noaud)"),"audio/fen1-");
 /* ===== Eski üniteden taşınan çizimler ve soru üreticileri ===== */
@@ -1144,7 +1163,7 @@ function lvlDone(st,id,lv,next){const s=st.wrong===0?3:st.wrong<=2?2:1;star(s);F
   if(lv>=3){star(2);FX.final();const nr=bump(id,st.score);amsg(`🏆 Üç seviyeyi de bitirdin! ${st.score} puan ${"⭐".repeat(s)}${nr?" · Yeni rekor!":""}`,"g");$("#arow").innerHTML=`<span></span><button class="big" id="anext">Baştan oyna ↻</button>`;$("#anext").onclick=()=>GAMES[id].start();endPop("🏆 Oyunu bitirdin!",true,"Baştan oyna ↻",()=>GAMES[id].start());cheerVO(true);return}
   amsg(`🎉 ${lv}. seviye bitti! ${"⭐".repeat(s)} Canların yenilendi.`,"g");$("#arow").innerHTML=`<span></span><button class="big" id="anext">${lv+1}. seviyeye geç ▶</button>`;$("#anext").onclick=next;
   endPop(`🎉 ${lv}. seviye bitti!`,true,`${lv+1}. seviyeye geç ▶`,next)}
-function overGame(st,id){FX.lose();const nr=bump(id,st.score);amsg(`Canların bitti. ${st.score} puan${nr?" · 🏆 Yeni rekor!":""}. Bir daha dene, bu sefer daha iyi olacak!`,"r");
+function overGame(st,id){FX.lose();const nr=bump(id,st.score);amsg(`${st.score} puan${nr?" · 🏆 Yeni rekor!":"."} Bir daha dene, bu sefer daha iyi olacak!`,"r");
   $("#arow").innerHTML=`<span></span><button class="big" id="anext">Yeniden dene ↻</button>`;$("#anext").onclick=()=>GAMES[id].start();endPop("💔 Canların bitti!",false,"Yeniden dene ↻",()=>GAMES[id].start())}
 function celebrateConf(){try{confetti()}catch(e){}}
 function floatTxt(host,x,y,t,c){const f=document.createElement("div");f.className="float "+c;f.textContent=t;f.style.left=x+"px";f.style.top=y+"px";host.appendChild(f);setTimeout(()=>f.remove(),900)}
@@ -1185,8 +1204,8 @@ GAMES.gozlem2={ad:"Gece Gözlemcisi",icon:"🔭",ac:"#1B263B",kisa:"Gökyüzünd
  level(lv){const st=gBase(this,lv,6,`<div class="stage gs st-goz2" id="stg"><div class="fuel" data-i="⏳" id="fuel"><i></i></div><div class="sky" id="gs"></div><div class="gq" id="gq"></div><div class="opts" id="go2"></div></div>`);
    $("#go2").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(b)this.pick(+b.dataset.i)});fuelLoop(this);this.newQ()},
  newQ(){const st=this.st,lv=st.lv;st.busy=false;st.fuelT=st.fuel=[15,20,20][lv-1];
-   if(lv===1){st.p=ri(0,7);st.ans=pname(st.p);st.opts=sh(uniq([st.ans].concat(sh(PHN.filter(x=>x!==st.ans)).slice(0,3))));$("#gq").innerHTML="Bu hangi evre?";$("#go2").innerHTML=st.opts.map((o,i)=>`<button data-i="${i}">${o}</button>`).join("")}
-   else{st.p=R([0,2,4,6]);const d=lv===2?7:R([15,22]),step=lv===2?2:d===15?4:6;st.q=(st.p+step)%8;st.d=d;st.opts=sh([0,2,4,6]);st.ans=st.q;$("#gq").innerHTML=`Bugün Ay böyle. Yaklaşık <b>${d} gün sonra</b> nasıl görünür?`;$("#go2").innerHTML=st.opts.map((o,i)=>`<button data-i="${i}">${figMoon(o,58)}<small>${pname(o)}</small></button>`).join("")}
+   if(lv===1){do{st.p=ri(0,7)}while(pname(st.p)===st.la);st.la=st.ans=pname(st.p);st.opts=sh(uniq([st.ans].concat(sh(PHN.filter(x=>x!==st.ans)).slice(0,3))));$("#gq").innerHTML="Bu hangi evre?";$("#go2").innerHTML=st.opts.map((o,i)=>`<button data-i="${i}">${o}</button>`).join("")}
+   else{do{st.p=R([0,2,4,6])}while(st.p===st.lp);st.lp=st.p;const d=lv===2?7:R([15,22]),step=lv===2?2:d===15?4:6;st.q=(st.p+step)%8;st.d=d;st.opts=sh([0,2,4,6]);st.ans=st.q;$("#gq").innerHTML=`Bugün Ay böyle. Yaklaşık <b>${d} gün sonra</b> nasıl görünür?`;$("#go2").innerHTML=st.opts.map((o,i)=>`<button data-i="${i}">${figMoon(o,58)}<small>${pname(o)}</small></button>`).join("")}
    $("#gs").innerHTML=figMoon(st.p,110);$$("#go2 button").forEach(b=>{b.disabled=false;b.className=""});$("#aq").innerHTML=`<div class="tgt"><div class="qt">🔭 ${lv===1?"Evreyi bul!":"Gelecekteki evreyi bul!"}</div></div>`;hudStd(st,st.need);amsg("")},
  ai(){const st=this.st;return st.lv===1?st.opts.indexOf(st.ans):st.opts.indexOf(st.ans)},
  exp(){const st=this.st;return st.lv===1?`Bu ${st.ans}.`:`${pname(st.p)} → ${st.d} gün sonra ${pname(st.q)}. Ana evreler arası yaklaşık 7 gün.`},
@@ -1206,8 +1225,8 @@ GAMES.eslestir={ad:"Hareket Kartları",icon:"🌍",ac:"#2A9D8F",kisa:"Hareketler
  start(){this.stop();this.st={score:0};this.level(1)},
  level(lv){const st=gBase(this,lv,3,`<div class="stage gs st-esl" id="stg"><div class="mcols"><div id="ml"></div><div id="mr"></div></div></div>`);
    $("#stg").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b)this.tap(b)});this.newQ()},
- newQ(){const st=this.st,lv=st.lv,n=lv===3?5:4,P=sh(HK).slice(0,n);const col=lv===1?1:lv===2?2:null;st.P=P.map(p=>[p[0],col?p[col]:R([p[1],p[2]])]);
-   if(lv===2&&new Set(st.P.map(p=>p[1])).size<st.P.length)return this.newQ();if(new Set(st.P.map(p=>p[1])).size<st.P.length)return this.newQ();
+ newQ(){const st=this.st,lv=st.lv,n=lv===3?5:lv===2?3:4,P=sh(HK).slice(0,n);const col=lv===1?1:lv===2?2:null;st.P=P.map(p=>[p[0],col?p[col]:R([p[1],p[2]])]);
+   if(new Set(st.P.map(p=>p[1].replace("25-27","27"))).size<st.P.length)return this.newQ();
    st.R=sh(st.P.map((p,i)=>i));st.sel=null;st.done=0;st.busy=false;this.draw();$("#aq").innerHTML=`<div class="tgt"><div class="qt">🌍 Kartları eşleştir!</div></div>`;hudStd(st,st.need);amsg("")},
  draw(){const st=this.st;$("#ml").innerHTML=st.P.map((p,i)=>`<button data-s="L" data-i="${i}" class="${p.d?"done":st.sel===i?"sel":""}" ${p.d?"disabled":""}>${p[0]}</button>`).join("");
    $("#mr").innerHTML=st.R.map(i=>`<button data-s="R" data-i="${i}" class="${st.P[i].d?"done":""}" ${st.P[i].d?"disabled":""}>${st.P[i][1]}</button>`).join("")},
@@ -1396,7 +1415,7 @@ function startFit(g,n){if(CUR){const r=rec(CUR.id);r.p=(r.p||0)+1;save()}if(CUR&
 {const _l=lvlDone;lvlDone=function(st,id,lv,next){const r=rec(id);r.lv=Math.max(r.lv||1,Math.min(3,lv+1));r.dn=Math.max(r.dn||0,lv);save();return _l(st,id,lv,next)}}
 {const _o=openGame;openGame=function(id){_o(id);const g=GAMES[id],r=rec(id);if(g.hz||typeof g.level!=="function"||(r.lv||1)<2)return;
   $("#arow").innerHTML=`<button id="ago1">1. seviyeden başla</button><button class="big" id="agoN">${r.lv}. seviyeden devam ${g.icon}</button>`;
-  $("#ago1").onclick=()=>{amsg("");startFit(g,1)};$("#agoN").onclick=()=>{amsg("");startFit(g,r.lv)}}}
+  $("#ago1").onclick=()=>{amsg("");startFit(g,1)};$("#agoN").onclick=()=>{amsg("");startFit(g,r.lv)};const T=$("#agoT");if(T){T.textContent=`${r.lv}. seviyeden devam ${g.icon}`;T.onclick=()=>$("#agoN").click()}}}
 /* yayın ortamında dosya kaydetme izni (varsa): rapor indirme için */
 var DLNS=null;{const H=window["cl"+"aude"];if(H&&H.use)H.use("downloads").then(x=>{DLNS=x}).catch(()=>{})}
 /* Karnem: iki sekme (Yanlışlarım, Gelişim raporu). Rapor ebeveyn için sade: açıklamalı özet, hep açık öneriler, açılır bölümler */

@@ -288,7 +288,7 @@ table.dt td:first-child{text-align:left}
 .ins button.right{border-color:var(--ok)}
 .ins button.bad{border-color:var(--bad)}
 /* ===== Ortak oyun sahnesi stilleri (Fen ve sonrası) ===== */
-.stage.gs{height:auto;padding:26px 10px 12px;color:#1f2550;--ink:#1f2550;--line:#c3cbe6;--card:#fff;background:linear-gradient(var(--g1,#eef3ff),var(--g2,#d8e2ff))}
+.stage.gs{color-scheme:light;height:auto;padding:26px 10px 12px;color:#1f2550;--ink:#1f2550;--line:#c3cbe6;--card:#fff;background:linear-gradient(var(--g1,#eef3ff),var(--g2,#d8e2ff))}
 .gs .gq{text-align:center;font:800 clamp(16px,4.2vw,22px) "Baloo 2",sans-serif;margin:0 0 6px;line-height:1.25}
 .gs .gctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-top:8px}
 .gs .gctl button,.gs .opts button,.gs .cards3 button,.gs .mcols button,.gs .erow button{background:#fff;color:#1f2550;border-color:#9fb0e8}
@@ -311,7 +311,7 @@ table.dt td:first-child{text-align:left}
 .st-mik{--g1:#e8ecff;--g2:#cfd8ff}.mscope{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
 .lens{width:min(300px,80vw);aspect-ratio:1;border-radius:50%;overflow:hidden;border:10px solid #2b2d42;background:#fffbea;display:grid;place-items:center;transition:filter .15s}.lens .fig{width:118%;max-width:none;margin:0 -9%}.lens.sharp{box-shadow:0 0 0 4px #1f8a4c}
 .knob{display:flex;flex-direction:column;align-items:center;gap:6px;font:800 22px "Baloo 2",sans-serif}.knob button.big{min-width:56px;min-height:52px;font-size:24px}
-.st-merdiven{--g1:#fff3e0;--g2:#ffe0b2}.stair{display:flex;align-items:flex-end;justify-content:center;gap:3px;margin:4px 0 8px}.stair span{background:#F4A261;color:#fff;border-radius:8px 8px 0 0;font-weight:800;font-size:12px;padding:4px 5px;height:calc(22px + var(--h)*14px);display:flex;align-items:flex-start;justify-content:center;min-width:56px;text-align:center}.stair span.on{background:#2B3A8C}
+.st-merdiven{--g1:#fff3e0;--g2:#ffe0b2}.stair{display:flex;align-items:flex-end;justify-content:center;gap:3px;margin:4px 0 8px}.stair span{background:#F4A261;color:#1f2550;border-radius:8px 8px 0 0;font-weight:800;font-size:12px;padding:4px 5px;height:calc(22px + var(--h)*14px);display:flex;align-items:flex-start;justify-content:center;min-width:56px;text-align:center}.stair span.on{background:#2B3A8C}
 .st-merdiven .opts{grid-template-columns:repeat(2,minmax(0,1fr))}
 .st-muze{--g1:#f5ebe0;--g2:#e3d5ca;--g3:#8D6E63}.bone{display:block;font-size:44px;line-height:1.1}
 .st-rob{--g1:#e9f0f6;--g2:#ccdbe8}.fig.robot{max-width:280px;margin:0 auto;display:block}.rbh{fill:#fff;stroke:#577590;stroke-width:5}.rbl{stroke:#577590;stroke-linecap:round}
@@ -326,6 +326,8 @@ table.dt td:first-child{text-align:left}
 @media(max-height:500px) and (orientation:landscape){.st-avc,.st-rob{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;align-items:center}.st-avc .fig.cellf{max-width:290px;max-height:200px}.fig.robot{max-height:220px;max-width:220px}
  .lens{width:118px;border-width:6px}.knob{gap:2px;font-size:16px}.knob button.big{min-height:34px;min-width:44px;font-size:18px}.mscope{gap:6px;flex-wrap:nowrap}.st-mik .opts{margin-top:4px}
  .stair{margin:2px 0}.stair span{height:calc(18px + var(--h)*8px);font-size:11px;padding:2px 4px}.st-merdiven .opts{grid-template-columns:repeat(4,minmax(0,1fr))}.bone{font-size:26px;display:inline}.belt{height:110px}.bcard{min-height:70px;top:14px}}
+
+.rnote{margin:4px 0 0;font-size:13px;font-weight:700;text-align:center;color:#1f2550}
 /* süre çubuğu */
 .fuel{position:absolute;left:10px;right:10px;top:8px;height:12px;border-radius:9px;background:rgba(0,0,0,.12);overflow:hidden;z-index:2}
 .fuel i{display:block;height:100%;width:100%;background:#4FB477;transition:width .2s linear}
@@ -889,7 +891,7 @@ function mcGame(cfg){const G={ad:cfg.ad,icon:cfg.icon,ac:cfg.ac,kisa:cfg.kisa,in
  start(){this.stop();this.st={score:0};this.level(1)},
  level(lv){const st=gBase(this,lv,cfg.need||6,`<div class="stage gs st-${cfg.id}" id="stg"><div class="fuel" data-i="⏳" id="fuel"><i></i></div><div class="${cfg.qcls||"gq"}" id="mq"></div><div class="mrow" id="mf"></div><div class="opts" id="mo"></div></div>`);
    $("#mo").addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(b)this.pick(+b.dataset.i)});if(cfg.init)cfg.init.call(this,st);fuelLoop(this);this.newQ()},
- newQ(){const st=this.st;st.busy=false;const Q=cfg.gen.call(this,st.lv,st);st.Q=Q;st.fuelT=st.fuel=cfg.fuel[st.lv-1];$("#mq").innerHTML=Q.q;$("#mf").innerHTML=Q.fig||"";
+ newQ(){const st=this.st;st.busy=false;st.rq=st.rq||[];let Q,t=0;do{Q=cfg.gen.call(this,st.lv,st)}while(st.rq.includes(Q.q)&&++t<12);st.rq.push(Q.q);if(st.rq.length>3)st.rq.shift();st.Q=Q;st.fuelT=st.fuel=cfg.fuel[st.lv-1];$("#mq").innerHTML=Q.q;$("#mf").innerHTML=Q.fig||"";
    $("#mo").innerHTML=Q.opts.map((o,i)=>`<button data-i="${i}">${o}</button>`).join("");$("#mo").style.gridTemplateColumns=Q.cols?`repeat(${Q.cols},minmax(0,1fr))`:"";
    $("#aq").innerHTML=`<div class="tgt"><div class="qt">${cfg.icon} ${Q.tgt||cfg.tgt}</div></div>`;hudStd(st,st.need);amsg("")},
  res(i){const st=this.st,bs=$$("#mo button");bs.forEach(b=>b.disabled=true);bs[st.Q.a].classList.add("right");if(i!=null&&i!==st.Q.a)bs[i].classList.add("bad")},
@@ -1121,7 +1123,7 @@ function lvlDone(st,id,lv,next){const s=st.wrong===0?3:st.wrong<=2?2:1;star(s);F
   if(lv>=3){star(2);FX.final();const nr=bump(id,st.score);amsg(`🏆 Üç seviyeyi de bitirdin! ${st.score} puan ${"⭐".repeat(s)}${nr?" · Yeni rekor!":""}`,"g");$("#arow").innerHTML=`<span></span><button class="big" id="anext">Baştan oyna ↻</button>`;$("#anext").onclick=()=>GAMES[id].start();endPop("🏆 Oyunu bitirdin!",true,"Baştan oyna ↻",()=>GAMES[id].start());cheerVO(true);return}
   amsg(`🎉 ${lv}. seviye bitti! ${"⭐".repeat(s)} Canların yenilendi.`,"g");$("#arow").innerHTML=`<span></span><button class="big" id="anext">${lv+1}. seviyeye geç ▶</button>`;$("#anext").onclick=next;
   endPop(`🎉 ${lv}. seviye bitti!`,true,`${lv+1}. seviyeye geç ▶`,next)}
-function overGame(st,id){FX.lose();const nr=bump(id,st.score);amsg(`Canların bitti. ${st.score} puan${nr?" · 🏆 Yeni rekor!":""}. Bir daha dene, bu sefer daha iyi olacak!`,"r");
+function overGame(st,id){FX.lose();const nr=bump(id,st.score);amsg(`${st.score} puan${nr?" · 🏆 Yeni rekor!":"."} Bir daha dene, bu sefer daha iyi olacak!`,"r");
   $("#arow").innerHTML=`<span></span><button class="big" id="anext">Yeniden dene ↻</button>`;$("#anext").onclick=()=>GAMES[id].start();endPop("💔 Canların bitti!",false,"Yeniden dene ↻",()=>GAMES[id].start())}
 function celebrateConf(){try{confetti()}catch(e){}}
 function floatTxt(host,x,y,t,c){const f=document.createElement("div");f.className="float "+c;f.textContent=t;f.style.left=x+"px";f.style.top=y+"px";host.appendChild(f);setTimeout(()=>f.remove(),900)}
@@ -1165,8 +1167,8 @@ GAMES.mikro={ad:"Mikroskop Odak",icon:"🔬",ac:"#4361EE",kisa:"Bulanık görün
    else if(lv===2){const av=OAV.filter(k=>k!=="sito"&&(st.pl?k!=="sent":k!=="klor"));const k=R(av);st.ans=ORG[k][0];st.opts=sh([k].concat(sh(OAV.filter(x=>x!==k&&x!=="sito")).slice(0,3))).map(x=>ORG[x][0]);st.exp=`${ORG[k][0]}: ${ORG[k][1]}`;fig=fig.replace(`class="pk" data-p="${k}"`,`class="pk sel" data-p="${k}"`);$("#kq").innerHTML="Netleştir: kırmızı çerçeveli organel hangisi?"}
    else{const no=st.pl?"Sentrozom":R(["Hücre duvarı","Kloroplast"]);const yes=sh(st.pl?["Hücre duvarı","Kloroplast","Çekirdek","Mitokondri","Koful"]:["Hücre zarı","Çekirdek","Mitokondri","Ribozom","Sentrozom"]).slice(0,3);st.ans=no;st.opts=sh([no].concat(yes));st.exp=st.pl?"Bitki hücresinde sentrozom yoktur.":`Hayvan hücresinde ${no.toLocaleLowerCase("tr")} yoktur.`;$("#kq").innerHTML=`Netleştir: bu ${st.pl?"bitki":"hayvan"} hücresinde hangisi <b>yoktur</b>?`}
    $("#kl").innerHTML=fig;$("#ko").innerHTML=st.opts.map((o,i)=>`<button data-i="${i}" disabled>${o}</button>`).join("");$("#ko").style.gridTemplateColumns=`repeat(2,minmax(0,1fr))`;this.blur();$("#aq").innerHTML=`<div class="tgt"><div class="qt">🔬 Önce netleştir!</div></div>`;hudStd(st,st.need);amsg("")},
- blur(){const st=this.st,d=Math.abs(st.f-st.t);$("#kl").style.filter=`blur(${d*1.6}px)`;$("#kv").textContent=st.f;const sharp=d===0;if(!st.busy)$$("#ko button").forEach(b=>b.disabled=!sharp);$("#kl").classList.toggle("sharp",sharp)},
- turn(d){const st=this.st;if(!st.run||st.busy)return;st.f=Math.max(0,Math.min(10,st.f+d));FX.tick();this.blur();if(st.f===st.t)amsg("✨ Görüntü net! Şimdi cevabı seç.","g")},
+ blur(){const st=this.st,d=Math.abs(st.f-st.t);$("#kl").style.filter=`blur(${d?1.5+d*2:0}px)`;$("#kv").textContent=st.f;const sharp=d===0;if(!st.busy)$$("#ko button").forEach(b=>b.disabled=!sharp);$("#kl").classList.toggle("sharp",sharp)},
+ turn(d){const st=this.st;if(!st.run||st.busy)return;st.f=Math.max(0,Math.min(10,st.f+d));FX.tick();this.blur();if(st.f===st.t)amsg("✨ Görüntü net! Şimdi cevabı seç.","g");else amsg("🔍 Görüntü bulanık, ayarı çevirmeye devam et.")},
  res(i){const st=this.st,bs=$$("#ko button"),a=st.opts.indexOf(st.ans);bs.forEach(b=>b.disabled=true);bs[a].classList.add("right");if(i!=null&&i!==a)bs[i].classList.add("bad")},
  pick(i){const st=this.st;if(!st.run||st.busy||st.f!==st.t)return;st.busy=true;this.res(i);
    if(st.opts[i]===st.ans){const b=Math.floor(st.fuel/2);return gOk(this,"mikro",st.lv===2?"organel":"karsilas",`🔬 ${st.exp} Süre bonusu +${b}`,10+b,()=>this.newQ(),2200)}
@@ -1200,11 +1202,11 @@ const ROB=[["Kafatası kemikleri arası",150,30,"Oynamaz eklem"],["Omurlar aras�
 const robSvg=()=>{let s=`<circle cx="150" cy="34" r="26" class="rbh"/>`+[[150,60,150,172],[112,78,188,78],[112,78,92,132],[92,132,80,180],[188,78,208,132],[208,132,220,180],[130,172,170,172],[130,172,124,232],[124,232,120,288],[170,172,176,232],[176,232,180,288]].map(([a,b,c,d])=>ln(a,b,c,d,"rbl",7)).join("");
  s+=ROB.map((r,i)=>`<g class="jt" data-j="${i}"><circle cx="${r[1]}" cy="${r[2]}" r="16" class="jhit"/><circle cx="${r[1]}" cy="${r[2]}" r="8" class="jdot"/></g>`).join("");return svg(300,300,s,"robot")};
 GAMES.robot={ad:"Robot Eklemleri",icon:"🤖",ac:"#577590",kisa:"İskelet robotunda istenen eklemi bul!",
- intro:`<p><b>Juju bir iskelet robotu yapıyor!</b> Robotun eklem noktalarına bak, istenen eklemi bul ve dokun.</p><ul>
+ intro:`<p><b>Juju bir iskelet robotu yapıyor!</b> Robotun eklem noktalarına bak, istenen eklemi bul ve dokun. Robot <b>sırtı sana dönük</b> duruyor: onun sağı senin sağında.</p><ul>
   <li>1. seviye: Adı verilen ekleme dokun (dirsek, diz…). 2. seviye: İstenen <b>çeşitte</b> bir eklem bul (oynar, yarı oynar, oynamaz). 3. seviye: Hareket verilir; o hareketi sağlayan eklemi bul!</li>
   <li>Doğru: <b>+10 puan</b> ve süre bonusu. Yanlış ya da süre biterse <b>bir can</b>. Her seviyede <b>6 eklem</b>.</li></ul>`,
  start(){this.stop();this.st={score:0};this.level(1)},
- level(lv){const st=gBase(this,lv,6,`<div class="stage gs st-rob" id="stg"><div class="fuel" data-i="⏳" id="fuel"><i></i></div><div class="gq" id="rq"></div><div id="rf"></div></div>`);
+ level(lv){const st=gBase(this,lv,6,`<div class="stage gs st-rob" id="stg"><div class="fuel" data-i="⏳" id="fuel"><i></i></div><div class="gq" id="rq"></div><div id="rf"></div><p class="rnote">🔙 Robot sırtı sana dönük duruyor: onun sağı senin sağında, solu senin solunda.</p></div>`);
    $("#rf").innerHTML=robSvg();$("#rf").addEventListener("click",e=>{const g=e.target.closest(".jt");if(g)this.pick(+g.dataset.j)});fuelLoop(this);this.newQ()},
  newQ(){const st=this.st,lv=st.lv;st.busy=false;st.fuelT=st.fuel=[15,15,15][lv-1];$$("#rf .jt").forEach(g=>g.classList.remove("right","bad"));
    if(lv===1){const i=ri(0,ROB.length-1);st.ok=[i];st.exp=`${ROB[i][0]}: ${ROB[i][3].toLocaleLowerCase("tr")}.`;$("#rq").innerHTML=`<b>${ROB[i][0]}</b> eklemine dokun!`}
@@ -1357,7 +1359,7 @@ function startFit(g,n){if(CUR){const r=rec(CUR.id);r.p=(r.p||0)+1;save()}if(CUR&
 {const _l=lvlDone;lvlDone=function(st,id,lv,next){const r=rec(id);r.lv=Math.max(r.lv||1,Math.min(3,lv+1));r.dn=Math.max(r.dn||0,lv);save();return _l(st,id,lv,next)}}
 {const _o=openGame;openGame=function(id){_o(id);const g=GAMES[id],r=rec(id);if(g.hz||typeof g.level!=="function"||(r.lv||1)<2)return;
   $("#arow").innerHTML=`<button id="ago1">1. seviyeden başla</button><button class="big" id="agoN">${r.lv}. seviyeden devam ${g.icon}</button>`;
-  $("#ago1").onclick=()=>{amsg("");startFit(g,1)};$("#agoN").onclick=()=>{amsg("");startFit(g,r.lv)}}}
+  $("#ago1").onclick=()=>{amsg("");startFit(g,1)};$("#agoN").onclick=()=>{amsg("");startFit(g,r.lv)};const T=$("#agoT");if(T){T.textContent=`${r.lv}. seviyeden devam ${g.icon}`;T.onclick=()=>$("#agoN").click()}}}
 /* yayın ortamında dosya kaydetme izni (varsa): rapor indirme için */
 var DLNS=null;{const H=window["cl"+"aude"];if(H&&H.use)H.use("downloads").then(x=>{DLNS=x}).catch(()=>{})}
 /* Karnem: iki sekme (Yanlışlarım, Gelişim raporu). Rapor ebeveyn için sade: açıklamalı özet, hep açık öneriler, açılır bölümler */
