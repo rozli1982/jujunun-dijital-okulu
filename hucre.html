@@ -309,7 +309,7 @@ table.dt td:first-child{text-align:left}
 .st-avc{--g1:#e3f6f3;--g2:#c4ece5}.st-avc .gq small{display:block;font-size:13px;opacity:.75}.st-avc .fig.cellf{max-width:380px;margin:0 auto;display:block}
 .st-avc .pk.right .hc,.st-mik .pk.sel .hc{stroke:#e11d48!important;stroke-width:4!important}.st-avc .pk.bad .hc{stroke:#c8333a!important;stroke-width:4!important;stroke-dasharray:4 3}
 .st-mik{--g1:#e8ecff;--g2:#cfd8ff}.mscope{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
-.lens{width:min(300px,80vw);aspect-ratio:1;border-radius:50%;overflow:hidden;border:10px solid #2b2d42;background:#fffbea;display:grid;place-items:center;transition:filter .15s}.lens .fig{width:118%;max-width:none}.lens.sharp{box-shadow:0 0 0 4px #1f8a4c}
+.lens{width:min(300px,80vw);aspect-ratio:1;border-radius:50%;overflow:hidden;border:10px solid #2b2d42;background:#fffbea;display:grid;place-items:center;transition:filter .15s}.lens .fig{width:118%;max-width:none;margin:0 -9%}.lens.sharp{box-shadow:0 0 0 4px #1f8a4c}
 .knob{display:flex;flex-direction:column;align-items:center;gap:6px;font:800 22px "Baloo 2",sans-serif}.knob button.big{min-width:56px;min-height:52px;font-size:24px}
 .st-merdiven{--g1:#fff3e0;--g2:#ffe0b2}.stair{display:flex;align-items:flex-end;justify-content:center;gap:3px;margin:4px 0 8px}.stair span{background:#F4A261;color:#fff;border-radius:8px 8px 0 0;font-weight:800;font-size:12px;padding:4px 5px;height:calc(22px + var(--h)*14px);display:flex;align-items:flex-start;justify-content:center;min-width:56px;text-align:center}.stair span.on{background:#2B3A8C}
 .st-merdiven .opts{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -323,7 +323,7 @@ table.dt td:first-child{text-align:left}
 .belt .bin{position:absolute;right:6px;bottom:4px;font-size:34px;pointer-events:none}
 @media(max-height:760px) and (orientation:portrait){.st-avc .fig.cellf{max-width:320px}.lens{width:min(230px,62vw)}.fig.robot{max-width:220px}.bone{font-size:34px}}
 @media(max-height:600px) and (orientation:portrait){.st-avc .fig.cellf{max-width:280px}.lens{width:min(190px,55vw)}.fig.robot{max-width:180px}}
-@media(max-height:500px) and (orientation:landscape){.st-avc,.st-rob{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center}.st-avc .fig.cellf{max-width:290px;max-height:200px}.fig.robot{max-height:220px;max-width:220px}
+@media(max-height:500px) and (orientation:landscape){.st-avc,.st-rob{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;align-items:center}.st-avc .fig.cellf{max-width:290px;max-height:200px}.fig.robot{max-height:220px;max-width:220px}
  .lens{width:118px;border-width:6px}.knob{gap:2px;font-size:16px}.knob button.big{min-height:34px;min-width:44px;font-size:18px}.mscope{gap:6px;flex-wrap:nowrap}.st-mik .opts{margin-top:4px}
  .stair{margin:2px 0}.stair span{height:calc(18px + var(--h)*8px);font-size:11px;padding:2px 4px}.st-merdiven .opts{grid-template-columns:repeat(4,minmax(0,1fr))}.bone{font-size:26px;display:inline}.belt{height:110px}.bcard{min-height:70px;top:14px}}
 /* süre çubuğu */
@@ -429,7 +429,7 @@ nav .sndt{flex:0 0 auto;min-width:46px;padding:4px 8px;font-size:20px;border-col
 body.kbd .kbn{display:flex}
 .opts,#go{counter-reset:o}.opts>button,#go>button{counter-increment:o}
 body.kbd .opts>button::before,body.kbd #go>button::before{content:counter(o);display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:11px;background:#ffd23f;color:#1f2550;font:800 13px Nunito,sans-serif;margin-right:6px;vertical-align:1px}
-#kbdh{display:none;position:fixed;left:50%;bottom:8px;transform:translateX(-50%);z-index:40;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:6px 12px;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.25);max-width:92vw;text-align:center}
+#kbdh{display:none;pointer-events:none;position:fixed;left:50%;bottom:8px;transform:translateX(-50%);z-index:40;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:6px 12px;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.25);max-width:92vw;text-align:center}
 body.kbd:has(#ap:not([hidden]):not([style*="none"])) #kbdh{display:block}
 @media(max-height:500px) and (orientation:landscape){body.kbd #kbdh{display:none!important}}
 #kmap{position:fixed;left:50%;top:30%;transform:translateX(-50%);z-index:60;background:var(--card);color:var(--ink);border:3px solid #ffd23f;border-radius:18px;padding:12px 16px;box-shadow:0 10px 30px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:6px;min-width:min(92vw,380px)}
@@ -1117,7 +1117,7 @@ function endPop(t,good,btn,fn){$$(".epop").forEach(x=>x.remove());const d=docume
   d.innerHTML=`<div class="in"><div class="et ${good?"g":"r"}">${t}</div><div class="eb">${$("#amsg").innerHTML}</div><div class="row">${btn?`<button class="big" id="epn">${btn}</button>`:""}<button id="epc">Kapat</button></div></div>`;
   document.body.appendChild(d);d.querySelector("#epc").onclick=()=>d.remove();const b=d.querySelector("#epn");if(b)b.onclick=()=>{d.remove();fn&&fn()};d.onclick=e=>{if(e.target===d)d.remove()}}
 /* seviye/oyun sonu ortak */
-function lvlDone(st,id,lv,next){const s=st.wrong===0?3:st.wrong<=2?2:1;star(s);FX.win();celebrateConf();cheerVO(false);
+function lvlDone(st,id,lv,next){const s=st.wrong===0?3:st.wrong<=2?2:1;star(s);FX.win();celebrateConf();if(lv<3)cheerVO(false);
   if(lv>=3){star(2);FX.final();const nr=bump(id,st.score);amsg(`🏆 Üç seviyeyi de bitirdin! ${st.score} puan ${"⭐".repeat(s)}${nr?" · Yeni rekor!":""}`,"g");$("#arow").innerHTML=`<span></span><button class="big" id="anext">Baştan oyna ↻</button>`;$("#anext").onclick=()=>GAMES[id].start();endPop("🏆 Oyunu bitirdin!",true,"Baştan oyna ↻",()=>GAMES[id].start());cheerVO(true);return}
   amsg(`🎉 ${lv}. seviye bitti! ${"⭐".repeat(s)} Canların yenilendi.`,"g");$("#arow").innerHTML=`<span></span><button class="big" id="anext">${lv+1}. seviyeye geç ▶</button>`;$("#anext").onclick=next;
   endPop(`🎉 ${lv}. seviye bitti!`,true,`${lv+1}. seviyeye geç ▶`,next)}
@@ -1350,7 +1350,7 @@ function setFit(other,med){const D=document.documentElement.style,v=Math.round(M
 let fitT;function fitSoon(){clearTimeout(fitT);fitT=setTimeout(fitGame,80)}
 addEventListener("resize",fitSoon);try{new ResizeObserver(fitSoon).observe($("#ap"))}catch(e){}
 /* telefon döndürülünce açık oyun ekranın başına gelsin (soru aşağıda kalmasın) */
-{let o=innerWidth>innerHeight;const go=()=>{const b=$("#ap");if(b&&!b.hidden&&b.getClientRects().length&&CUR){const nv=document.querySelector("nav"),nh=getComputedStyle(nv).position==="static"?0:nv.offsetHeight;scrollTo(0,b.getBoundingClientRect().top+scrollY-nh-4)}};addEventListener("resize",()=>{const n=innerWidth>innerHeight;if(n===o)return;o=n;setTimeout(go,300);setTimeout(go,900)})}
+{let o=innerWidth>innerHeight,T=[];const go=()=>{const b=$("#ap");if(b&&!b.hidden&&b.getClientRects().length&&CUR){const nv=document.querySelector("nav"),nh=getComputedStyle(nv).position==="static"?0:nv.offsetHeight;scrollTo(0,b.getBoundingClientRect().top+scrollY-nh-4)}};addEventListener("resize",()=>{const n=innerWidth>innerHeight;if(n===o)return;o=n;T.forEach(clearTimeout);T=[setTimeout(go,300),setTimeout(go,900)]});addEventListener("pointerdown",e=>{if(e.isTrusted){T.forEach(clearTimeout);T=[]}},true)}
 /* Başla: önce bilinen ölçüyle sığdır, oyunu kur, hemen ölç, paneli menünün altına kaydır */
 function startFit(g,n){if(CUR){const r=rec(CUR.id);r.p=(r.p||0)+1;save()}if(CUR&&OTH[CUR.id]&&!shortL())setFit(OTH[CUR.id],false);if(n>1&&typeof g.level==="function"){const L=g.level;g.level=function(){g.level=L;return L.call(g,n)}}g.start();fitGame();$("#ap").scrollIntoView({block:"start"})}
 /* kaldığı seviyeden devam: açılan en yüksek seviye (lv) ve bitirilen seviye sayısı (dn) saklanır */
