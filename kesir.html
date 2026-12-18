@@ -287,7 +287,7 @@ table.tb{border-collapse:collapse;width:100%;margin:8px 0;font-size:16px}table.t
 .beam{position:absolute;left:8%;right:8%;top:40px;height:10px;background:#7a5232;border-radius:6px;transition:transform .8s cubic-bezier(.3,1.6,.5,1);transform-origin:50% 50%}
 .post{position:absolute;left:50%;top:44px;width:12px;margin-left:-6px;bottom:8px;background:#7a5232;border-radius:4px}
 .post:after{content:"";position:absolute;left:-40px;right:-40px;bottom:-8px;height:12px;background:#5b3c22;border-radius:6px}
-.pan{position:absolute;top:10px;width:42%;text-align:center}.pan.l{left:-12%}.pan.r{right:-12%}
+.pan{position:absolute;top:10px;width:42%;text-align:center;pointer-events:none}.pan.l{left:-12%}.pan.r{right:-12%}
 .pan .pl{display:block;margin:28px auto 0;height:16px;border-radius:0 0 40px 40px;background:#c9a25a;width:80%}
 .pan b{display:inline-block;min-width:80px;background:#fff;border:3px solid #9fb0e8;border-radius:14px;padding:4px 10px;font:800 clamp(20px,5vw,28px) "Baloo 2",sans-serif;color:#1f2550}
 .pan b .fr{font-size:.85em}
@@ -371,7 +371,7 @@ button.snail .rk{background:#1f8a4c;color:#fff;border-radius:99px;padding:0 7px;
 @media(max-height:500px) and (orientation:landscape){
  .st-piz,.st-ter,.st-duv,.st-iks,.st-kut,.st-sar,.st-cik,.st-sal{padding:22px 6px 6px}
  .pzs .fig{width:96px}.gq{font-size:17px;margin:0 0 2px}.gctl{margin-top:4px}.gctl button{min-height:38px}
- .scale{height:120px}.flk{width:96px;height:104px}.flk b{font-size:24px}.batt{height:64px}button.hold{min-height:46px}
+ .scale{height:136px}.pan .pl{margin-top:6px;height:12px}.pan b{font-size:21px;padding:2px 8px;min-width:64px}.flk{width:96px;height:104px}.flk b{font-size:24px}.batt{height:64px}button.hold{min-height:46px}
  .choc{width:min(170px,40vh)}.lane{height:40px}button.snail{min-height:32px;top:2px;font-size:15px}.drow{height:30px}.tiles button{min-height:38px}
  .chutes.opts button{min-height:42px}.parcel{font-size:22px;padding:4px 10px}
  .st-cik{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;align-items:center}.st-cik .gq{grid-column:2;grid-row:1}.st-cik .choc{grid-column:1;grid-row:1/span 3;width:min(160px,40vh)}.st-cik .ccnt{grid-column:2;grid-row:2;margin:0}.st-cik .gctl{grid-column:2;grid-row:3;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin-top:2px}.st-cik .gctl button{min-height:34px;padding:2px 6px}.st-cik .gctl .big{grid-column:1/-1}
@@ -479,7 +479,7 @@ nav .sndt{flex:0 0 auto;min-width:46px;padding:4px 8px;font-size:20px;border-col
 body.kbd .kbn{display:flex}
 .opts,#go{counter-reset:o}.opts>button,#go>button{counter-increment:o}
 body.kbd .opts>button::before,body.kbd #go>button::before{content:counter(o);display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:11px;background:#ffd23f;color:#1f2550;font:800 13px Nunito,sans-serif;margin-right:6px;vertical-align:1px}
-#kbdh{display:none;position:fixed;left:50%;bottom:8px;transform:translateX(-50%);z-index:40;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:6px 12px;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.25);max-width:92vw;text-align:center}
+#kbdh{display:none;pointer-events:none;position:fixed;left:50%;bottom:8px;transform:translateX(-50%);z-index:40;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:6px 12px;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.25);max-width:92vw;text-align:center}
 body.kbd:has(#ap:not([hidden]):not([style*="none"])) #kbdh{display:block}
 @media(max-height:500px) and (orientation:landscape){body.kbd #kbdh{display:none!important}}
 #kmap{position:fixed;left:50%;top:30%;transform:translateX(-50%);z-index:60;background:var(--card);color:var(--ink);border:3px solid #ffd23f;border-radius:18px;padding:12px 16px;box-shadow:0 10px 30px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:6px;min-width:min(92vw,380px)}
@@ -1050,7 +1050,7 @@ function endPop(t,good,btn,fn){$$(".epop").forEach(x=>x.remove());const d=docume
   d.innerHTML=`<div class="in"><div class="et ${good?"g":"r"}">${t}</div><div class="eb">${$("#amsg").innerHTML}</div><div class="row">${btn?`<button class="big" id="epn">${btn}</button>`:""}<button id="epc">Kapat</button></div></div>`;
   document.body.appendChild(d);d.querySelector("#epc").onclick=()=>d.remove();const b=d.querySelector("#epn");if(b)b.onclick=()=>{d.remove();fn&&fn()};d.onclick=e=>{if(e.target===d)d.remove()}}
 /* seviye/oyun sonu ortak */
-function lvlDone(st,id,lv,next){const s=st.wrong===0?3:st.wrong<=2?2:1;star(s);FX.win();celebrateConf();cheerVO(false);
+function lvlDone(st,id,lv,next){const s=st.wrong===0?3:st.wrong<=2?2:1;star(s);FX.win();celebrateConf();if(lv<3)cheerVO(false);
   if(lv>=3){star(2);FX.final();const nr=bump(id,st.score);amsg(`🏆 Üç seviyeyi de bitirdin! ${st.score} puan ${"⭐".repeat(s)}${nr?" · Yeni rekor!":""}`,"g");$("#arow").innerHTML=`<span></span><button class="big" id="anext">Baştan oyna ↻</button>`;$("#anext").onclick=()=>GAMES[id].start();endPop("🏆 Oyunu bitirdin!",true,"Baştan oyna ↻",()=>GAMES[id].start());cheerVO(true);return}
   amsg(`🎉 ${lv}. seviye bitti! ${"⭐".repeat(s)} Canların yenilendi.`,"g");$("#arow").innerHTML=`<span></span><button class="big" id="anext">${lv+1}. seviyeye geç ▶</button>`;$("#anext").onclick=next;
   endPop(`🎉 ${lv}. seviye bitti!`,true,`${lv+1}. seviyeye geç ▶`,next)}
@@ -1527,7 +1527,7 @@ function setFit(other,med){const D=document.documentElement.style,v=Math.round(M
 let fitT;function fitSoon(){clearTimeout(fitT);fitT=setTimeout(fitGame,80)}
 addEventListener("resize",fitSoon);try{new ResizeObserver(fitSoon).observe($("#ap"))}catch(e){}
 /* telefon döndürülünce açık oyun ekranın başına gelsin (soru aşağıda kalmasın) */
-{let o=innerWidth>innerHeight;const go=()=>{const b=$("#ap");if(b&&!b.hidden&&b.getClientRects().length&&CUR){const nv=document.querySelector("nav"),nh=getComputedStyle(nv).position==="static"?0:nv.offsetHeight;scrollTo(0,b.getBoundingClientRect().top+scrollY-nh-4)}};addEventListener("resize",()=>{const n=innerWidth>innerHeight;if(n===o)return;o=n;setTimeout(go,300);setTimeout(go,900)})}
+{let o=innerWidth>innerHeight,T=[];const go=()=>{const b=$("#ap");if(b&&!b.hidden&&b.getClientRects().length&&CUR){const nv=document.querySelector("nav"),nh=getComputedStyle(nv).position==="static"?0:nv.offsetHeight;scrollTo(0,b.getBoundingClientRect().top+scrollY-nh-4)}};addEventListener("resize",()=>{const n=innerWidth>innerHeight;if(n===o)return;o=n;T.forEach(clearTimeout);T=[setTimeout(go,300),setTimeout(go,900)]});addEventListener("pointerdown",e=>{if(e.isTrusted){T.forEach(clearTimeout);T=[]}},true)}
 /* Başla: önce bilinen ölçüyle sığdır, oyunu kur, hemen ölç, paneli menünün altına kaydır */
 function startFit(g,n){if(CUR){const r=rec(CUR.id);r.p=(r.p||0)+1;save()}if(CUR&&OTH[CUR.id]&&!shortL())setFit(OTH[CUR.id],false);if(n>1&&typeof g.level==="function"){const L=g.level;g.level=function(){g.level=L;return L.call(g,n)}}g.start();fitGame();$("#ap").scrollIntoView({block:"start"})}
 /* kaldığı seviyeden devam: açılan en yüksek seviye (lv) ve bitirilen seviye sayısı (dn) saklanır */

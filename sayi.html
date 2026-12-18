@@ -261,6 +261,7 @@ table.tb{border-collapse:collapse;width:100%;margin:8px 0;font-size:16px}table.t
 .st-pond{background:radial-gradient(ellipse at 50% 112%,#8fd27a 0 16%,#6cb85a 16.3% 17.5%,transparent 18%),linear-gradient(#6fd0ee,#2f8fc0)}
 .st-pond:before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 20% 30%,rgba(255,255,255,.08) 0 2px,transparent 2px 38px);pointer-events:none}
 button.lily{position:absolute;transform:translate(-50%,-50%);min-width:92px;min-height:0;padding:14px 12px 16px;border-radius:50% 50% 46% 46%/58% 58% 42% 42%;background:radial-gradient(circle at 40% 35%,#9be887,#3f9d4f 70%);border:3px solid #2b7a3a;color:#1f2550;box-shadow:0 5px 0 rgba(0,0,0,.18);animation:lbob 2.6s ease-in-out infinite;z-index:2}
+.lsm button.lily{min-width:0;padding:4px 5px 7px;border-width:2px}.lsm button.lily b{font-size:15px;padding:0 4px}
 button.lily b{display:inline-block;background:#fff;border-radius:10px;padding:0 8px;font:800 clamp(17px,3.6vw,21px) "Baloo 2",sans-serif;white-space:nowrap}
 button.lily.done{filter:grayscale(.7);opacity:.5;animation:none}
 button.lily.bad{animation:lshk .4s}
@@ -268,7 +269,7 @@ button.lily.bad{animation:lshk .4s}
 .frog{position:absolute;transform:translate(-50%,-78%);font-size:46px;line-height:1;transition:left .35s ease-out,top .35s ease-out;z-index:3;pointer-events:none}
 .frog.j{animation:hop .35s}@keyframes hop{50%{font-size:62px}}
 .sira{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;margin-top:8px;min-height:40px;font-weight:800}
-.sira span{background:var(--okbg);border-radius:10px;padding:2px 10px;font:800 19px "Baloo 2",sans-serif;animation:pop2 .4s}.sira i{font-style:normal;color:var(--soft)}
+.sira span{background:var(--okbg);border-radius:10px;padding:2px 10px;font:800 19px "Baloo 2",sans-serif;animation:pop2 .4s}.sira i{font-style:normal;color:var(--soft)}.sira .kq{visibility:hidden;animation:none}
 /* yarış */
 .gate.sm span{font-size:clamp(14px,3.4vw,22px);padding:10px 2px;border-width:4px;white-space:nowrap}
 .runner.car{transform:none;font-size:60px}
@@ -516,7 +517,7 @@ nav .sndt{flex:0 0 auto;min-width:46px;padding:4px 8px;font-size:20px;border-col
 body.kbd .kbn{display:flex}
 .opts,#go{counter-reset:o}.opts>button,#go>button{counter-increment:o}
 body.kbd .opts>button::before,body.kbd #go>button::before{content:counter(o);display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:11px;background:#ffd23f;color:#1f2550;font:800 13px Nunito,sans-serif;margin-right:6px;vertical-align:1px}
-#kbdh{display:none;position:fixed;left:50%;bottom:8px;transform:translateX(-50%);z-index:40;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:6px 12px;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.25);max-width:92vw;text-align:center}
+#kbdh{display:none;pointer-events:none;position:fixed;left:50%;bottom:8px;transform:translateX(-50%);z-index:40;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:6px 12px;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.25);max-width:92vw;text-align:center}
 body.kbd:has(#ap:not([hidden]):not([style*="none"])) #kbdh{display:block}
 @media(max-height:500px) and (orientation:landscape){body.kbd #kbdh{display:none!important}}
 #kmap{position:fixed;left:50%;top:30%;transform:translateX(-50%);z-index:60;background:var(--card);color:var(--ink);border:3px solid #ffd23f;border-radius:18px;padding:12px 16px;box-shadow:0 10px 30px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:6px;min-width:min(92vw,380px)}
@@ -1074,7 +1075,7 @@ function endPop(t,good,btn,fn){$$(".epop").forEach(x=>x.remove());const d=docume
   d.innerHTML=`<div class="in"><div class="et ${good?"g":"r"}">${t}</div><div class="eb">${$("#amsg").innerHTML}</div><div class="row">${btn?`<button class="big" id="epn">${btn}</button>`:""}<button id="epc">Kapat</button></div></div>`;
   document.body.appendChild(d);d.querySelector("#epc").onclick=()=>d.remove();const b=d.querySelector("#epn");if(b)b.onclick=()=>{d.remove();fn&&fn()};d.onclick=e=>{if(e.target===d)d.remove()}}
 /* seviye/oyun sonu ortak */
-function lvlDone(st,id,lv,next){const s=st.wrong===0?3:st.wrong<=2?2:1;star(s);FX.win();celebrateConf();cheerVO(false);
+function lvlDone(st,id,lv,next){const s=st.wrong===0?3:st.wrong<=2?2:1;star(s);FX.win();celebrateConf();if(lv<3)cheerVO(false);
   if(lv>=3){star(2);FX.final();const nr=bump(id,st.score);amsg(`🏆 Üç seviyeyi de bitirdin! ${st.score} puan ${"⭐".repeat(s)}${nr?" · Yeni rekor!":""}`,"g");$("#arow").innerHTML=`<span></span><button class="big" id="anext">Baştan oyna ↻</button>`;$("#anext").onclick=()=>GAMES[id].start();endPop("🏆 Oyunu bitirdin!",true,"Baştan oyna ↻",()=>GAMES[id].start());cheerVO(true);return}
   amsg(`🎉 ${lv}. seviye bitti! ${"⭐".repeat(s)} Canların yenilendi.`,"g");$("#arow").innerHTML=`<span></span><button class="big" id="anext">${lv+1}. seviyeye geç ▶</button>`;$("#anext").onclick=next;
   endPop(`🎉 ${lv}. seviye bitti!`,true,`${lv+1}. seviyeye geç ▶`,next)}
@@ -1452,21 +1453,26 @@ GAMES.kurbaga={ad:"Kurbağa Zıplatma",icon:"🐸",ac:"#4FB477",kisa:"Nilüferle
  newPond(){const st=this.st,stg=$("#stg");if(!stg)return;const n=[5,6,7][st.lv-1],L=st.lv===1?ri(5,6):st.lv===2?ri(7,8):9;
    st.up=st.lv===1||Math.random()<.5;const vals=sh(closeSet(L,n,st.lv<3));if(vals.length<n)return this.newPond();
    st.order=vals.slice().sort((a,b)=>st.up?a-b:b-a);st.i=0;
-   stg.querySelectorAll(".lily").forEach(x=>x.remove());$("#sira").innerHTML=`<i>${st.up?"Küçükten büyüğe":"Büyükten küçüğe"}:</i>`;
-   const W=stg.clientWidth,H=stg.clientHeight-74,cols=W<520?2:3,rows=Math.ceil(n/cols);
+   stg.querySelectorAll(".lily").forEach(x=>x.remove());$("#sira").innerHTML=`<i>${st.up?"Küçükten büyüğe":"Büyükten küçüğe"}:</i>`+st.order.map((v,k)=>`${k?`<i class="kq" data-k="${k}">${st.up?"&lt;":"&gt;"}</i>`:""}<span class="kq" data-k="${k}">${fmt(v)}</span>`).join("");/* yer baştan ayrılır: şerit sonradan büyüyüp yaprakları kaydırmasın */
+   if(typeof fitGame==="function")fitGame();/* şerit yerleşti: sahne boyu şimdi sabitlensin, yapraklar ona göre dizilsin */
+   const W=stg.clientWidth,H=stg.clientHeight-74;stg.classList.remove("lsm");
+   /* yapraklar üst üste binmesin: en geniş sayıyla ölç, sığacak sütun sayısını seç, gerekirse yaprakları küçült */
+   const fit=()=>{const pr=document.createElement("button");pr.className="lily";pr.style.visibility="hidden";pr.innerHTML=`<b>${fmt(Math.max(...vals))}</b>`;stg.appendChild(pr);const lw=pr.offsetWidth,lh=pr.offsetHeight;pr.remove();
+     for(let c=W<520?2:3;c<=4;c++){const r=Math.ceil(n/c);if((H-14)/r>=lh+4&&W/c>=lw+6)return{cols:c,rows:r,lw,lh,ok:1}}const c=W<520?3:4;return{cols:c,rows:Math.ceil(n/c),lw,lh,ok:0}};
+   let F=fit();if(!F.ok){stg.classList.add("lsm");F=fit()}const {cols,rows}=F,jx=Math.max(0,Math.min(14,(W/cols-F.lw)/2-3)),jy=Math.max(0,Math.min(8,((H-14)/rows-F.lh)/2-2));
    const cells=sh(Array.from({length:cols*rows},(_,i)=>i)).slice(0,n);
    vals.forEach((v,i)=>{const c=cells[i]%cols,r=Math.floor(cells[i]/cols),b=document.createElement("button");b.className="lily";b.innerHTML=`<b>${fmt(v)}</b>`;b.dataset.v=v;
      b.style.animationDelay=(-Math.random()*2.6)+"s";stg.appendChild(b);const w=b.offsetWidth;
-     b.style.left=Math.max(w/2+4,Math.min(W-w/2-4,(c+.5)/cols*W+(W<520?0:ri(-14,14))))/W*100+"%";b.style.top=(14+(r+.5)/rows*(H-14)+(W<520?0:ri(-8,8)))/stg.clientHeight*100+"%"});
+     b.style.left=Math.max(w/2+4,Math.min(W-w/2-4,(c+.5)/cols*W+ri(-jx,jx)))/W*100+"%";b.style.top=(14+(r+.5)/rows*(H-14)+ri(-jy,jy))/stg.clientHeight*100+"%"});
    {const f=$("#frg");f.style.left="50%";f.style.top="calc(100% - 14px)"}
    $("#aq").innerHTML=`<div class="tgt"><div class="qt">🐸 <b>${st.up?"KÜÇÜKTEN BÜYÜĞE":"BÜYÜKTEN KÜÇÜĞE"}</b> zıpla!<br><span class="muted">İlk yaprak: en ${st.up?"küçük":"büyük"} sayı.</span></div></div>`;hudStd(st,st.need)},
  frog(x,y){const f=$("#frg");if(!f)return;f.style.left=x+"px";f.style.top=y+"px";f.classList.remove("j");void f.offsetWidth;f.classList.add("j")},
  tap(b){const st=this.st;if(!st.run||st.busy||b.classList.contains("done"))return;const v=+b.dataset.v,e=st.order[st.i],stg=$("#stg"),x=b.offsetLeft,y=b.offsetTop;
    if(v===e){b.classList.add("done");st.i++;st.score+=10;logK("kars",true);FX.ok();this.frog(x,y);floatTxt(stg,x,y-50,"+10","g");
-     $("#sira").insertAdjacentHTML("beforeend",`${st.i>1?`<i>${st.up?"&lt;":"&gt;"}</i>`:""}<span>${fmt(v)}</span>`);
+     $("#sira").querySelectorAll(`.kq[data-k="${st.i-1}"]`).forEach(x=>x.classList.remove("kq"));
      if(st.i>=st.order.length){st.got++;hudStd(st,st.need);st.busy=true;FX.win(true);amsg(`🎉 Gölü geçtin! ${st.order.map(fmt).join(st.up?" &lt; ":" &gt; ")}`,"g");
        if(st.got>=st.need){setTimeout(()=>{if(st.run){this.stop();lvlDone(st,"kurbaga",st.lv,()=>this.level(st.lv+1))}},1500);return}
-       setTimeout(()=>{st.busy=false;if(st.run)this.newPond()},2400);return}
+       setTimeout(()=>{st.busy=false;if(st.run){amsg("");this.newPond()}},2400);return}
      amsg(`✔️ ${fmt(v)}. Sıradaki: kalanların en ${st.up?"küçüğü":"büyüğü"}.`,"g");hudStd(st,st.need)}
    else{b.classList.remove("bad");void b.offsetWidth;b.classList.add("bad");st.wrong++;st.lives--;FX.lose(true);floatTxt(stg,x,y-50,"✗","r");
      const why=st.up?cmpWhy(e,v):cmpWhy(v,e),rest=st.order.slice(st.i);
@@ -1881,7 +1887,7 @@ function setFit(other,med){const D=document.documentElement.style,v=Math.round(M
 let fitT;function fitSoon(){clearTimeout(fitT);fitT=setTimeout(fitGame,80)}
 addEventListener("resize",fitSoon);try{new ResizeObserver(fitSoon).observe($("#ap"))}catch(e){}
 /* telefon döndürülünce açık oyun ekranın başına gelsin (soru aşağıda kalmasın) */
-{let o=innerWidth>innerHeight;const go=()=>{const b=$("#ap");if(b&&!b.hidden&&b.getClientRects().length&&CUR){const nv=document.querySelector("nav"),nh=getComputedStyle(nv).position==="static"?0:nv.offsetHeight;scrollTo(0,b.getBoundingClientRect().top+scrollY-nh-4)}};addEventListener("resize",()=>{const n=innerWidth>innerHeight;if(n===o)return;o=n;setTimeout(go,300);setTimeout(go,900)})}
+{let o=innerWidth>innerHeight,T=[];const go=()=>{const b=$("#ap");if(b&&!b.hidden&&b.getClientRects().length&&CUR){const nv=document.querySelector("nav"),nh=getComputedStyle(nv).position==="static"?0:nv.offsetHeight;scrollTo(0,b.getBoundingClientRect().top+scrollY-nh-4)}};addEventListener("resize",()=>{const n=innerWidth>innerHeight;if(n===o)return;o=n;T.forEach(clearTimeout);T=[setTimeout(go,300),setTimeout(go,900)]});addEventListener("pointerdown",e=>{if(e.isTrusted){T.forEach(clearTimeout);T=[]}},true)}
 /* Başla: önce bilinen ölçüyle sığdır, oyunu kur, hemen ölç, paneli menünün altına kaydır */
 function startFit(g,n){if(CUR){const r=rec(CUR.id);r.p=(r.p||0)+1;save()}if(CUR&&OTH[CUR.id]&&!shortL())setFit(OTH[CUR.id],false);if(n>1&&typeof g.level==="function"){const L=g.level;g.level=function(){g.level=L;return L.call(g,n)}}g.start();fitGame();$("#ap").scrollIntoView({block:"start"})}
 /* kaldığı seviyeden devam: açılan en yüksek seviye (lv) ve bitirilen seviye sayısı (dn) saklanır */
