@@ -272,6 +272,7 @@ table.tb{border-collapse:collapse;width:100%;margin:8px 0;font-size:16px}table.t
 .letter{background:#fffdf3;color:#1f2550;border:2px solid #c9b98a;border-radius:6px;padding:12px 14px;font-size:18px;text-align:left;box-shadow:3px 3px 0 #e8dcb5}
 .sieve{display:flex;flex-direction:column;gap:6px;width:min(100%,480px);background:repeating-linear-gradient(45deg,#f1e4c6 0 6px,#e8d6ad 6px 12px);padding:8px;border-radius:50% 50% 14px 14px/12% 12% 14px 14px}
 .sieve button{text-align:left;font-size:15px;border-radius:10px}.sieve button.keep{background:#DDF5E5;border-color:#4FB477}.sieve button.drop{opacity:.35;text-decoration:line-through}
+@media (max-height:500px) and (orientation:landscape){.ko-sandik .chest{font-size:34px;line-height:1}.ko-sandik #eb{width:100%}.ko-sandik .opts{width:100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}}
 /* süre çubuğu */
 .fuel{position:absolute;left:10px;right:10px;top:8px;height:12px;border-radius:9px;background:rgba(0,0,0,.12);overflow:hidden;z-index:2}
 .fuel i{display:block;height:100%;width:100%;background:#4FB477;transition:width .2s linear}
@@ -375,7 +376,7 @@ nav .sndt{flex:0 0 auto;min-width:46px;padding:4px 8px;font-size:20px;border-col
 body.kbd .kbn{display:flex}
 .opts,#go{counter-reset:o}.opts>button,#go>button{counter-increment:o}
 body.kbd .opts>button::before,body.kbd #go>button::before{content:counter(o);display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:11px;background:#ffd23f;color:#1f2550;font:800 13px Nunito,sans-serif;margin-right:6px;vertical-align:1px}
-#kbdh{display:none;position:fixed;left:50%;bottom:8px;transform:translateX(-50%);z-index:40;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:6px 12px;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.25);max-width:92vw;text-align:center}
+#kbdh{display:none;pointer-events:none;position:fixed;left:50%;bottom:8px;transform:translateX(-50%);z-index:40;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:6px 12px;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.25);max-width:92vw;text-align:center}
 body.kbd:has(#ap:not([hidden]):not([style*="none"])) #kbdh{display:block}
 @media(max-height:500px) and (orientation:landscape){body.kbd #kbdh{display:none!important}}
 #kmap{position:fixed;left:50%;top:30%;transform:translateX(-50%);z-index:60;background:var(--card);color:var(--ink);border:3px solid #ffd23f;border-radius:18px;padding:12px 16px;box-shadow:0 10px 30px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:6px;min-width:min(92vw,380px)}
@@ -909,7 +910,7 @@ function endPop(t,good,btn,fn){$$(".epop").forEach(x=>x.remove());const d=docume
   d.innerHTML=`<div class="in"><div class="et ${good?"g":"r"}">${t}</div><div class="eb">${$("#amsg").innerHTML}</div><div class="row">${btn?`<button class="big" id="epn">${btn}</button>`:""}<button id="epc">Kapat</button></div></div>`;
   document.body.appendChild(d);d.querySelector("#epc").onclick=()=>d.remove();const b=d.querySelector("#epn");if(b)b.onclick=()=>{d.remove();fn&&fn()};d.onclick=e=>{if(e.target===d)d.remove()}}
 /* seviye/oyun sonu ortak */
-function lvlDone(st,id,lv,next){const s=st.wrong===0?3:st.wrong<=2?2:1;star(s);FX.win();celebrateConf();cheerVO(false);
+function lvlDone(st,id,lv,next){const s=st.wrong===0?3:st.wrong<=2?2:1;star(s);FX.win();celebrateConf();if(lv<3)cheerVO(false);
   if(lv>=3){star(2);FX.final();const nr=bump(id,st.score);amsg(`🏆 Üç seviyeyi de bitirdin! ${st.score} puan ${"⭐".repeat(s)}${nr?" · Yeni rekor!":""}`,"g");$("#arow").innerHTML=`<span></span><button class="big" id="anext">Baştan oyna ↻</button>`;$("#anext").onclick=()=>GAMES[id].start();endPop("🏆 Oyunu bitirdin!",true,"Baştan oyna ↻",()=>GAMES[id].start());cheerVO(true);return}
   amsg(`🎉 ${lv}. seviye bitti! ${"⭐".repeat(s)} Canların yenilendi.`,"g");$("#arow").innerHTML=`<span></span><button class="big" id="anext">${lv+1}. seviyeye geç ▶</button>`;$("#anext").onclick=next;
   endPop(`🎉 ${lv}. seviye bitti!`,true,`${lv+1}. seviyeye geç ▶`,next)}
@@ -929,15 +930,19 @@ const enLv=(lv,a)=>a[Math.min(lv,a.length)-1];
 const AZ="abcdefghijklmnopqrstuvwxyz".split("");
 const kbd=(dis)=>`<div class="enk">${["qwertyuiop","asdfghjkl","zxcvbnm"].map(r=>`<div>${r.split("").map(c=>`<button data-k="${c}"${dis&&dis.has(c)?" disabled":""}>${c}</button>`).join("")}</div>`).join("")}</div>`;
 /* çerçeve: c={id,ad,icon,ac,kisa,intro,need,fuel:[..],k,round(lv,st)->R{q,ans,opts,exp,k},auto(ok,st),key(k,e),miss:3} */
+/* yan çevrilmiş telefonda oyun alanı ekrandan uzunsa orantılı küçült; cevap mesajı ekran dışındaysa ona kaydır */
+function kFit(){const s=$("#stg");if(!s)return;s.style.zoom="";if(!matchMedia("(max-height:500px) and (orientation:landscape)").matches)return;const ap=$("#ap"),r=s.getBoundingClientRect(),h=r.height,av=innerHeight-(ap?r.top-ap.getBoundingClientRect().top:0)-8;if(h>av)s.style.zoom=Math.max(.7,av/h).toFixed(3)}
+addEventListener("resize",()=>setTimeout(kFit,120));
+function kSee(){const m=$("#amsg");if(!m)return;const r=m.getBoundingClientRect();if(r.height&&(r.bottom>innerHeight||r.top<0))m.scrollIntoView({block:"nearest",behavior:"smooth"})}
 function kG(c){const G={ad:c.ad,icon:c.icon,ac:c.ac,kisa:c.kisa,intro:c.intro,
  start(){this.stop();this.st={score:0};this.level(1)},
  level(lv){const st=gBase(this,lv,c.need||5,`<div class="stage gs ko-${c.id}" id="stg">${c.fuel?'<div class="fuel" data-i="⏳" id="fuel"><i></i></div>':""}<div class="gq" id="eq"></div><div class="eb" id="eb"></div><div class="gctl" id="ec"></div></div>`);
-   $("#stg").addEventListener("click",e=>{const b=e.target.closest("button,[data-t]");if(b&&!b.classList.contains("ensay"))this.tap(b,e)});
+   $("#stg").addEventListener("click",e=>{const b=e.target.closest("button,[data-t]");if(b&&!b.classList.contains("ensay")){this.tap(b,e);setTimeout(kFit,30)}});
    if(c.setup)c.setup.call(this,st);if(c.fuel)fuelLoop(this);this.next()},
- next(){const st=this.st;if(!st.run)return;st.busy=false;st.miss=0;if(c.fuel)st.fuelT=st.fuel=c.fuel[st.lv-1];amsg("");st.R=c.round.call(this,st.lv,st)||{};hudStd(st,st.need,this.hx())},
+ next(){const st=this.st;if(!st.run)return;st.busy=false;st.miss=0;if(c.fuel)st.fuelT=st.fuel=c.fuel[st.lv-1];amsg("");st.R=c.round.call(this,st.lv,st)||{};hudStd(st,st.need,this.hx());kFit();setTimeout(kFit,80)},
  hx(){const st=this.st,m=c.miss||3;return c.noMiss?"":`<span>🎯 Hata hakkı ${Math.max(0,m-(st.miss||0))}/${m}</span>`},
- good(txt,pts){const st=this.st;if(!st.run||st.busy)return;st.busy=true;const b=c.fuel?Math.floor(st.fuel/2):0;gOk(this,c.id,st.R.k||c.k,txt+(b?` · Süre bonusu +${b}`:""),(pts||10)+b,()=>this.next(),c.ms||2000)},
- bad(txt){const st=this.st;if(!st.run||st.busy)return;st.busy=true;const R=st.R;gBad(this,c.id,R.k||c.k,txt,R.q||plain(txt),R.ans||"",R.opts||[],()=>this.next(),c.msb||3200,R.exp||txt)},
+ good(txt,pts){const st=this.st;if(!st.run||st.busy)return;st.busy=true;const b=c.fuel?Math.floor(st.fuel/2):0;gOk(this,c.id,st.R.k||c.k,txt+(b?` · Süre bonusu +${b}`:""),(pts||10)+b,()=>this.next(),c.ms||2000);kSee()},
+ bad(txt){const st=this.st;if(!st.run||st.busy)return;st.busy=true;const R=st.R;gBad(this,c.id,R.k||c.k,txt,R.q||plain(txt),R.ans||"",R.opts||[],()=>this.next(),c.msb||3200,R.exp||txt);kSee()},
  miss(el,txt,fin){const st=this.st;if(!st.run||st.busy)return;st.miss=(st.miss||0)+1;logK(st.R.k||c.k,false);if(st.miss>=(c.miss||3))return this.bad(fin||("✖️ Hata hakkın bitti. "+(st.R.exp||"")));gNudge(el,txt);hudStd(st,st.need,this.hx())},
  timeout(){this.bad(`⏳ Süre bitti! ${this.st.R.exp||""}`)},
  auto(ok){return c.auto.call(this,ok,this.st)},
@@ -1097,7 +1102,7 @@ function setFit(other,med){const D=document.documentElement.style,v=Math.round(M
 let fitT;function fitSoon(){clearTimeout(fitT);fitT=setTimeout(fitGame,80)}
 addEventListener("resize",fitSoon);try{new ResizeObserver(fitSoon).observe($("#ap"))}catch(e){}
 /* telefon döndürülünce açık oyun ekranın başına gelsin (soru aşağıda kalmasın) */
-{let o=innerWidth>innerHeight;const go=()=>{const b=$("#ap");if(b&&!b.hidden&&b.getClientRects().length&&CUR){const nv=document.querySelector("nav"),nh=getComputedStyle(nv).position==="static"?0:nv.offsetHeight;scrollTo(0,b.getBoundingClientRect().top+scrollY-nh-4)}};addEventListener("resize",()=>{const n=innerWidth>innerHeight;if(n===o)return;o=n;setTimeout(go,300);setTimeout(go,900)})}
+{let o=innerWidth>innerHeight,T=[];const go=()=>{const b=$("#ap");if(b&&!b.hidden&&b.getClientRects().length&&CUR){const nv=document.querySelector("nav"),nh=getComputedStyle(nv).position==="static"?0:nv.offsetHeight;scrollTo(0,b.getBoundingClientRect().top+scrollY-nh-4)}};addEventListener("resize",()=>{const n=innerWidth>innerHeight;if(n===o)return;o=n;T.forEach(clearTimeout);T=[setTimeout(go,300),setTimeout(go,900)]});addEventListener("pointerdown",e=>{if(e.isTrusted){T.forEach(clearTimeout);T=[]}},true)}
 /* Başla: önce bilinen ölçüyle sığdır, oyunu kur, hemen ölç, paneli menünün altına kaydır */
 function startFit(g,n){if(CUR){const r=rec(CUR.id);r.p=(r.p||0)+1;save()}if(CUR&&OTH[CUR.id]&&!shortL())setFit(OTH[CUR.id],false);if(n>1&&typeof g.level==="function"){const L=g.level;g.level=function(){g.level=L;return L.call(g,n)}}g.start();fitGame();$("#ap").scrollIntoView({block:"start"})}
 /* kaldığı seviyeden devam: açılan en yüksek seviye (lv) ve bitirilen seviye sayısı (dn) saklanır */
