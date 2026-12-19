@@ -125,7 +125,7 @@ table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:6px 10px
 tr.best td{background:var(--okbg);font-weight:800}
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.tabs button{min-height:40px;font-size:15px;border-color:var(--line)}.tabs button[aria-pressed=true]{background:var(--blue);color:light-dark(#fff,#16202e)}
 .exst{font-size:19px;font-weight:700;text-align:center;min-height:56px;background:var(--bg);border-radius:14px;padding:10px 14px}
-.alinav{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.alinav button{min-width:44px;font-size:15px;border-color:var(--line)}.alinav button.ok{background:var(--okbg);border-color:var(--ok)}.alinav button.cur{border-color:var(--blue)}
+.alinav{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}input[type=range]{min-height:44px}.alinav button{min-width:44px;font-size:15px;border-color:var(--line)}.alinav button.ok{background:var(--okbg);border-color:var(--ok)}.alinav button.cur{border-color:var(--blue)}
 .aliq .qt{font-size:19px;font-weight:700;margin:6px 0}.ansrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}.ansrow input{font:inherit;font-size:20px;font-weight:800;width:130px;min-height:46px;border-radius:12px;border:2px solid var(--line);padding:4px 10px;background:var(--card);color:var(--ink)}.ansrow input:not([inputmode]){flex:1 1 100%}
 .ansrow button{border-color:var(--line)}.hintb{background:light-dark(#fff3c4,#4a3f17);border-radius:12px;padding:8px 12px;margin-top:8px}
 /* koşu */
@@ -193,7 +193,7 @@ tr.best td{background:var(--okbg);font-weight:800}
 .say{background:var(--bg);border-radius:14px;padding:12px 16px;margin:10px 0 0;font-weight:700}
 table.tb{border-collapse:collapse;width:100%;margin:8px 0;font-size:16px}table.tb td,table.tb th{border:1px solid var(--line);padding:6px 10px;text-align:center}
 .bign{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(26px,6.5vw,38px);letter-spacing:1px;white-space:nowrap}
-.bign .gap{margin-right:.35em}.bign .hl{background:#FFD43B;color:#1f2550;border-radius:8px;padding:0 4px}
+.bign .gap{margin-right:.35em}.bign .hl{background:#FFD43B;color:#1f2550;border-radius:8px;padding:0 4px;text-decoration:underline 3px;text-underline-offset:4px}
 .say.op{font-family:"Baloo 2",sans-serif;font-size:clamp(24px,6.5vw,36px);text-align:center;white-space:nowrap;overflow-x:auto}
 .say.cmp{display:flex;flex-direction:column;gap:6px;align-items:center}
 .slot{display:inline-grid;place-items:center;min-width:48px;height:48px;border-radius:12px;background:#FFD43B;color:#1f2550;font-family:"Baloo 2";font-size:28px;font-weight:800}
@@ -284,7 +284,7 @@ button.lily.bad{animation:lshk .4s}
 .fuel i{display:block;height:100%;width:100%;background:#4FB477;transition:width .2s linear}.fuel.low i{background:#e8414e}
 .fuel:before{content:"⛽";position:absolute;left:4px;top:-5px;font-size:13px}
 .cargo{position:absolute;left:0;right:0;top:26px;bottom:104px;display:flex;flex-wrap:wrap;gap:10px;align-content:center;justify-content:center;padding:6px 10px}
-button.crate{min-height:0;background:#F6A04D;color:#fff;border:3px solid #c97a26;border-radius:12px;padding:6px 12px;font:800 clamp(16px,3.6vw,21px) "Baloo 2",sans-serif;box-shadow:0 5px 0 rgba(0,0,0,.18);animation:lbob 2.4s ease-in-out infinite;white-space:nowrap}
+button.crate{min-height:44px;min-width:44px;background:#F6A04D;color:#fff;border:3px solid #c97a26;border-radius:12px;padding:6px 12px;font:800 clamp(16px,3.6vw,21px) "Baloo 2",sans-serif;box-shadow:0 5px 0 rgba(0,0,0,.18);animation:lbob 2.4s ease-in-out infinite;white-space:nowrap}
 button.crate:before{content:"📦 "}
 button.crate.no{animation:shk .35s}button.crate.bad{background:#c8333a;border-color:#8a1f25;animation:boom .5s forwards}button.crate.gone{visibility:hidden}
 .rails{position:absolute;left:0;right:0;bottom:12px;height:10px;background:linear-gradient(#777,#777) 0 2px/100% 3px no-repeat,repeating-linear-gradient(90deg,#8a5a32 0 8px,transparent 8px 22px)}
@@ -303,7 +303,7 @@ button.crate.no{animation:shk .35s}button.crate.bad{background:#c8333a;border-co
 .safe{background:linear-gradient(#9aa6bd,#6f7a91);border:6px solid #2d3445;border-radius:20px;padding:14px 6px;display:flex;justify-content:center;gap:6px;flex-wrap:wrap;transition:border-color .3s}
 .safe.open{border-color:#1f8a4c;animation:pop2 .6s}
 .whl{display:flex;flex-direction:column;align-items:center;gap:3px}
-.whl button{min-height:34px;width:46px;padding:0;font-size:15px;background:#2d3445;color:#fff;border-radius:10px}
+.whl button{min-height:44px;width:46px;padding:0;font-size:15px;background:#2d3445;color:#fff;border-radius:10px}
 .whl b{display:grid;place-items:center;width:46px;height:56px;border-radius:10px;background:#111827;color:#7CFFB2;font:800 34px "Baloo 2",sans-serif;box-shadow:inset 0 3px 8px rgba(0,0,0,.6)}
 .whl small{font-size:12px;font-weight:800;color:#fff;width:56px;text-align:center;line-height:1.05;min-height:22px}
 @media(max-width:600px){.safe{gap:3px;border-width:4px;padding:10px 4px}.whl button,.whl b{width:38px}.whl b{height:48px;font-size:28px}.whl small{width:44px;font-size:11.5px}}.whl.ok b{background:#1f8a4c;color:#fff}.whl.no b{background:#c8333a;color:#fff;animation:shk .35s}
@@ -518,7 +518,7 @@ body.kbd .kbn{display:flex}
 body.kbd .opts>button::before,body.kbd #go>button::before{content:counter(o);display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:11px;background:#ffd23f;color:#1f2550;font:800 13px Nunito,sans-serif;margin-right:6px;vertical-align:1px}
 #kbdh{display:none;pointer-events:none;position:fixed;left:50%;bottom:8px;transform:translateX(-50%);z-index:40;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:6px 12px;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.25);max-width:92vw;text-align:center}
 body.kbd:has(#ap:not([hidden]):not([style*="none"])) #kbdh{display:block}
-@media(max-height:500px) and (orientation:landscape){body.kbd #kbdh{display:none!important}}
+@media(max-height:500px) and (orientation:landscape){body.kbd #kbdh{display:none!important}}@media(pointer:coarse),(max-width:420px){#kbdh{display:none!important}}
 #kmap{position:fixed;left:50%;top:30%;transform:translateX(-50%);z-index:60;background:var(--card);color:var(--ink);border:3px solid #ffd23f;border-radius:18px;padding:12px 16px;box-shadow:0 10px 30px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:6px;min-width:min(92vw,380px)}
 /* gelişim raporu (ebeveyn): açıklamalı özet, hep açık öneriler, açılır bölümler */
 .rgen{font-size:17px;font-weight:700;background:var(--bluebg,#e3e8ff);border-radius:14px;padding:10px 14px;margin:8px 0 12px;line-height:1.4}
@@ -1039,9 +1039,9 @@ function drawALI(){const Q=ALI[ALIi];$("#alinav").innerHTML=ALI.map((x,i)=>`<but
   const inp=$("#alin");inp.onkeydown=e=>{if(e.key==="Enter")$("#alik").click()};
   $("#alih").onclick=()=>{ALIh=Math.min(2,ALIh+1);$("#alih2").innerHTML=`<div class="hintb">💡 ${Q.h1}</div>${ALIh>1?`<div class="hintb">💡 ${Q.h2}</div>`:""}`;$("#alih").textContent="💡 İpucu 2";if(ALIh>1)$("#alih").disabled=true};
   $("#alis").onclick=()=>{ALIi=(ALIi+1)%ALI.length;ALIt=0;ALIh=0;drawALI()};
-  $("#alik").onclick=()=>{const raw=inp.value.replace(/[\s. ]/g,"");if(!raw)return;const v=+raw;ALIt++;const m=$("#alim");
+  $("#alik").onclick=()=>{const raw=inp.value.replace(/[\s. ]/g,"").replace(/[a-zçğıöşü°²³%]+$/i,"");if(!raw)return;const v=+raw;ALIt++;const m=$("#alim");
     if(v===Q.a){FX.ok();logK(Q.k,true);m.className="amsg g";m.innerHTML=`✔️ Doğru! ${Q.exp}${ALIt===1&&!S.ali[ALIi]&&!ALIf[ALIi]?" ⭐ +1 yıldız":""}`;if(ALIt===1&&!S.ali[ALIi]&&!ALIf[ALIi])star();S.ali[ALIi]=1;save();setTimeout(()=>{$$("#alinav button")[ALIi].classList.add("ok")},0)}
-    else{FX.lose(true);ALIf[ALIi]=1;if(ALIt===1){logK(Q.k,false);logW(Q.k,Q.q.replace(/<[^>]+>/g,""),Q.exp,fmt(Q.a),[fmt(Q.a)].concat(wrongs(Q.a,[],3).slice(0,3).map(fmt)))}m.className="amsg r";m.innerHTML=ALIt<2?"✖️ Olmadı. İpucuna bakıp tekrar dene!":(/^\s*Doğru cevap/.test(String(Q.exp).replace(/<[^>]+>/g,""))?`✖️ ${Q.exp}`:`✖️ Doğru cevap: <b>${fmt(Q.a)}</b>. ${Q.exp}`)}}}
+    else{FX.lose(true);ALIf[ALIi]=1;if(ALIt===1){logK(Q.k,false);logW(Q.k,Q.q.replace(/<[^>]+>/g,""),Q.exp,fmt(Q.a),[fmt(Q.a)].concat(wrongs(Q.a,[],3).slice(0,3).map(fmt)))}m.className="amsg r";m.innerHTML=ALIt<2?"✖️ Olmadı. İpucuna bakıp tekrar dene!":(/^\s*Doğru cevap/.test(String(Q.exp).replace(/<[^>]+>/g,""))?`✖️ ${Q.exp}`:String(Q.exp).replace(/<[^>]+>/g,"").trim().startsWith(fmt(Q.a))?`✖️ Doğru cevap: ${Q.exp}`:`✖️ Doğru cevap: <b>${fmt(Q.a)}</b>. ${Q.exp}`)}}}
 $("#alinav").onclick=e=>{const b=e.target.closest("button");if(b){ALIi=+b.dataset.i;ALIt=0;ALIh=0;drawALI()}};drawALI();
 
 /* ===== Oyun çerçevesi ===== */
@@ -1082,7 +1082,7 @@ function overGame(st,id){FX.lose();const nr=bump(id,st.score);amsg(`${st.score} 
   $("#arow").innerHTML=`<span></span><button class="big" id="anext">Yeniden dene ↻</button>`;$("#anext").onclick=()=>{GAMES[id].start();zFit()};endPop("💔 Canların bitti!",false,"Yeniden dene ↻",()=>{GAMES[id].start();zFit()})}
 function celebrateConf(){try{confetti()}catch(e){}}
 function floatTxt(host,x,y,t,c){const f=document.createElement("div");f.className="float "+c;f.textContent=t;f.style.left=x+"px";f.style.top=y+"px";host.appendChild(f);setTimeout(()=>f.remove(),900)}
-function hudStd(st,need,extra){if(st&&typeof st.lives==="number"){if(st.lives<(st._lvs==null?st.lives:st._lvs))window.__lifeT=Date.now();st._lvs=st.lives}if(!window.__lg){window.__lg=1;["pointerdown","mousedown","click"].forEach(t=>document.addEventListener(t,e=>{if(Date.now()-(window.__lifeT||0)<450&&e.target&&e.target.closest&&e.target.closest("#ap")&&!e.target.closest(".lvpop")){e.stopImmediatePropagation();e.preventDefault()}},true))}$("#ahud").innerHTML=`${hearts(st.lives)}<span>📈 Seviye ${st.lv}/3</span><span>✅ ${st.got}/${need}</span><span>⭐ ${st.score} puan</span>${extra||""}`}
+if(!window.__bu){window.__bu=1;addEventListener("beforeunload",e=>{try{if(CUR&&CUR.g&&CUR.g.st&&CUR.g.st.run){e.preventDefault();e.returnValue=""}}catch(er){}})}function hudStd(st,need,extra){if(st&&typeof st.lives==="number"){if(st.lives<(st._lvs==null?st.lives:st._lvs))window.__lifeT=Date.now();st._lvs=st.lives}if(!window.__lg){window.__lg=1;["pointerdown","mousedown","click"].forEach(t=>document.addEventListener(t,e=>{if(Date.now()-(window.__lifeT||0)<450&&e.target&&e.target.closest&&e.target.closest("#ap")&&!e.target.closest(".lvpop")){e.stopImmediatePropagation();e.preventDefault()}},true))}$("#ahud").innerHTML=`${hearts(st.lives)}<span>📈 Seviye ${st.lv}/3</span><span>✅ ${st.got}/${need}</span><span>⭐ ${st.score} puan</span>${extra||""}`}
 /* bir soru: {fig,q,ans,ex(yanlışlar),k,exp} → hedef kutusu */
 const tgtHtml=Q=>`<div class="tgt">${Q.fig||""}<div class="qt">${Q.q}</div></div>`;
 function wrongLog(Q,picked){logK(Q.k,false);logW(Q.k,Q.q.replace(/<[^>]+>/g,"")+` (Seçtiğin: ${picked})`,Q.exp,Q.ans,uniq([Q.ans].concat((Q.ex||[]).slice(0,3)).map(String)))}
@@ -1091,7 +1091,7 @@ function gOku(){const n=rn(ri(6,10));const w=sh(nearWrong(n)).slice(0,3);return 
 function gYaz(){const n=rn(ri(6,10),.35);const w=sh(nearWrong(n)).slice(0,3);return mc(`Okunuşu verilen sayı hangisidir?<div class="say">"${oku(n)}"</div>`,fmt(n),w.map(fmt),`"${oku(n)}" = <b>${fmt(n)}</b>. Okunmayan basamaklara sıfır yazmayı unutma!`,{k:"okuma",h1:"Önce en büyük bölüğü yaz, sonra her bölüğü üç basamağa tamamla.",h2:"Örneğin \"kırk bin beş\" → 40 005."})}
 function gYazKp(){const n=rn(ri(5,8),.35);return{q:`Okunuşu verilen sayıyı bul.<div class="say">"${oku(n)}"</div>`,ans:n,exp:`"${oku(n)}" = ${fmt(n)}.`,k:"okuma",h1:"Kaç bölük var? En büyük bölükten başla.",h2:`Bu sayı ${String(n).length} basamaklı.`}}
 function gBasAd(){const n=rn(ri(6,10),.15),L=String(n).length,p=ri(0,L-1);const right=BAS[p]+" basamağı";const w=[p-1,p+1,p+3,p-3].filter(x=>x>=0&&x<12).map(x=>BAS[x]+" basamağı");
-  return mc(`Sarı renkli rakam hangi basamaktadır?<div class="say">${hlNum(n,p)}</div>`,right,w,`Sağdan başlayarak say: birler, onlar, yüzler, binler, on binler, yüz binler, milyonlar... Sarı rakam <b>${BAS[p]}</b> basamağında.`,{k:"basamak",h1:"Sağdan sola doğru basamakları say.",h2:`Sağdan ${p+1}. basamak.`})}
+  return mc(`İşaretli (sarı ve altı çizili) rakam hangi basamaktadır?<div class="say">${hlNum(n,p)}</div>`,right,w,`Sağdan başlayarak say: birler, onlar, yüzler, binler, on binler, yüz binler, milyonlar... Sarı rakam <b>${BAS[p]}</b> basamağında.`,{k:"basamak",h1:"Sağdan sola doğru basamakları say.",h2:`Sağdan ${p+1}. basamak.`})}
 function gBoluk(){const n=rn(ri(7,10),.2);const s=String(n),gs=[];let t=s;while(t.length){gs.unshift(t.slice(-3));t=t.slice(0,-3)}const gi=ri(0,gs.length-1),bi=gs.length-1-gi;
   const right=String(+gs[gi]);const w=gs.map(x=>String(+x)).filter(x=>x!==right);while(w.length<3)w.push(String(ri(10,999)));
   return mc(`${bigN(n)}<br>Bu sayının <b>${BOL[bi]} bölüğündeki</b> sayı nedir?`,right,w,`Bölükler: ${gs.map((g,i)=>`${BOL[gs.length-1-i]} → ${+g}`).join(", ")}.`,{k:"basamak",h1:"Sağdan üçer üçer ayır.",h2:"En sağdaki birler, solundaki binler, sonra milyonlar bölüğü."})}
@@ -1794,7 +1794,7 @@ const TESTS=[
 
 function quiz(host,cfg){/* cfg: {title,n,gen|list,timer,hints,onEnd,key} */
   const Q={i:0,ok:0,wr:[],cur:null,left:cfg.timer||0,lim:cfg.limit||0,over:false,seen:new Set()};let tm=null;const mmss=s=>`${Math.floor(s/60)}:${String(Math.max(0,s)%60).padStart(2,"0")}`;
-  const next=()=>{if(Q.over)return;if(!cfg.timer&&Q.i>=cfg.n)return end();let q,g=0;do{q=cfg.list?cfg.list[Q.i]:cfg.gen();g++}while(!cfg.list&&Q.seen.has(String(q.q).replace(/data-li="[^"]*"/g,""))&&g<20);Q.seen.add(String(q.q).replace(/data-li="[^"]*"/g,""));Q.cur=q;Q.i++;Q.h=0;draw()};
+  const next=()=>{if(Q.over)return;if(!cfg.timer&&Q.i>=cfg.n)return end();let q,g=0;const qk=x=>String(x.q).replace(/data-li="[^"]*"/g,"").replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim(),qk2=x=>"#"+qk(x).replace(/\d+([.,]\d+)?/g,"#");do{q=cfg.list?cfg.list[Q.i]:cfg.gen();g++}while(!cfg.list&&g<20&&(Q.seen.has(qk(q))||(g<12&&Q.seen.has(qk2(q)))));Q.seen.add(qk(q));Q.seen.add(qk2(q));Q.cur=q;Q.i++;Q.h=0;draw()};
   const draw=()=>{const q=Q.cur;host.innerHTML=`<div class="qzh"><span>${cfg.timer?`⏱️ <b id="qzt">${Q.left}</b> sn`:`Soru ${Q.i} / ${cfg.n}${cfg.limit?` · ⏱️ <b id="qzl" style="color:${Q.lim<=60?"#e0344f":"inherit"}">${mmss(Q.lim)}</b>`:""}`}</span><span>✅ ${Q.ok} doğru</span></div>${cfg.timer?"":`<div class="prog"><i style="width:${(Q.i-1)/cfg.n*100}%"></i></div>`}
     <div class="qzq">${q.q}</div>${q.fig||""}<div class="opts" id="qzo">${q.opts.map((o,j)=>`<button data-j="${j}">${o}</button>`).join("")}</div>
     ${cfg.hints?`<div class="row"><button id="qzh">💡 İpucu</button><span></span></div><div id="qzhb"></div>`:""}<div class="fb" id="qzf"></div><div class="row"><span></span><button class="big" id="qzn" style="visibility:hidden">Sıradaki ▶</button></div>`;
@@ -1829,7 +1829,7 @@ GAMES.mar={hz:1,ad:"Karışık maraton",icon:"🏃‍♀️",ac:"#7FA8F5",kisa:"
  stop(){if(this.q)this.q.stop();this.q=null}};
 /* Yarışma sekmesi */
 let YQ=null;
-function drawYar(){if(YQ){YQ.stop();YQ=null}const card=t=>{const r=rec(t.id);return `<button class="acard" data-t="${t.id}" style="--ac:${t.c}"><span class="ai">${t.icon}</span><span class="at"><b>${t.ad}</b><span class="ad">${t.d} · ${t.n} soru · 4 şık · ${t.sure?`⏱️ ${t.sure} dakika`:"⏱️ süre yok"}</span><span class="ar">${r.n?`🏆 En iyi: ${r.best} / ${t.n}`:"Henüz çözülmedi"}</span></span></button>`};
+function drawYar(){if(YQ){YQ.stop();YQ=null}const card=t=>{const r=rec(t.id);return `<button class="acard" data-t="${t.id}" style="--ac:${t.c}"><span class="ai">${t.icon}</span><span class="at"><b>${t.ad}</b><span class="ad">${t.d} · ${t.n} soru · ${t.sure?`⏱️ ${t.sure} dakika`:"⏱️ süre yok"}</span><span class="ar">${r.n?`🏆 En iyi: ${r.best} / ${t.n}`:"Henüz çözülmedi"}</span></span></button>`};
   $("#ylist").innerHTML=`<h3>📚 Konu testleri <span class="muted" style="font-weight:600">· süresiz</span></h3><p class="muted" style="margin-top:0">Her konu için bir test. Acele etme, düşünerek çöz!</p><div class="apick">${TESTS.filter(t=>!t.sure).map(card).join("")}</div><h3>🏆 Genel değerlendirme testleri <span class="muted" style="font-weight:600">· süreli</span></h3><p class="muted" style="margin-top:0">Bütün konulardan karışık sorular. Süre dolunca test biter: sınav provası!</p><div class="apick">${TESTS.filter(t=>t.sure).map(card).join("")}</div>`;$("#ylist").hidden=false;$("#ybox").hidden=true}
 $("#ylist")&&($("#ylist").onclick=e=>{const b=e.target.closest("[data-t]");if(!b)return;const t=TESTS.find(x=>x.id===b.dataset.t);$("#ylist").hidden=true;$("#ybox").hidden=false;$("#ytt").textContent=t.icon+" "+t.ad;
   const run=()=>{YQ=quiz($("#yhost"),{n:t.n,gen:t.gen,limit:(t.sure||0)*60,onEnd:Q=>{YQ=null;quizEnd(Q,t.n,t.id,$("#yhost"),run,()=>{drawYar();$("#yarisma").scrollIntoView({block:"start"})})}})};run();$("#ybox").scrollIntoView({block:"start"})});
