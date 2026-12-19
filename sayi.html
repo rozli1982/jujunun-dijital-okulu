@@ -125,7 +125,7 @@ table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:6px 10px
 tr.best td{background:var(--okbg);font-weight:800}
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.tabs button{min-height:40px;font-size:15px;border-color:var(--line)}.tabs button[aria-pressed=true]{background:var(--blue);color:light-dark(#fff,#16202e)}
 .exst{font-size:19px;font-weight:700;text-align:center;min-height:56px;background:var(--bg);border-radius:14px;padding:10px 14px}
-.alinav{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}input[type=range]{min-height:44px}.alinav button{min-width:44px;font-size:15px;border-color:var(--line)}.alinav button.ok{background:var(--okbg);border-color:var(--ok)}.alinav button.cur{border-color:var(--blue)}
+.alinav{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}input[type=range]{min-height:44px}.alinav button{min-width:44px;min-height:44px;font-size:15px;border-color:var(--line)}.alinav button.ok{background:var(--okbg);border-color:var(--ok)}.alinav button.cur{border-color:var(--blue)}
 .aliq .qt{font-size:19px;font-weight:700;margin:6px 0}.ansrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}.ansrow input{font:inherit;font-size:20px;font-weight:800;width:130px;min-height:46px;border-radius:12px;border:2px solid var(--line);padding:4px 10px;background:var(--card);color:var(--ink)}.ansrow input:not([inputmode]){flex:1 1 100%}
 .ansrow button{border-color:var(--line)}.hintb{background:light-dark(#fff3c4,#4a3f17);border-radius:12px;padding:8px 12px;margin-top:8px}
 /* koşu */
@@ -830,7 +830,7 @@ const FX=(()=>{let ctx=null,on=true,tm=[],nd=[];try{on=localStorage.getItem("juj
   function pop(){play("pop",()=>tone(900,0,.08,"triangle",.08,300))}
   function horn(){play("horn",()=>{tone(660,0,.12,"square",.05);tone(660,.18,.12,"square",.05)})}
   /* dokunma: aynı dokunuşta doğru/yanlış sesi çalarsa iptal olur (tıklama işleyicileri bitince çalar) */
-  function tick(){if(!on)return;load();if(tapT)return;tapT=setTimeout(()=>{tapT=null;snd("tap")},0)}
+  function tick(){if(!on)return;load();if(tapT)return;tapT=setTimeout(()=>{tapT=null;if(on)snd("tap")},0)}
   return{win,lose,stop,tick,ok,final,pop,horn,load,get on(){return on},toggle(){on=!on;try{localStorage.setItem("juju-ses",on?"1":"0")}catch(e){}if(!on)stop();return on}}})();
 function confetti(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   const cv=document.createElement("canvas"),dp=devicePixelRatio||1;cv.style.cssText="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50";document.body.appendChild(cv);
@@ -1033,15 +1033,15 @@ const ALI=[
  {q:"1 875 ÷ 15 = ?",a:125,k:"bol",h1:"18'in içinde 15 bir kez var, kalan 3.",h2:"37 ÷ 15 → 2, kalan 7; 75 ÷ 15 → 5.",exp:"1 875 ÷ 15 = 125. Sağlama: 15 × 125 = 1 875."},
  {q:"Bir bölme işleminde bölen 24, bölüm 36, kalan 15. Bölünen kaçtır?",a:879,k:"bol",h1:"Bölünen = bölen × bölüm + kalan.",h2:"24 × 36 = 864. 864 + 15 = ?",exp:"24 × 36 + 15 = 864 + 15 = 879."},
  {q:"250 öğrenci 40 kişilik otobüslerle geziye gidecek. Kimse dışarıda kalmayacaksa <b>en az</b> kaç otobüs gerekir?",a:7,k:"prob",h1:"250 ÷ 40 işlemini yap. Kalana dikkat!",h2:"250 ÷ 40 = 6, kalan 10. Kalan 10 öğrenci ne olacak?",exp:"250 ÷ 40 = 6, kalan 10. Kalan 10 kişi için 1 otobüs daha: 7 otobüs."}];
-S.ali=S.ali||{};let ALIi=0,ALIt=0,ALIh=0;const ALIf={};
+S.ali=S.ali||{};let ALIi=0,ALIt=0,ALIh=0;const ALIf=S.alif=S.alif||{};const uOK=(u,c)=>new RegExp("(^|[^a-zçğıöşü])"+u.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(?![a-zçğıöşü])","i").test(c);
 function drawALI(){const Q=ALI[ALIi];$("#alinav").innerHTML=ALI.map((x,i)=>`<button data-i="${i}" class="${S.ali[i]?"ok":""} ${i===ALIi?"cur":""}">${i+1}${S.ali[i]?" ✔":""}</button>`).join("");
   $("#aliq").innerHTML=`<div class="aliq"><div class="qt">${ALIi+1}. ${Q.q}</div><div class="ansrow"><input id="alin" inputmode="numeric" autocomplete="off" placeholder="Cevap"><button class="big" id="alik">Kontrol et</button><button id="alih">💡 İpucu ${Math.min(ALIh+1,2)}</button><button id="alis">Sonraki ▶</button></div><div id="alih2"></div><div class="amsg" id="alim"></div></div>`;
   const inp=$("#alin");inp.onkeydown=e=>{if(e.key==="Enter")$("#alik").click()};
   $("#alih").onclick=()=>{ALIh=Math.min(2,ALIh+1);$("#alih2").innerHTML=`<div class="hintb">💡 ${Q.h1}</div>${ALIh>1?`<div class="hintb">💡 ${Q.h2}</div>`:""}`;$("#alih").textContent="💡 İpucu 2";if(ALIh>1)$("#alih").disabled=true};
   $("#alis").onclick=()=>{ALIi=(ALIi+1)%ALI.length;ALIt=0;ALIh=0;drawALI()};
-  $("#alik").onclick=()=>{const raw=inp.value.replace(/[\s. ]/g,"").replace(/[a-zçğıöşü°²³%]+$/i,"");if(!raw)return;const v=+raw;ALIt++;const m=$("#alim");
+  $("#alik").onclick=()=>{const ac=(String(Q.q).replace(/<[^>]*>/g," ")+" "+[Q.a].concat(Q.acc||[]).join(" ")).toLocaleLowerCase("tr");const raw=(w=>{const u=(w.match(/[a-zçğıöşü°²³%]+$/i)||[""])[0];return u&&!uOK(u.toLocaleLowerCase("tr"),ac)?"x":w.slice(0,w.length-u.length)})(inp.value.replace(/[\s. ]/g,""));if(!raw)return;const v=+raw;ALIt++;const m=$("#alim");
     if(v===Q.a){FX.ok();logK(Q.k,true);m.className="amsg g";m.innerHTML=`✔️ Doğru! ${Q.exp}${ALIt===1&&!S.ali[ALIi]&&!ALIf[ALIi]?" ⭐ +1 yıldız":""}`;if(ALIt===1&&!S.ali[ALIi]&&!ALIf[ALIi])star();S.ali[ALIi]=1;save();setTimeout(()=>{$$("#alinav button")[ALIi].classList.add("ok")},0)}
-    else{FX.lose(true);ALIf[ALIi]=1;if(ALIt===1){logK(Q.k,false);logW(Q.k,Q.q.replace(/<[^>]+>/g,""),Q.exp,fmt(Q.a),[fmt(Q.a)].concat(wrongs(Q.a,[],3).slice(0,3).map(fmt)))}m.className="amsg r";m.innerHTML=ALIt<2?"✖️ Olmadı. İpucuna bakıp tekrar dene!":(/^\s*Doğru cevap/.test(String(Q.exp).replace(/<[^>]+>/g,""))?`✖️ ${Q.exp}`:String(Q.exp).replace(/<[^>]+>/g,"").trim().startsWith(fmt(Q.a))?`✖️ Doğru cevap: ${Q.exp}`:`✖️ Doğru cevap: <b>${fmt(Q.a)}</b>. ${Q.exp}`)}}}
+    else{FX.lose(true);ALIf[ALIi]=1;save();if(ALIt===1){logK(Q.k,false);logW(Q.k,Q.q.replace(/<[^>]+>/g,""),Q.exp,fmt(Q.a),[fmt(Q.a)].concat(wrongs(Q.a,[],3).slice(0,3).map(fmt)))}m.className="amsg r";m.innerHTML=ALIt<2?"✖️ Olmadı. İpucuna bakıp tekrar dene!":(/^\s*Doğru cevap/.test(String(Q.exp).replace(/<[^>]+>/g,""))?`✖️ ${Q.exp}`:String(Q.exp).replace(/<[^>]+>/g,"").trim().startsWith(fmt(Q.a))?`✖️ Doğru cevap: ${Q.exp}`:`✖️ Doğru cevap: <b>${fmt(Q.a)}</b>. ${Q.exp}`)}}}
 $("#alinav").onclick=e=>{const b=e.target.closest("button");if(b){ALIi=+b.dataset.i;ALIt=0;ALIh=0;drawALI()}};drawALI();
 
 /* ===== Oyun çerçevesi ===== */
@@ -1098,7 +1098,7 @@ function gBoluk(){const n=rn(ri(7,10),.2);const s=String(n),gs=[];let t=s;while(
 function gDeger(){const n=rn(ri(5,9),.1);const L=String(n).length;let p=ri(1,L-1),d=digs(n)[L-1-p];if(!d)return gDeger();
   if(Math.random()<.3)return mc(`${hlNum(n,p)}<br>Sarı rakamın <b>sayı değeri</b> kaçtır?`,String(d),[fmt(d*P10(p)),fmt(d*P10(p-1||1)),String(d+1)],`Sayı değeri, rakamın kendisidir: ${d}. Basamak değeri ise ${fmt(d*P10(p))} olurdu.`,{k:"deger",h1:"Sayı değeri = rakamın kendisi.",h2:"Basamak değeriyle karıştırma!"});
   return mc(`${hlNum(n,p)}<br>Sarı rakamın <b>basamak değeri</b> kaçtır?`,fmt(d*P10(p)),[String(d),fmt(d*P10(p+1)),fmt(d*P10(p-1))],`${d} rakamı ${BAS[p]} basamağında: ${d} × ${fmt(P10(p))} = <b>${fmt(d*P10(p))}</b>.`,{k:"deger",h1:"Rakamı, bulunduğu basamağın değeriyle çarp.",h2:`${BAS[p]} basamağı = ${fmt(P10(p))}.`})}
-function gDegerFark(){const n=rn(7,.05);const s=String(n);const d=R(s.split("").filter(c=>c!=="0"));const pos=[...s].map((c,i)=>c===d?s.length-1-i:-1).filter(x=>x>=0);if(pos.length<2)return gDegerFark();
+function gDegerFark(){const n=rn(7,.05);const s=String(n);const d=R(s.split("").filter(c=>c!=="0"));const pos=[...s].map((c,i)=>c===d?s.length-1-i:-1).filter(x=>x>=0);if(pos.length!==2)return gDegerFark();
   const [p1,p2]=pos.sort((a,b)=>b-a);const v=+d*(P10(p1)-P10(p2));return{q:`${bigN(n)}<br>Bu sayıdaki <b>${d}</b> rakamlarının basamak değerleri arasındaki fark kaçtır?`,ans:v,ex:[+d*P10(p1),+d*(P10(p1)+P10(p2))],exp:`${fmt(+d*P10(p1))} − ${fmt(+d*P10(p2))} = ${fmt(v)}.`,k:"deger",h1:"Önce her bir rakamın basamak değerini bul.",h2:"Sonra büyükten küçüğü çıkar."}}
 function gCozum(){const n=rn(ri(5,7),.3);const T=terms(n);if(T.length<3||T.length===String(n).length)return gCozum();const right=czStr(T);const w=new Set();
   for(let t=0;t<30&&w.size<3;t++){const T2=T.map(x=>x.slice());const i=ri(0,T2.length-1);T2[i][1]+=R([-1,1]);if(T2[i][1]<0)continue;if(czStr(T2)===czStr(T))continue;if(new Set(T2.map(x=>x[1])).size<T2.length)continue;w.add(czStr(T2))}
@@ -1794,7 +1794,7 @@ const TESTS=[
 
 function quiz(host,cfg){/* cfg: {title,n,gen|list,timer,hints,onEnd,key} */
   const Q={i:0,ok:0,wr:[],cur:null,left:cfg.timer||0,lim:cfg.limit||0,over:false,seen:new Set()};let tm=null;const mmss=s=>`${Math.floor(s/60)}:${String(Math.max(0,s)%60).padStart(2,"0")}`;
-  const next=()=>{if(Q.over)return;if(!cfg.timer&&Q.i>=cfg.n)return end();let q,g=0;const qk=x=>String(x.q).replace(/data-li="[^"]*"/g,"").replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim(),qk2=x=>"#"+qk(x).replace(/\d+([.,]\d+)?/g,"#");do{q=cfg.list?cfg.list[Q.i]:cfg.gen();g++}while(!cfg.list&&g<20&&(Q.seen.has(qk(q))||(g<12&&Q.seen.has(qk2(q)))));Q.seen.add(qk(q));Q.seen.add(qk2(q));Q.cur=q;Q.i++;Q.h=0;draw()};
+  const next=()=>{if(Q.over)return;if(!cfg.timer&&Q.i>=cfg.n)return end();let q,g=0;const qk=x=>String(x.q).replace(/data-li="[^"]*"/g,"").replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim(),qk2=x=>"#"+qk(x).replace(/\d+([.,]\d+)?/g,"#");const qk3=x=>String(x.q).replace(/data-li="[^"]*"/g,"").replace(/<b>[^<]*<\/b>/g,"#").replace(/<[^>]+>/g," ").replace(/\d+([.,]\d+)?/g,"#").replace(/\S+\s+_{3,}/g,"#_").trim().split(/\s+/).slice(0,3).join(" "),pm=Math.max(2,Math.ceil((cfg.n||20)/4));Q.pc=Q.pc||{};const qv=x=>"V"+String(x.q).replace(/data-li="[^"]*"/g,"");do{q=cfg.list?cfg.list[Q.i]:cfg.gen();g++}while(!cfg.list&&g<60&&(Q.seen.has(qv(q))||(g<30&&Q.seen.has(qk(q)))||(g<20&&Q.seen.has(qk2(q)))||(g<45&&(Q.pc[qk3(q)]||0)>=pm)));Q.seen.add(qv(q));Q.seen.add(qk(q));Q.seen.add(qk2(q));Q.pc[qk3(q)]=(Q.pc[qk3(q)]||0)+1;Q.cur=q;Q.i++;Q.h=0;draw()};
   const draw=()=>{const q=Q.cur;host.innerHTML=`<div class="qzh"><span>${cfg.timer?`⏱️ <b id="qzt">${Q.left}</b> sn`:`Soru ${Q.i} / ${cfg.n}${cfg.limit?` · ⏱️ <b id="qzl" style="color:${Q.lim<=60?"#e0344f":"inherit"}">${mmss(Q.lim)}</b>`:""}`}</span><span>✅ ${Q.ok} doğru</span></div>${cfg.timer?"":`<div class="prog"><i style="width:${(Q.i-1)/cfg.n*100}%"></i></div>`}
     <div class="qzq">${q.q}</div>${q.fig||""}<div class="opts" id="qzo">${q.opts.map((o,j)=>`<button data-j="${j}">${o}</button>`).join("")}</div>
     ${cfg.hints?`<div class="row"><button id="qzh">💡 İpucu</button><span></span></div><div id="qzhb"></div>`:""}<div class="fb" id="qzf"></div><div class="row"><span></span><button class="big" id="qzn" style="visibility:hidden">Sıradaki ▶</button></div>`;
@@ -1820,7 +1820,7 @@ function quizEnd(Q,n,key,host,again,back){const p=n?Q.ok/n:0,st=Q.ok>=n*.9?3:Q.o
 GAMES.hzt={hz:1,ad:"Zamana karşı",icon:"⏱️",ac:"#F46B7F",kisa:"60 saniyede kaç soru bilirsin?",
  intro:`<div class="tzi">⏱️ <b>60 saniyen var!</b> Basamaklar, karşılaştırma, yuvarlama, zihinden işlem: karışık sorular gelecek.<ul><li>Doğru şıkka dokun; cevap verince hemen yeni soru gelir.</li><li>Bu oyunda ipucu yok. Sayaç kırmızıya dönünce son 10 saniye!</li><li>Süre <b>Başla</b>'ya basınca çalışır.</li></ul></div>`,
  start(){this.stop();$("#ahud").innerHTML=`<div class="bigt" id="bigt"></div>`;$("#aq").innerHTML="";$("#arow").innerHTML="";amsg("");const host=$("#astage");host.innerHTML="";
-   this.q=quiz(host,{timer:60,gen:genQuick,onEnd:Q=>{this.q=null;$("#bigt").style.display="none";S.rec=Math.max(S.rec||0,Q.ok);save();quizEnd(Q,0,"hzt",host,()=>this.start())}})},
+   this.q=quiz(host,{timer:60,gen:()=>{let q;for(let i=0;i<30;i++){q=genQuick();if(FX.on||!/lsn|data-en=|🔊/.test(String(q.q)))break}return q},onEnd:Q=>{this.q=null;$("#bigt").style.display="none";S.rec=Math.max(S.rec||0,Q.ok);save();quizEnd(Q,0,"hzt",host,()=>this.start())}})},
  stop(){if(this.q)this.q.stop();this.q=null}};
 GAMES.mar={hz:1,ad:"Karışık maraton",icon:"🏃‍♀️",ac:"#7FA8F5",kisa:"20 karışık soru, ipuçlarıyla, acele yok.",
  intro:`<div class="tzi">🏃 <b>20 soruluk maraton!</b> Bütün alt konulardan, yeni nesil sorular da dahil.<ul><li>Süre yok; düşünerek cevap ver.</li><li>Her soruda <b>💡 İpucu</b> var: ilki yol gösterir, ikincisi iki yanlış şıkkı siler.</li><li>Cevaptan sonra açıklamayı oku, <b>Sıradaki</b> ile devam et.</li><li>Her doğru +1 ⭐; yanlışlar Karnem'e gider.</li></ul></div>`,
