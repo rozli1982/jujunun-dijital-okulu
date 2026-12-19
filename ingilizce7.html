@@ -81,7 +81,7 @@ body.speaking .rdfloat{display:block}
 .hud{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-weight:800;margin:10px 0 4px}
 .hearts{font-size:22px;letter-spacing:2px}.hearts .lost{filter:grayscale(1);opacity:.3}
 .ahead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.ahead h3{margin:0}@media(max-width:600px){#ap:not([data-intro="1"]) .ahead{flex-wrap:nowrap;gap:6px}#ap:not([data-intro="1"]) .ahead h3{flex:1;min-width:0;text-align:center;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#ap:not([data-intro="1"]) .ahead button{flex:none}}@media(max-height:760px) and (min-height:501px) and (orientation:landscape){body:has(#ap:not([hidden]):not([data-intro="1"])) nav{position:static}body:has(#ap:not([hidden]):not([data-intro="1"])) #ap{scroll-margin-top:2px}}
+.ahead h3{margin:0;overflow-wrap:anywhere;hyphens:auto}@media(max-height:500px) and (orientation:landscape){#ap .ahead h3{-webkit-line-clamp:3!important;line-clamp:3}}@media(max-width:600px){#ap:not([data-intro="1"]) .ahead{flex-wrap:nowrap;gap:6px}#ap:not([data-intro="1"]) .ahead h3{flex:1;min-width:0;text-align:center;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#ap:not([data-intro="1"]) .ahead button{flex:none}}@media(max-height:760px) and (min-height:501px) and (orientation:landscape){body:has(#ap:not([hidden]):not([data-intro="1"])) nav{position:static}body:has(#ap:not([hidden]):not([data-intro="1"])) #ap{scroll-margin-top:2px}}
 .aq{font-size:19px;font-weight:700}
 .aq .tgt .fig{max-height:150px;width:auto}.aq .tgt{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;background:var(--bg);border-radius:18px;padding:8px 14px;margin:6px 0}
 .aq .tgt .qt{font-size:21px;font-weight:800;max-width:420px}
@@ -328,7 +328,7 @@ table.tb{border-collapse:collapse;width:100%;margin:8px 0;font-size:16px}table.t
 .entiles button.used{opacity:.25}
 .enk{display:flex;flex-direction:column;gap:5px;align-items:center;width:100%;max-width:520px}
 .enk>div{display:flex;gap:4px;justify-content:center;width:100%}
-.enk button{flex:1;max-width:44px;min-width:0;height:42px;padding:0;font-weight:700;font-size:18px;border-radius:8px}
+.enk button{flex:1;max-width:48px;min-width:0;height:44px;padding:0;font-weight:700;font-size:18px;border-radius:8px}
 .enk button[data-k="ent"],.enk button[data-k="bs"]{max-width:none;flex:0 0 auto;padding:0 16px}
 .enk button:disabled{opacity:.3}
 .enk button.cg,.enwr .cg{background:#4FB477;color:#fff;border-color:#4FB477}
@@ -474,7 +474,7 @@ nav .sndt{flex:0 0 auto;min-width:46px;padding:4px 8px;font-size:20px;border-col
 @media(min-width:601px) and (max-width:900px){nav .wrap{gap:4px;padding:8px 10px}nav button[role=tab]{flex:1 1 0;min-width:0;padding:6px 4px;font-size:15px;white-space:nowrap;position:relative}nav .tn{display:none}nav .ti{margin-right:3px}nav .wbadge{position:absolute;top:-2px;right:-2px;font-size:11px;padding:0 5px;margin:0;line-height:1.5}}
 .okulbar{background:var(--card);border-bottom:2px solid var(--line);padding:6px max(4vw,14px)}.okulbar a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:4px 14px;border-radius:99px;font-weight:800;font-size:15px;color:var(--ink);text-decoration:none;border:2px solid var(--line);background:var(--bg)}.okulbar a:hover,.okulbar a:focus-visible{border-color:var(--blue);outline:3px solid var(--blue);outline-offset:2px}
 .igo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px}.igo .big{margin:0}
-.kbinfo{font-size:15px;background:light-dark(#eef4ff,#1d2744);border-radius:12px;padding:6px 10px;margin:8px 0}
+.kbinfo{font-size:15px;background:light-dark(#eef4ff,#1d2744);border-radius:12px;padding:6px 10px;margin:8px 0}@media(pointer:coarse){.kbinfo{display:none}}
 .st-sep .bsk:focus-visible,[role=button]:focus-visible{outline:4px solid #1c7ed6;outline-offset:3px}
 /* telefon yan çevrilince: soru solda, oyun alanı sağda; oyun sırasında menü sabit kalmaz */
 @media(max-height:500px) and (orientation:landscape){
@@ -1303,7 +1303,7 @@ const enT=t=>{$("#aq").innerHTML=`<div class="tgt"><div class="qt">${t}</div></d
 const pickN=(arr,st,key,n)=>{st.used=st.used||new Set();let c=arr.filter(x=>!st.used.has(key(x)));if(c.length<(n||1)){arr.forEach(x=>st.used.delete(key(x)));c=arr.slice()}const o=sh(c).slice(0,n||1);o.forEach(x=>st.used.add(key(x)));return n?o:o[0]};
 const enLv=(lv,a)=>a[Math.min(lv,a.length)-1];
 const AZ="abcdefghijklmnopqrstuvwxyz".split("");
-const kbd=(dis)=>`<div class="enk">${["qwertyuiop","asdfghjkl","zxcvbnm"].map(r=>`<div>${r.split("").map(c=>`<button data-k="${c}"${dis&&dis.has(c)?" disabled":""}>${c}</button>`).join("")}</div>`).join("")}</div>`;
+const kbd=(dis)=>`<div class="enk">${(innerWidth<480?["abcdefg","hijklmn","opqrstu","vwxyz"]:["qwertyuiop","asdfghjkl","zxcvbnm"]).map(r=>`<div>${r.split("").map(c=>`<button data-k="${c}"${dis&&dis.has(c)?" disabled":""}>${c}</button>`).join("")}</div>`).join("")}</div>`;
 /* çerçeve: c={id,ad,icon,ac,kisa,intro,need,fuel:[..],k,round(lv,st)->R{q,ans,opts,exp,k},auto(ok,st),key(k,e),miss:3} */
 /* yan çevrilmiş telefonda oyun alanı ekrandan uzunsa tahtayı orantılı küçült (düğmeler ve mesaj ekranda kalsın) */
 function enFit(){const s=$("#stg"),b=$("#eb"),k=$("#ec");if(!s||!b)return;b.style.zoom="";if(k)k.style.zoom="";if(!matchMedia("(max-height:500px) and (orientation:landscape)").matches)return;const av=innerHeight-10,H=()=>s.getBoundingClientRect().height;let h=H();if(h<=av)return;const bh=b.getBoundingClientRect().height;if(bh>=40)b.style.zoom=Math.max(.5,(bh-(h-av))/bh).toFixed(3);h=H();if(h<=av||!k)return;const kh=k.getBoundingClientRect().height;if(kh>=40)k.style.zoom=Math.max(.75,(kh-(h-av))/kh).toFixed(3)}
@@ -1365,7 +1365,7 @@ EG.sifre=o=>enG(Object.assign({id:"sifre",ad:"Renkli Tahmin",icon:"🟩",ac:"#4F
  extra:{col(g){const w=st=>st,W=this.st.w.split(""),res=Array(g.length).fill("x"),left={};W.forEach((c,i)=>{if(g[i]===c)res[i]="g";else left[c]=(left[c]||0)+1});g.split("").forEach((c,i)=>{if(res[i]!=="g"&&left[c]){res[i]="y";left[c]--}});return res},
   draw(){const st=this.st,L=st.w.length,rows=[];for(let r=0;r<st.max;r++){const g=st.rows[r];rows.push(`<div class="enwr">${Array.from({length:L},(_,i)=>{if(g)return `<span class="c${g.c[i]}">${g.w[i].toUpperCase()}</span>`;if(r===st.rows.length)return `<span class="cur">${(st.cur[i]||"").toUpperCase()}</span>`;return "<span></span>"}).join("")}</div>`)}
    $("#eb").innerHTML=`<div class="enwg">${rows.join("")}</div>`;const used={};st.rows.forEach(g=>g.w.split("").forEach((c,i)=>{const v=g.c[i];if(used[c]!=="g")used[c]=v==="g"?"g":(used[c]==="y"?"y":v)}));
-   $("#ec").innerHTML=`<div class="enk">${["qwertyuiop","asdfghjkl","zxcvbnm"].map(r=>`<div>${r.split("").map(c=>`<button data-k="${c}" class="${used[c]?"c"+used[c]:""}">${c}</button>`).join("")}</div>`).join("")}<div><button data-k="bs">⌫</button><button class="big" data-k="ent">✔ Dene</button></div></div>`}},
+   $("#ec").innerHTML=`<div class="enk">${(innerWidth<480?["abcdefg","hijklmn","opqrstu","vwxyz"]:["qwertyuiop","asdfghjkl","zxcvbnm"]).map(r=>`<div>${r.split("").map(c=>`<button data-k="${c}" class="${used[c]?"c"+used[c]:""}">${c}</button>`).join("")}</div>`).join("")}<div><button data-k="bs">⌫</button><button class="big" data-k="ent">✔ Dene</button></div></div>`}},
  tap(b){const st=this.st,c=b.dataset.k;if(!st.run||st.busy||!c)return;const L=st.w.length;
    if(c==="bs"){st.cur=st.cur.slice(0,-1);return this.draw()}
    if(c==="ent"){if(st.cur.length<L){amsg(`${L} harf yazmalısın.`,"r");return}const g=st.cur;st.rows.push({w:g,c:this.col(g)});st.cur="";this.draw();
