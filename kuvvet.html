@@ -51,10 +51,10 @@ nav button[aria-selected=true]{background:var(--blue);color:light-dark(#fff,#162
 .formula{display:inline-block;background:var(--bluebg);border-radius:12px;padding:4px 12px;font-weight:800;margin:4px 4px 0 0}
 /* okuma */
 .rdbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--card);border-radius:18px;padding:10px 14px;margin:0 0 18px;box-shadow:0 3px 0 var(--line)}
-.rdbar button{min-height:40px;font-size:15px;border-color:var(--line)}.rdbar .rdall{background:var(--pink);color:#fff}
+.rdbar button{min-height:44px;font-size:15px;border-color:var(--line)}.rdbar .rdall{background:var(--pink);color:#fff}
 .rdbar label{font-size:14px;font-weight:700;display:inline-flex;gap:6px;align-items:center}
-.rdbar select{font:inherit;font-size:15px;min-height:40px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);max-width:200px;padding:4px 8px}
-.rdu{position:relative}.rdb{float:right;margin:-4px -6px 6px 10px;min-height:36px;padding:4px 10px;font-size:14px;border-color:var(--line);display:inline-flex;align-items:center;gap:4px}
+.rdbar select{font:inherit;font-size:15px;min-height:40px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);max-width:200px;padding:4px 8px;min-height:44px}
+.rdu{position:relative}.rdb{float:right;margin:-4px -6px 6px 10px;min-height:44px;padding:4px 10px;font-size:14px;border-color:var(--line);display:inline-flex;align-items:center;gap:4px}
 .reading{outline:4px solid var(--pink);outline-offset:4px;border-radius:18px}
 .rdfloat{display:none;position:fixed;right:16px;bottom:16px;z-index:40;background:var(--pink);color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.25)}
 body.speaking .rdfloat{display:block}
@@ -203,7 +203,7 @@ table.tb{border-collapse:collapse;width:100%;margin:8px 0;font-size:16px}table.t
 .trap{border-left:6px solid var(--pink);background:var(--pinkbg);border-radius:12px;padding:10px 14px;margin:10px 0}
 .mini{margin-top:12px;padding:10px 14px;border-radius:14px;border:2px dashed var(--pink)}.mini p{margin:0 0 8px;font-weight:800}
 .mini .mo{display:flex;flex-wrap:wrap;gap:8px}.mini button{border-color:var(--line);min-height:42px}
-.mini button.right{background:var(--okbg);border-color:var(--ok)}.mini button.bad{background:var(--badbg);border-color:var(--bad)}
+.mini button.right{background:var(--okbg);border-color:var(--ok)}.mini button.bad{background:var(--badbg);border-color:var(--bad)}.mini button.right::before{content:"✔ ";color:var(--ok);font-weight:900}.mini button.bad::before{content:"✖ ";color:var(--bad);font-weight:900}
 .mini .mfb{margin-top:8px;display:none}.mini .mfb.show{display:block}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin:10px 0}.steps div{background:var(--bg);border-radius:14px;padding:10px 12px}.steps b{display:block;font-family:"Baloo 2";font-size:19px;color:var(--pink)}
 .alt{font-family:"Baloo 2",monospace;font-size:24px;font-weight:800;line-height:1.25;text-align:right;display:inline-block;background:var(--bg);border-radius:12px;padding:8px 16px;margin:6px 0}
@@ -329,7 +329,7 @@ nav .sndt{flex:0 0 auto;min-width:46px;padding:4px 8px;font-size:20px;border-col
  nav .wrap{gap:3px;padding:6px}
  nav button[role=tab]{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:4px 1px;min-height:52px;font-size:11.5px;line-height:1.1;border-radius:12px;white-space:nowrap}
  nav .ti{margin:0;font-size:20px;line-height:1.1}nav .tn{display:none}
- nav .sndt{min-width:36px;min-height:52px;padding:2px;font-size:18px}.navst{min-width:30px;font-size:11px}.navst b{font-size:13px}
+ nav .sndt{min-width:44px;min-height:52px;padding:2px;font-size:18px}.navst{min-width:30px;font-size:11px}.navst b{font-size:13px}
  #ap{padding:10px 10px 12px;border-radius:16px}#ap .ahead h3{font-size:17px}#ap .ahead button{min-height:44px;padding:4px 10px;font-size:14px}
  #ap .hud{margin:4px 0 2px;gap:2px 10px;font-size:14px}#ap .hearts{font-size:17px}
  #ap .aq .tgt{padding:6px 10px;margin:4px 0;gap:8px}#ap .aq .tgt .fig{max-height:120px}#ap .aq .tgt .qt{font-size:17px}#ap .stage{margin-top:4px}
@@ -358,7 +358,7 @@ nav .sndt{flex:0 0 auto;min-width:46px;padding:4px 8px;font-size:20px;border-col
  .cit-info{font-size:13px;gap:2px 8px;margin-top:4px}.cit-info span{padding:2px 8px}#ap .amsg{min-height:20px;font-size:14px;margin-top:4px}}
 /* tablet genişliği: sekmeler numarasız ve eşit genişlikte, rozet köşede; menü taşmaz */
 @media(min-width:601px) and (max-width:900px){nav .wrap{gap:4px;padding:8px 10px}nav button[role=tab]{flex:1 1 0;min-width:0;padding:6px 4px;font-size:15px;white-space:nowrap;position:relative}nav .tn{display:none}nav .ti{margin-right:3px}nav .wbadge{position:absolute;top:-2px;right:-2px;font-size:11px;padding:0 5px;margin:0;line-height:1.5}}
-.okulbar{background:var(--card);border-bottom:2px solid var(--line);padding:6px max(4vw,14px)}.okulbar a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 14px;border-radius:99px;font-weight:800;font-size:15px;color:var(--ink);text-decoration:none;border:2px solid var(--line);background:var(--bg)}.okulbar a:hover,.okulbar a:focus-visible{border-color:var(--blue);outline:3px solid var(--blue);outline-offset:2px}
+.okulbar{background:var(--card);border-bottom:2px solid var(--line);padding:6px max(4vw,14px)}.okulbar a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:4px 14px;border-radius:99px;font-weight:800;font-size:15px;color:var(--ink);text-decoration:none;border:2px solid var(--line);background:var(--bg)}.okulbar a:hover,.okulbar a:focus-visible{border-color:var(--blue);outline:3px solid var(--blue);outline-offset:2px}
 .igo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px}.igo .big{margin:0}
 .kbinfo{font-size:15px;background:light-dark(#eef4ff,#1d2744);border-radius:12px;padding:6px 10px;margin:8px 0}
 .st-sep .bsk:focus-visible,[role=button]:focus-visible{outline:4px solid #1c7ed6;outline-offset:3px}
@@ -391,7 +391,7 @@ nav .sndt{flex:0 0 auto;min-width:46px;padding:4px 8px;font-size:20px;border-col
 /* ===== Gezinme 2 (ortak): kısa başlık, konu çipleri, Karnem sekmeleri ===== */
 .kchips{position:sticky;top:var(--navH,68px);z-index:4;display:flex;gap:6px;overflow-x:auto;padding:8px 2px;margin:0 0 10px;background:var(--bg);scrollbar-width:none}
 .kchips::-webkit-scrollbar{display:none}
-.kchips button{flex:0 0 auto;min-height:36px;padding:4px 12px;font-size:14px;border-radius:99px;border-color:var(--line)}
+.kchips button{flex:0 0 auto;min-height:44px;padding:4px 12px;font-size:14px;border-radius:99px;border-color:var(--line)}
 .kchips button.on{background:var(--blue);color:light-dark(#fff,#16202e)}
 .kchips .seen:not(.on):before{content:"✔ ";color:var(--ok)}
 .kchips .knext{background:var(--pink);color:#fff;border-color:transparent}
@@ -626,7 +626,7 @@ body.kbd:has(#ap:not([hidden]):not([style*="none"])) #kbdh{display:block}
 
 <section class="page" id="yarisma" aria-label="Yarışma">
   <h2>🏆 Yarışma</h2>
-  <p class="muted">Konu testleri <b>süresiz</b>, genel değerlendirme testleri <b>süreli</b>. Hepsi 4 şıklı; her doğru +1 ⭐. Yanlışların Karnem'e gider.</p>
+  <p class="muted">Konu testleri <b>süresiz</b>, genel değerlendirme testleri <b>süreli</b>. Doğru şıkkı seç; her doğru +1 ⭐. Yanlışların Karnem'e gider.</p>
   <div id="ylist"></div>
   <div class="box" id="ybox" hidden><div class="ahead"><h3 id="ytt"></h3><button id="yback">Tüm testler</button></div><div id="yhost"></div></div>
 </section>
@@ -834,7 +834,7 @@ function txt(x,y,t,c,sz){return `<text x="${f1(x)}" y="${f1(y)}" class="${c||"tx
 function dot(x,y,lab,dx,dy,c){return `<circle cx="${f1(x)}" cy="${f1(y)}" r="5.5" class="${c||"fl"}"/>`+(lab?txt(x+(dx??0),y+(dy??-14),lab):"")}
 /* kesirli/şekilli HTML'i düz yazıya çevir (Karnem kayıtları için) */
 const plain=h=>String(h).replace(/<svg[\s\S]*?<\/svg>/g," (şekilli) ").replace(/<span class="fr"[^>]*><span>([^<]*)<\/span><span>([^<]*)<\/span><\/span>/g,"$1/$2").replace(/<[^>]+>/g," ").replace(/&gt;/g,">").replace(/&lt;/g,"<").replace(/&nbsp;/g," ").replace(/\s+/g," ").trim();
-const normA=s=>String(s).toLocaleLowerCase("tr").replace(/\./g,",").replace(/\s*\/\s*/g,"/").replace(/%\s*/g,"%").replace(/\s+/g," ").replace(/^(\d+),$/,"$1").trim();
+const normA=s=>(typeof ENLC!=="undefined"?String(s).replace(/[’‘`]/g,"'").toLowerCase().replace(/\u0307/g,"").replace(/ı/g,"i"):String(s).toLocaleLowerCase("tr")).replace(/\./g,",").replace(/\s*\/\s*/g,"/").replace(/%\s*/g,"%").replace(/\s+/g," ").replace(/^(\d+),$/,"$1").trim();
 const capT=s=>s[0].toLocaleUpperCase("tr")+s.slice(1);
 /* Türkçe yönelme eki: 4'e, 6'ya, 10'a */
 const ye=n=>{const w=oku(n).split(" ").pop(),v=[...w].reverse().find(c=>"aeıioöuü".includes(c)),s="aıou".includes(v)?"a":"e";return n+"'"+("aeıioöuü".includes(w.slice(-1))?"y":"")+s};
@@ -857,15 +857,15 @@ function gBad(g,id,k,txt,q,ans,opts,fn,ms,exp){const st=g.st;st.wrong++;st.lives
 /* yanlışta can götürmeyen küçük uyarı */
 function gNudge(el,t){if(el){el.classList.remove("no");void el.offsetWidth;el.classList.add("no")}FX.pop();amsg(t,"r")}
 /* ===== Atölye alıştırma motoru: ALI=[{q,a,acc,wr,k,h1,h2,exp}] ===== */
-S.ali=S.ali||{};let ALIi=0,ALIt=0,ALIh=0;
+S.ali=S.ali||{};let ALIi=0,ALIt=0,ALIh=0;const ALIf={};
 function drawALI(){const Q=ALI[ALIi];$("#alinav").innerHTML=ALI.map((x,i)=>`<button data-i="${i}" class="${S.ali[i]?"ok":""} ${i===ALIi?"cur":""}">${i+1}${S.ali[i]?" ✔":""}</button>`).join("");
   $("#aliq").innerHTML=`<div class="aliq"><div class="qt">${ALIi+1}. ${KF(Q.q)}</div><div class="ansrow"><input id="alin" autocomplete="off" autocapitalize="off" spellcheck="false" ${Q.num===false?"":'inputmode="numeric"'} placeholder="Cevap" aria-label="Cevap"><button class="big" id="alik">Kontrol et</button><button id="alih">💡 İpucu ${Math.min(ALIh+1,2)}</button><button id="alis">Sonraki ▶</button></div><div id="alih2"></div><div class="amsg" id="alim"></div></div>`;
   const inp=$("#alin");inp.onkeydown=e=>{if(e.key==="Enter")$("#alik").click()};
   $("#alih").onclick=()=>{ALIh=Math.min(2,ALIh+1);$("#alih2").innerHTML=`<div class="hintb">💡 ${KF(Q.h1)}</div>${ALIh>1?`<div class="hintb">💡 ${KF(Q.h2)}</div>`:""}`;$("#alih").textContent="💡 İpucu 2";if(ALIh>1)$("#alih").disabled=true};
   $("#alis").onclick=()=>{ALIi=(ALIi+1)%ALI.length;ALIt=0;ALIh=0;drawALI()};
-  $("#alik").onclick=()=>{const v=normA(inp.value).replace(/(\d)\s+(?=\d{3}\b)/g,"$1");if(!v)return;ALIt++;const m=$("#alim"),ok=[Q.a].concat(Q.acc||[]).map(x=>normA(x).replace(/(\d)\s+(?=\d{3}\b)/g,"$1")).includes(v),ex=KF(Q.exp);
-    if(ok){FX.ok();logK(Q.k,true);m.className="amsg g";m.innerHTML=`✔️ Doğru! ${ex}${ALIt===1&&!S.ali[ALIi]?" ⭐ +1 yıldız":""}`;if(ALIt===1&&!S.ali[ALIi])star();S.ali[ALIi]=1;save();setTimeout(()=>{$$("#alinav button")[ALIi].classList.add("ok")},0)}
-    else{FX.lose(true);if(ALIt===1){logK(Q.k,false);logW(Q.k,plain(KF(Q.q)),plain(ex),String(Q.a),sh(uniq([String(Q.a)].concat(Q.wr||[]).map(String)).slice(0,4)))}m.className="amsg r";m.innerHTML=ALIt<2?"✖️ Olmadı. İpucuna bakıp tekrar dene!":`✖️ Doğru cevap: <b>${Q.a}</b>. ${ex}`}}}
+  $("#alik").onclick=()=>{const v=normA(inp.value).replace(/(\d)\s+(?=\d{3}\b)/g,"$1").replace(/\s*[,!?]+$/,"");if(!v)return;ALIt++;const m=$("#alim"),ok=[Q.a].concat(Q.acc||[]).map(x=>normA(x).replace(/(\d)\s+(?=\d{3}\b)/g,"$1").replace(/\s*[,!?]+$/,"")).includes(v),ex=KF(Q.exp);
+    if(ok){FX.ok();logK(Q.k,true);m.className="amsg g";m.innerHTML=`✔️ Doğru! ${ex}${ALIt===1&&!S.ali[ALIi]&&!ALIf[ALIi]?" ⭐ +1 yıldız":""}`;if(ALIt===1&&!S.ali[ALIi]&&!ALIf[ALIi])star();S.ali[ALIi]=1;save();setTimeout(()=>{$$("#alinav button")[ALIi].classList.add("ok")},0)}
+    else{FX.lose(true);ALIf[ALIi]=1;if(ALIt===1){logK(Q.k,false);logW(Q.k,plain(KF(Q.q)),plain(ex),String(Q.a),sh(uniq([String(Q.a)].concat(Q.wr||[]).map(String)).slice(0,4)))}m.className="amsg r";m.innerHTML=ALIt<2?"✖️ Olmadı. İpucuna bakıp tekrar dene!":(/^\s*Doğru cevap/.test(plain(ex))?`✖️ ${ex}`:`✖️ Doğru cevap: <b>${Q.a}</b>. ${ex}`)}}}
 function initALI(){$("#alinav").onclick=e=>{const b=e.target.closest("button");if(b){ALIi=+b.dataset.i;ALIt=0;ALIh=0;drawALI()}};drawALI()}
 /* adım adım örnekler: EX=[[ad,[[()=>html,metin],...]],...] */
 let EXi=0,EXs=0;
@@ -1447,5 +1447,5 @@ function rapPrint(box,title,dl){const c=box.cloneNode(true);c.querySelectorAll("
 function rapCopy(txt){const ta=document.getElementById("rtx"),fb=()=>{if(!ta)return;ta.style.display="";ta.value=txt;ta.select();toast("Metni seçip kopyalayabilirsin 📋","g")};try{navigator.clipboard.writeText(txt).then(()=>toast("Özet kopyalandı! WhatsApp'a yapıştırabilirsin 📋","g"),fb)}catch(e){fb()}}
 function rapBtns(){return `<div class="row rbtn"><button data-rp="cp">📋 Özeti kopyala (WhatsApp için)</button><button data-rp="dl">⬇️ Raporu indir</button><button class="big" data-rp="pr">🖨️ Yazdır / PDF</button></div><textarea id="rtx" style="display:none;width:100%;min-height:160px;margin-top:8px"></textarea>`}
 function rapSt(v,l,x){return `<div class="rstat"><b>${v}</b>${l}<small>${x}</small></div>`}
-function rapSec(ic,t,sum,body){return `<details class="rsec"><summary>${ic} ${t} <span class="rs">${sum}</span></summary><div>${body}</div></details>`}$("#stars").textContent=S.stars;drawPick();show(location.hash.slice(1)||"ogren");history.replaceState(null,"",location.hash||"#ogren");
+function rapSec(ic,t,sum,body){return `<details class="rsec"><summary>${ic} ${t} <span class="rs">${sum}</span></summary><div>${body}</div></details>`}$("#stars").textContent=S.stars;drawPick();show(location.hash.slice(1)||"ogren");if(location.hash)history.replaceState(null,"",location.hash);else addEventListener("load",()=>setTimeout(()=>{if(!location.hash)history.replaceState(history.state,"","#ogren")},50));
 </script>
