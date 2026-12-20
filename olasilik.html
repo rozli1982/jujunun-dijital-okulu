@@ -491,7 +491,7 @@ body.kbd:has(#ap:not([hidden]):not([style*="none"])) #kbdh{display:block}
     <p style="margin-bottom:0">Bir deneyde ortaya çıkabilecek her farklı sonuca <b>olası durum</b> denir. Madeni para atınca iki olası durum vardır: Yazı ya da tura. Zar atınca altı olası durum vardır. Yukarıdaki çarkta altı bölge var ama sadece üç renk var: Kırmızı, mavi ve yeşil. Okun durduğu <b>rengi</b> soruyorsak üç olası durum vardır. Aynı olan sonuçları bir kez sayarız!</p>
   </div>
 
-  <h2>3. Olasılık doğrusu</h2>
+  <h2>3. Olasılık doğrusu (olasılık spektrumu)</h2>
   <div class="box konu">
     <h3>Olasılığı bir doğruda göstermek</h3>
     <div class="fg gm" data-f="line"></div>
@@ -502,8 +502,8 @@ body.kbd:has(#ap:not([hidden]):not([style*="none"])) #kbdh{display:block}
 
   <div class="box konu noaud">
     <h3>Olasılığı sayıyla göstermek</h3>
-    <table style="border-collapse:collapse;margin:6px 0;font-size:16px"><tr><th style="padding:4px 10px;text-align:left">Olay</th><th style="padding:4px 10px">Kesir / ondalık</th><th style="padding:4px 10px">Yüzde</th></tr><tr><td style="padding:4px 10px">İmkânsız</td><td style="padding:4px 10px;text-align:center"><b>0</b></td><td style="padding:4px 10px;text-align:center"><b>%0</b></td></tr><tr><td style="padding:4px 10px">Yarı yarıya (eşit olasılıklı)</td><td style="padding:4px 10px;text-align:center"><b>½ = 0,5</b></td><td style="padding:4px 10px;text-align:center"><b>%50</b></td></tr><tr><td style="padding:4px 10px">Kesin</td><td style="padding:4px 10px;text-align:center"><b>1</b></td><td style="padding:4px 10px;text-align:center"><b>%100</b></td></tr></table>
-    <p style="margin-bottom:0">Olasılığı kesirle, ondalık sayıyla ya da yüzdeyle de gösterebiliriz: <b>0 = %0</b>, <b>½ = 0,5 = %50</b>, <b>1 = %100</b>. Az olasılıklı olaylar %0 ile %50 arasında, çok olasılıklı olaylar %50 ile %100 arasındadır. Hava durumunda "yağmur olasılığı %90" denirse yağmur yağması çok olasılıklıdır; "%10" denirse az olasılıklıdır.</p>
+    <table style="border-collapse:collapse;margin:6px 0;font-size:16px"><tr><th style="padding:4px 10px;text-align:left">Olay</th><th style="padding:4px 10px">Kesir / ondalık</th><th style="padding:4px 10px">Yüzde</th></tr><tr><td style="padding:4px 10px">İmkânsız</td><td style="padding:4px 10px;text-align:center"><b>0</b></td><td style="padding:4px 10px;text-align:center"><b>%0</b></td></tr><tr><td style="padding:4px 10px">Yarı yarıya (eşit olasılıklı)</td><td style="padding:4px 10px;text-align:center"><b>½ = 0,5</b></td><td style="padding:4px 10px;text-align:center"><b>%50</b></td></tr><tr><td style="padding:4px 10px">Az olasılıklı (ör. 4 parçanın 1'i)</td><td style="padding:4px 10px;text-align:center"><b>¼ = 0,25</b></td><td style="padding:4px 10px;text-align:center"><b>%25</b></td></tr><tr><td style="padding:4px 10px">Çok olasılıklı (ör. 4 parçanın 3'ü)</td><td style="padding:4px 10px;text-align:center"><b>¾ = 0,75</b></td><td style="padding:4px 10px;text-align:center"><b>%75</b></td></tr><tr><td style="padding:4px 10px">Kesin</td><td style="padding:4px 10px;text-align:center"><b>1</b></td><td style="padding:4px 10px;text-align:center"><b>%100</b></td></tr></table>
+    <p style="margin-bottom:0">Olasılığı kesirle, ondalık sayıyla ya da yüzdeyle de gösterebiliriz: <b>0 = %0</b>, <b>½ = 0,5 = %50</b>, <b>1 = %100</b>. Az olasılıklı olaylar %0 ile %50 arasında, çok olasılıklı olaylar %50 ile %100 arasındadır. Hava durumunda "yağmur olasılığı %90" denirse yağmur yağması çok olasılıklıdır; "%10" denirse az olasılıklıdır.</p><p>Olasılık doğrusunun bir başka adı <b>olasılık spektrumu</b>dur: 0 (imkânsız) ile 1 (kesin) arasında uzanan, olayların yerini gösteren çizgi.</p><p style="margin-bottom:0"><b>Parça-bütün ile tahmin:</b> Eş parçalı bir çarkın 4 parçasından 3'ü kırmızıysa kırmızı alan bütünün <b>¾</b>'üdür. Kırmızı gelme olasılığını <b>¾ = 0,75 = %75</b> diye tahmin ederiz: çok olasılıklı, spektrumda ½ ile 1 arasında. Mavi alan ¼'tür: <b>¼ = 0,25 = %25</b>, az olasılıklı. 10 parçalı çarkın 7 parçası sarıysa sarı için <b>7/10 = 0,7 = %70</b> deriz.</p>
     <div class="gm mini" data-a="0"><p>Mini soru: Olasılığı %100 olan bir olay nasıl bir olaydır?</p><div class="mo"><button>kesin</button><button>imkânsız</button><button>yarı yarıya</button></div><div class="mfb">%100 = 1: kesin olay.</div></div>
   </div>
   <h2>4. Olasılıkları karşılaştırma</h2>
@@ -530,7 +530,7 @@ body.kbd:has(#ap:not([hidden]):not([style*="none"])) #kbdh{display:block}
 
 <section class="page" id="atolye" aria-label="Atölye">
   <h2>🛠️ Şans atölyesi</h2>
-  <div class="box"><h3>Atölyede neler yapacağız?</h3><p>Burası senin deney masan! Önce <b>adım adım örneklerle</b> izle: zarla olasılık, olasılık doğrusu, torbaları karşılaştırma ve deneyle tahmin. Sonra <b>deney laboratuvarında</b> torbadan yüzlerce bilye çek, <b>zar atölyesinde</b> zar at. En sonda <b>10 alıştırmayı</b> çöz.</p></div>
+  <div class="box"><h3>Atölyede neler yapacağız?</h3><p>Burası senin deney masan! Önce <b>adım adım örneklerle</b> izle: zarla olasılık, olasılık doğrusu, torbaları karşılaştırma ve deneyle tahmin. Sonra <b>deney laboratuvarında</b> torbadan yüzlerce bilye çek, <b>zar atölyesinde</b> zar at. En sonda <b>12 alıştırmayı</b> çöz.</p></div>
   <div class="box" id="exbox"><h3>📽️ Adım adım: nasıl yapılır?</h3><div class="tabs" id="exsel"></div><div class="exfig" id="exfig"></div><p class="exst" id="extx"></p>
     <div class="row"><button id="exb">◀ Geri</button><span class="muted" id="exn"></span><button class="big" id="exf">Sonraki adım ▶</button></div></div>
   <div class="grid2">
@@ -552,7 +552,7 @@ body.kbd:has(#ap:not([hidden]):not([style*="none"])) #kbdh{display:block}
       <span id="zt"></span>
     </div>
   </div>
-  <div class="box" id="alibox"><h3>✏️ Alıştırmalar</h3><p class="muted">10 soru. Cevabını yaz (imkânsız, az olasılıklı, yarı yarıya, çok olasılıklı, kesin ya da sayı), <b>Kontrol et</b>'e bas. Takılırsan ipucuna bak.</p>
+  <div class="box" id="alibox"><h3>✏️ Alıştırmalar</h3><p class="muted">12 soru. Cevabını yaz (imkânsız, az olasılıklı, yarı yarıya, çok olasılıklı, kesin ya da sayı), <b>Kontrol et</b>'e bas. Takılırsan ipucuna bak.</p>
     <div class="alinav" id="alinav"></div><div id="aliq"></div></div>
   <div class="row"><span></span><button class="big" data-go="oyunlar">Oyunlara geç →</button></div>
 </section>
@@ -714,7 +714,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function star(n){S.stars+=n||1;save();$("#stars").textContent=S.stars}
 const rec=k=>S.A[k]||(S.A[k]={best:0,n:0});
 function bump(k,sc){const r=rec(k);r.n++;const nr=sc>r.best;if(nr)r.best=sc;save();return nr}
-const KONU={terim:"Olasılık terimleri",durum:"Olası durumlar",dogru:"Olasılık doğrusu",karsi:"Olasılıkları karşılaştırma",deney:"Veriden olasılığa"};
+const KONU={terim:"Olasılık terimleri",durum:"Olası durumlar",dogru:"Olasılık doğrusu (spektrumu)",karsi:"Olasılıkları karşılaştırma",deney:"Veriden olasılığa"};
 const ROZET=[["terim","Şans Bilgini","🎲"],["durum","Durum Avcısı","🔍"],["dogru","Çizgi Ustası","📏"],["karsi","Torba Kralı","👑"],["deney","Deney Bilimcisi","🧪"]];
 function logK(k,ok){const o=S.K[k]||(S.K[k]={ok:0,no:0});ok?o.ok++:o.no++;save()}
 function logW(k,q,exp,a,o){S.W.unshift({k,q,exp,a,o,t:Date.now()});S.W=S.W.slice(0,40);save()}
@@ -876,6 +876,10 @@ function gDurumMC(){const L=[["Bir zar atıldığında olası durumlar hangisind
 /* olasılık doğrusu */
 function lineEvent(){const T=ri(0,4);if(Math.random()<.6){const c=ZAR.filter(z=>term(z[1],6)===T);if(c.length)return[`Zar atınca ${R(c)[0]}`,T]}const g=GUN.filter(z=>z[1]===T);if(g.length)return[R(g)[0],T];const b=bagFor(T);return[`${b.K||0} kırmızı, ${b.M} mavi${b.Y?`, ${b.Y} yeşil`:""} bilye olan torbadan kırmızı çekilmesi`,T]}
 function gDogru(){const L=sh(["A","B","C","D","E"]);const [e,T]=lineEvent();return mc(`Olasılık doğrusunda harfler yerleştirilmiş.${figLine(L)}<b>"${e}"</b> olayı hangi harfle gösterilmelidir?`,L[T],L.filter((_,i)=>i!==T),`${TERMS[T]} olaylar ${T===0?"0 noktasında":T===4?"1 noktasında":T===2?"tam ortada, ½ noktasında":T===1?"0 ile ½ arasında":"½ ile 1 arasında"} gösterilir.`,{k:"dogru",h1:"İmkânsız 0'da, kesin 1'de, yarı yarıya tam ortada.",h2:"Az olasılıklı olaylar 0'a, çok olasılıklı olaylar 1'e yakındır."})}
+function gParca(){const V=[[1,4],[3,4],[1,10],[3,10],[7,10],[9,10],[1,2]],pk=R(V),k=pk[0],n=pk[1];const KS={"1/4":"¼","3/4":"¾","1/2":"½"},fr=(a,b)=>KS[a+"/"+b]||a+"/"+b,pc=(a,b)=>"%"+(100*a/b),dc=(a,b)=>String(a/b).replace(".",",");const col=R(["K","M","Y","S"]);const ot=R(["K","M","Y","S"].filter(c=>c!==col));const arr=sh(Array.from({length:n},(_,i)=>i<k?col:ot));const t=ri(0,3);const others=V.filter(v=>v[0]*pk[1]!==v[1]*pk[0]);const pick3=f=>{const L=[];sh(others.slice()).forEach(v=>{const x=f(v[0],v[1]);if(!L.includes(x)&&L.length<3)L.push(x)});return L};const fig=n<=10?figSpin(arr):"";const T=k*2===n?2:k*2<n?1:3;
+ if(t===3)return mc(`Olasılığı <b>${fr(k,n)}</b> olan bir olay <b>olasılık spektrumunda</b> (olasılık doğrusunda) nerede gösterilir?`,T===1?"0 ile ½ arasında":T===3?"½ ile 1 arasında":"Tam ortada, ½'de",["0 ile ½ arasında","½ ile 1 arasında","Tam ortada, ½'de","1'de"].filter(x=>x!==(T===1?"0 ile ½ arasında":T===3?"½ ile 1 arasında":"Tam ortada, ½'de")),`${fr(k,n)} = ${dc(k,n)} = ${pc(k,n)}: ${TERMS[T].toLocaleLowerCase("tr")}.`,{k:"dogru",h1:"½ = %50. Bu değer %50'den büyük mü küçük mü?",h2:"Az olasılıklı 0'a, çok olasılıklı 1'e yakındır."});
+ const F=[fr,pc,dc][t],ad=["kesirle","yüzdeyle","ondalık gösterimle"][t];
+ return mc(`Eş parçalı çarkın <b>${n}</b> parçasından <b>${k}</b> tanesi ${cn(col)}. Okun ${cn(col)} bölgede durma olasılığını ${ad} tahmin et.${fig}`,F(k,n),pick3(F),`${n} parçanın ${k}'${k===1?"i":k===3?"ü":k===7?"si":k===9?"u":"i"} ${cn(col)}: ${fr(k,n)} = ${dc(k,n)} = ${pc(k,n)}.`,{k:"dogru",h1:"Kaç parçanın kaçı o renkte? Parça-bütün ilişkisini kullan.",h2:`${k}/${n} kesrini yüzdeye çevir: payda 100 olsun.`})}
 function gTemsil(){const T=[["imkânsız","0","%0"],["yarı yarıya","½ (0,5)","%50"],["kesin","1","%100"]],x=R(T),t=ri(0,2);if(t===0)return mc(`Olasılığı <b>${x[2]}</b> olan bir olay nasıl bir olaydır?`,x[0],["imkânsız","yarı yarıya","kesin","az olasılıklı"].filter(y=>y!==x[0]),`${x[2]} = ${x[1]}: ${x[0]}.`,{k:"dogru"});if(t===1)return mc(`<b>${x[0][0].toLocaleUpperCase("tr")+x[0].slice(1)}</b> bir olayın olasılığı yüzde kaçtır?`,x[2],["%0","%50","%100","%25"].filter(y=>y!==x[2]),`${x[0]} → ${x[1]} = ${x[2]}.`,{k:"dogru"});return mc(`Olasılığı <b>0,5</b> olan bir olay hangisiyle aynı anlama gelir?`,"%50",["%5","%0","%100"],"0,5 = ½ = %50: yarı yarıya.",{k:"dogru"})}
 function gDogruSayi(){const T=R([0,2,4]);const [e]=(()=>{for(;;){const x=lineEvent();if(x[1]===T)return x}})();const V=["0","½","1"][T/2];return mc(`<b>"${e}"</b> olayının olasılığı olasılık doğrusunda hangi sayıyla gösterilir?`,V,["0","½","1","2"].filter(x=>x!==V),`İmkânsız → 0, yarı yarıya → ½, kesin → 1.`,{k:"dogru"})}
 function gHangiTorba(){const n=R([4,6,8,10]);const ks=sh([...Array(n+1).keys()]).slice(0,3);const L=["A","B","C"];const mx=Math.max(...ks),ix=ks.indexOf(mx);const want=R(["çok","az"]);const tgt=want==="çok"?ix:ks.indexOf(Math.min(...ks));
@@ -960,7 +964,9 @@ const ALI=[
  {q:"Kesin bir olayın olasılık doğrusundaki yeri kaçtır?",a:"1",wr:["0","½","2"],k:"dogru",h1:"İmkânsız 0'da.",h2:"Kesin olay en sonda.",exp:"Kesin olaylar 1 noktasındadır."},
  {q:"Bir torbada 1 kırmızı, 7 mavi bilye var. Kırmızı çekmek nasıl bir olaydır?",a:"az olasılıklı",acc:["az olası","az olasi"],num:false,wr:["çok olasılıklı","kesin","imkânsız"],k:"karsi",h1:"8 bilyeden kaçı kırmızı?",h2:"Yarıdan az.",exp:"8 bilyeden sadece 1'i kırmızı: az olasılıklı."},
  {q:"Servis son 30 günün 28'inde zamanında geldi. Yarın zamanında gelmesi nasıl bir olaydır?",a:"çok olasılıklı",acc:["çok olası","cok olasi","çok olasi"],num:false,wr:["kesin","az olasılıklı","imkânsız"],k:"deney",h1:"30 günün çoğunda mı?",h2:"Çok olasılıklı, kesin değil.",exp:"30 günün 28'inde: çok olasılıklı (ama kesin değil)."},
- {q:"A torbası: 3 kırmızı, 1 mavi. B torbası: 1 kırmızı, 3 mavi. Kırmızı çekmek için hangi torba seçilmeli? (A ya da B)",a:"A",acc:["a torbası","a"],num:false,wr:["B"],k:"karsi",h1:"Hangisinde kırmızı daha çok?",h2:"A'da 3 kırmızı var.",exp:"A torbasında kırmızı daha çok: A seçilmeli."}];
+ {q:"A torbası: 3 kırmızı, 1 mavi. B torbası: 1 kırmızı, 3 mavi. Kırmızı çekmek için hangi torba seçilmeli? (A ya da B)",a:"A",acc:["a torbası","a"],num:false,wr:["B"],k:"karsi",h1:"Hangisinde kırmızı daha çok?",h2:"A'da 3 kırmızı var.",exp:"A torbasında kırmızı daha çok: A seçilmeli."},
+ {q:"Eş parçalı bir çarkın 4 parçasından 3'ü kırmızı. Kırmızı gelme olasılığını yüzdeyle tahmin et.",a:"%75",acc:["75","yüzde 75","% 75"],wr:["%25","%3","%50"],k:"dogru",h1:"4 parçanın 3'ü: ¾.",h2:"¾ = 75/100.",exp:"4 parçanın 3'ü kırmızı: ¾ = 0,75 = %75, çok olasılıklı."},
+ {q:"Olasılık doğrusunun bir başka adı nedir? (olasılık ...)",a:"olasılık spektrumu",acc:["spektrum","spektrumu","olasilik spektrumu","olasılık spektrum"],num:false,wr:["olasılık tablosu","sayı doğrusu","olasılık çarkı"],k:"dogru",h1:"0'dan 1'e uzanan çizginin MEB'deki adı.",h2:"\"s\" harfiyle başlar.",exp:"Olasılık doğrusuna olasılık spektrumu da denir."}];
 initMini();initEX();initALI();
 
 /* ===== Oyun çerçevesi ===== */
@@ -1000,13 +1006,13 @@ const ek=n=>{const w=oku(n).split(" ").pop(),v=[...w].reverse().find(c=>"aeıio�
 const EV=()=>{if(Math.random()<.5){const [e,k]=R(ZAR);return{t:`Zar atınca ${e}`,a:term(k,6),why:`Zarda 6 sonuç var; bu olayı sağlayan ${k} sonuç var.`}}const [e,x]=R(GUN);return{t:e,a:x,why:TEXP[x]}};
 
 /* ===== OYUN 1: Şans Çizgisi (olasılık doğrusu) ===== */
-const NUMC=[["0",0],["%0",0],["½",2],["0,5",2],["%50",2],["1",4],["%100",4],["%10",1],["%20",1],["0,1",1],["%30",1],["%90",3],["%80",3],["0,9",3],["%70",3]],NUMW={0:"0 = %0: imkânsız olay, doğrunun en başında.",1:"%0 ile %50 arası: az olasılıklı, 0'a yakın.",2:"½ = 0,5 = %50: yarı yarıya, doğrunun tam ortasında.",3:"%50 ile %100 arası: çok olasılıklı, 1'e yakın.",4:"1 = %100: kesin olay, doğrunun en sonunda."};
+const NUMC=[["0",0],["%0",0],["½",2],["0,5",2],["%50",2],["1",4],["%100",4],["%10",1],["%20",1],["0,1",1],["%30",1],["%90",3],["%80",3],["0,9",3],["%70",3],["¾",3],["%75",3],["0,75",3],["¼",1],["%25",1],["0,25",1]],NUMW={0:"0 = %0: imkânsız olay, doğrunun en başında.",1:"%0 ile %50 arası: az olasılıklı, 0'a yakın.",2:"½ = 0,5 = %50: yarı yarıya, doğrunun tam ortasında.",3:"%50 ile %100 arası: çok olasılıklı, 1'e yakın.",4:"1 = %100: kesin olay, doğrunun en sonunda."};
 const EVN=()=>{const [v,a]=R(NUMC);return{t:`Olasılığı <b>${v}</b> olan bir olay`,a,why:NUMW[a],num:1}};
 GAMES.cizgi={ad:"Şans Çizgisi",icon:"📏",ac:"#7B2CBF",kisa:"Olayı olasılık doğrusunda doğru yere koy!",
- intro:`<p><b>Olasılık doğrusu!</b> 0'da <b>imkânsız</b>, ½'de <b>yarı yarıya</b>, 1'de <b>kesin</b> olaylar durur. Az olasılıklı olaylar 0'a, çok olasılıklı olaylar 1'e yakındır.</p><ul>
+ intro:`<p><b>Olasılık doğrusu (olasılık spektrumu)!</b> 0'da <b>imkânsız</b>, ½'de <b>yarı yarıya</b>, 1'de <b>kesin</b> olaylar durur. Az olasılıklı olaylar 0'a, çok olasılıklı olaylar 1'e yakındır.</p><ul>
   <li>Gelen olayı doğrunun doğru bölgesine yerleştir: bölgeye dokun (klavyede 1-5).</li>
   <li>Doğru: <b>+10 puan</b> ve süre bonusu. Yanlış ya da süre biterse <b>bir can</b>.</li>
-  <li>Bazı kartlarda olay yerine bir <b>sayı</b> gelir: %50, 0,5, ½, %100, %0, %90… Olasılığı sayıyla gösterilen olayı da doğruya koy: 0 = %0, ½ = 0,5 = %50, 1 = %100.</li>
+  <li>Bazı kartlarda olay yerine bir <b>sayı</b> gelir: %50, 0,5, ½, %100, %0, %90… Olasılığı sayıyla gösterilen olayı da doğruya koy: 0 = %0, ¼ = 0,25 = %25, ½ = 0,5 = %50, ¾ = 0,75 = %75, 1 = %100.</li>
   <li>Seviye arttıkça süre kısalır. Her seviyede <b>7 olay</b>.</li></ul>`,
  start(){this.stop();this.st={score:0};this.level(1)},
  level(lv){const st=gBase(this,lv,7,`<div class="stage st-ciz" id="stg"><div class="fuel" data-i="⏳" id="fuel"><i></i></div><div class="evc" id="ce"></div><div id="cl"></div><div class="opts zones" id="co">${TERMS.map((t,i)=>`<button data-i="${i}">${["0","¼","½","¾","1"][i]}<small>${t}</small></button>`).join("")}</div></div>`);
@@ -1128,12 +1134,12 @@ GAMES.spiker={ad:"Şans Spikeri",icon:"📺",ac:"#E63946",kisa:"Verilere bak, ya
 /* ===== Test motoru ===== */
 const yn=()=>TM(R(YN)());
 const T_=f=>()=>TM(f());
-const GA=[gTerim,gTorba,gCark,gDurum,gDurumMC,gDogru,gDogruSayi,gTemsil,gHangiTorba,gEnOlasi,gEsit,gEkle,gDeney,gCarkVeri,gTahmin,gDY].filter(f=>typeof f==="function");
-function genQuick(){return TM(R([gTerim,gTorba,gDurum,gDogru,gHangiTorba,gTahmin,gTemsil])())}
+const GA=[gTerim,gTorba,gCark,gDurum,gDurumMC,gDogru,gDogruSayi,gTemsil,gParca,gHangiTorba,gEnOlasi,gEsit,gEkle,gDeney,gCarkVeri,gTahmin,gDY].filter(f=>typeof f==="function");
+function genQuick(){return TM(R([gTerim,gTorba,gDurum,gDogru,gHangiTorba,gTahmin,gTemsil,gParca])())}
 function genMix(){return Math.random()<.2?yn():TM(R(GA)())}
 const TESTS=[
  {id:"t1",ad:"Olasılık terimleri testi",icon:"🎲",c:"#F6A04D",d:"İmkânsız, az olasılıklı, yarı yarıya, çok olasılıklı, kesin",n:10,gen:()=>TM(R([gTerim,gTorba,gCark,gDY])())},
- {id:"t2",ad:"Olası durumlar ve olasılık doğrusu testi",icon:"📏",c:"#B08FE8",d:"Olası durumlar, olasılık doğrusu",n:10,gen:()=>TM(R([gDurum,gDurumMC,gDogru,gDogruSayi,gTemsil])())},
+ {id:"t2",ad:"Olası durumlar ve olasılık doğrusu testi",icon:"📏",c:"#B08FE8",d:"Olası durumlar, olasılık doğrusu (spektrumu), kesir ve yüzdeyle olasılık",n:10,gen:()=>TM(R([gDurum,gDurumMC,gDogru,gDogruSayi,gTemsil,gParca,gParca])())},
  {id:"t3",ad:"Karşılaştırma ve veriden olasılık testi",icon:"🔬",c:"#4FB477",d:"Torbaları karşılaştırma, deney, tahmin",n:10,gen:()=>TM(R([gHangiTorba,gEnOlasi,gEsit,gEkle,gDeney,gCarkVeri,gTahmin])())},
  {id:"t6",ad:"Genel Değerlendirme",icon:"📝",c:"#F6A04D",d:"Bütün konular karışık",n:20,sure:40,gen:()=>TM(R(GA)())},
  {id:"t5",ad:"Genel Değerlendirme (yeni nesil)",icon:"🏆",c:"#F46B7F",d:"Hikâyeli sorular",n:10,sure:25,gen:()=>Math.random()<.7?yn():TM(R([gDeney,gTahmin,gHangiTorba])())}];
