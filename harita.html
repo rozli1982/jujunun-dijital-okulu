@@ -256,7 +256,7 @@ table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:8px 10px
 .cmp{pointer-events:none}.cmp line{stroke:#2B3A8C;stroke-width:2;stroke-dasharray:4 3;opacity:.7}.cmp text{font:900 14px Nunito,sans-serif;fill:#2B3A8C;text-anchor:middle;stroke:#fff;stroke-width:3px;paint-order:stroke}
 .lbnow{font-weight:700;margin:2px 0 6px}
 .yit.ok{opacity:.5;text-decoration:line-through;cursor:default;box-shadow:none;background:#e3f6e9}
-.ymore{border:2px dashed #c9cfe6;background:#fff;border-radius:12px;padding:6px 10px;font-weight:800;cursor:pointer;color:inherit;font-family:inherit}.yit{padding:4px 8px;font-size:13px;min-height:38px}.yit svg{width:58px;height:34px}.yit small{font-size:11px}
+.ymore{border:2px dashed #c9cfe6;background:#fff;border-radius:12px;padding:6px 10px;font-weight:800;cursor:pointer;color:inherit;font-family:inherit}.yit{padding:4px 8px;font-size:13px;min-height:44px}.yit svg{width:58px;height:34px}.yit small{font-size:11px}
 @media(max-width:600px){.tray{gap:5px}}
 .rtag{background:var(--c);color:#1f2550;padding:1px 10px;border-radius:99px;white-space:nowrap}
 #am.minimap .mapwrap{max-width:540px;margin:6px auto}#am.minimap .map{max-height:none}
@@ -349,7 +349,7 @@ nav .sndt{flex:0 0 auto;min-width:46px;padding:4px 8px;font-size:20px;border-col
  #ap[data-intro="0"]:has(#mg)>#am{grid-column:2;grid-row:5/-1;align-self:start;position:sticky;top:4px}#ap[data-intro="0"]:has(#mg) #am .mapwrap{margin:0}
  #ap[data-intro="0"]:has(#mg) #am .zbs{margin:4px}#ap[data-intro="0"]:has(#mg) #am .zb{min-height:32px;font-size:13px;padding:2px 8px}
  #ap[data-intro="0"]:has(.kit)>#amsg{grid-column:2!important;grid-row:2!important;align-self:start;font-size:13px;line-height:1.3;margin:0 0 4px}#ap[data-intro="0"]:has(.kit)>#am{grid-row:3/-1!important}#ap[data-intro="0"]:has(.kit)>#ahud{font-size:12.5px;gap:0 8px;margin:0}#ap[data-intro="0"]:has(.kit) .kgoal{font-size:14px;padding:3px 8px;line-height:1.25}#ap[data-intro="0"]:has(.kit) .kgl{font-size:10.5px}
- #ap[data-intro="0"] .tray:has(.kit){gap:4px;padding:2px 0}#ap[data-intro="0"] .yit.kit{padding:2px 8px;min-height:34px;font-size:13px;border-radius:10px}#ap[data-intro="0"] .yit.kit em{font-size:16px}
+ #ap[data-intro="0"] .tray:has(.kit){gap:4px;padding:2px 0}#ap[data-intro="0"] .yit.kit{padding:2px 8px;min-height:44px;font-size:13px;border-radius:10px}#ap[data-intro="0"] .yit.kit em{font-size:16px}
  .cullnote{font-size:11.5px;margin:2px 0 0}}
 /* kısa dikey telefon: oyunda ve hızlı tekrarda menü sabit kalmaz */
 @media(max-height:700px) and (orientation:portrait){
@@ -446,6 +446,7 @@ body.kbd:has(#ap:not([hidden]):not([style*="none"])) #kbdh{display:block}
 #rbox .rtab th{font-weight:600;font-size:12.5px;color:var(--soft)}#rbox .rtab td{font-size:14.5px}
 #rbox .rbtn{margin-top:18px}#rbox .rbtn button{font-size:14px}
 @media(max-width:600px){#rbox .rgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}#rbox .rstat b{font-size:20px}#rbox .rgen{font-size:15px}#rbox .rone li{font-size:15.5px}#rbox .wkgo,#rbox .rchip{font-size:14px}}
+body button{min-height:44px!important}#sndT{min-width:44px}button.stars{min-height:44px!important;padding:0 10px}
 </style>
 </head>
 <body>
@@ -1440,7 +1441,7 @@ function ySel(v){Y.sel=Y.sel===v?null:v;$("#tray").querySelectorAll(".yit").forE
   if(Y.sel!=null)amsg(`👉 Şimdi haritada <b>${Y.reg?R[v].ad+" Bölgesi":C[+v][0]}</b>'nin yerine dokun.`)}
 function yMark(l,ms){mark(Y.svg,l);clearTimeout(Y.mt);Y.mt=setTimeout(()=>{if(Y&&Y.svg)Y.svg.querySelector(".mk").innerHTML=""},ms)}
 function yDrop(v,x,y){const el=document.elementFromPoint(x,y),c=el&&el.closest("#am [data-i]");if(!c){toast("Parçayı haritanın üstüne bırak! 🧩","r");return}yPlace(v,+c.dataset.i)}
-function yPlace(v,i){if(!Y||Y.over||Y.done.has(v))return;const svg=Y.svg;
+function yPlace(v,i){if(!Y||Y.over||Y.done.has(v))return;{const k=v+"/"+i,n=Date.now();if(Y.lk===k&&n-Y.lt<700)return;Y.lk=k;Y.lt=n}const svg=Y.svg;
   if(Y.reg){if(C[i][1]===v){Y.done.add(v);Y.sel=null;ALL.filter(j=>C[j][1]===v).forEach(j=>paintC(svg,j,v));
       const[x,yy]=P(RC[v][0],RC[v][1]);svg.querySelector(".mk").insertAdjacentHTML("beforebegin",`<text class="rlab" x="${x}" y="${yy}">${R[v].ad}</text>`);
       FX.ok();toast(`✔️ <b>${R[v].ad}</b> yerine oturdu!`,"g")}
@@ -1586,7 +1587,7 @@ function lbDraw(keep){const s=LB.svg,M=pMoves(),nx=LB.route[LB.step+1];
   s.querySelectorAll(".cmp").forEach(x=>x.remove());{const[cx,cy]=P(C[LB.cur][2],C[LB.cur][3]),cg=document.createElementNS(NS,"g");cg.setAttribute("class","cmp");
     cg.innerHTML=`<line x1="${cx}" y1="${cy-34}" x2="${cx}" y2="${cy+34}"/><line x1="${cx-34}" y1="${cy}" x2="${cx+34}" y2="${cy}"/><text x="${cx}" y="${cy-38}">K</text><text x="${cx}" y="${cy+50}">G</text><text x="${cx+46}" y="${cy+5}">D</text><text x="${cx-46}" y="${cy+5}">B</text>`;s.insertBefore(cg,s.querySelector(".mk"))}
   $("#actl").innerHTML=`<div class="lbnow">📍 Bulunduğun il: <b>${C[LB.cur][0]}</b> <span class="muted">·</span> 🏁 Hedef: <b>${C[LB.b][0]}</b></div><div class="clue">🔎 <b>İpucu:</b> ${LB.clue}</div><div style="font-weight:800;margin:6px 0 2px">Hangi kapıdan geçeceksin?</div><div class="doors" id="lbd">${LB.doors.map(i=>`<button data-i="${i}">🚪 ${C[i][0]}</button>`).join("")}</div>`;
-  $("#lbd").onclick=e=>{const b=e.target.closest("button");if(b)lbPick(+b.dataset.i)};lbHud()}
+  $("#lbd").onclick=e=>{const L=LB.lt;if(e.isTrusted&&L&&Date.now()-L.t<300&&Math.abs(e.clientX-L.x)<40&&Math.abs(e.clientY-L.y)<40)return;const b=e.target.closest("button");if(!b)return;if(e.isTrusted)LB.lt={t:Date.now(),x:e.clientX,y:e.clientY};lbPick(+b.dataset.i)};lbHud()}
 function lbPick(i){if(!LB||LB.over||LB.done)return;if(!LB.doors.includes(i)){toast("Sadece 🚪 kapılardan geçebilirsin!","r");return}
   const nx=LB.route[LB.step+1],cur=LB.cur;
   if(i===nx){LB.vis.add(i);LB.cur=i;LB.step++;LB.path.push(i);LB.score+=10*LB.lv;addM(i,.25);FX.ok();if(i===LB.b)return lbWin();toast(`✔️ <b>${C[i][0]}</b> kapısından geçtin!`,"g");lbDraw();return}
@@ -2046,7 +2047,7 @@ $("#gback").onclick=()=>{inG()?history.back():gbackFn()};
    $("#anextT").onclick=()=>{if(hasA){const a=$("#anext");if(a)a.click()}else{const c=$("#actl");c.scrollIntoView({block:"center",behavior:"smooth"});c.classList.add("pulseo");setTimeout(()=>c.classList.remove("pulseo"),1600)}}}};
  const _s=startG;startG=function(i,go){curGi=i;_s(i,go);gp.dataset.intro=go?"0":"1"};
  document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.closest("#ageri,#ggeri,#aback,#gback,.dinle,.noint"))return;if(b.closest("#ap")){if(ap.dataset.intro==="1"&&curA&&S.A[curA]){S.A[curA].p=(S.A[curA].p||0)+1;save()}ap.dataset.intro="0"}if(b.closest("#gp"))gp.dataset.intro="0"},true);
- const aSt=()=>({boya:B,ded:D,balon:Bn,pusula:Pq,yap:Y,kam:Kq,lab:LB,sep:SPq,haf:HFq,hiz:HZq,bil:BMq,tren:TNq})[curA];window.aLive=()=>{if(!gOpen()||ap.dataset.intro!=="0"||document.querySelector(".epop"))return false;const q=aSt();return !!(q&&!q.over&&!q.done)};window.askA=(go,stay)=>{if(document.querySelector(".lvpop"))return;if(!aLive())return go();const q=aSt(),h0=q.hold;q.hold=true;const d=document.createElement("div");d.className="epop lvpop";d.innerHTML=`<div class="in"><div class="et r">Oyundan çıkılsın mı?</div><div class="eb">Çıkarsan bu oyundaki ilerlemen kaybolur.</div><div class="row"><button class="big" id="lvN">Oyuna dön ▶</button><button id="lvY">Evet, çık</button></div></div>`;document.body.appendChild(d);const back=()=>{d.remove();q.hold=h0;stay&&stay()};d.querySelector("#lvN").onclick=back;d.querySelector("#lvY").onclick=()=>{d.remove();q.hold=h0;go()};d.onclick=e=>{if(e.target===d)back()};d.querySelector("#lvN").focus()};$("#aback").onclick=()=>askA(closeA);addEventListener("beforeunload",e=>{if(aLive()){e.preventDefault();e.returnValue=""}});
+ const aSt=()=>({boya:B,ded:D,balon:Bn,pusula:Pq,yap:Y,kam:Kq,lab:LB,sep:SPq,haf:HFq,hiz:HZq,bil:BMq,tren:TNq})[curA];window.aLive=()=>{if(!gOpen()||ap.dataset.intro!=="0"||document.querySelector(".epop"))return false;const q=aSt();return !!(q&&!q.over)};const hD=(q,on)=>{if(on){if(q.__hn){q.__hn++;return}let r=q.hold;q.__hn=1;q.__r=()=>r;Object.defineProperty(q,"hold",{configurable:true,enumerable:true,get:()=>true,set:v=>{r=v}})}else{if(!q.__hn)return;if(--q.__hn)return;const r=q.__r();delete q.hold;delete q.__r;q.hold=r}};window.askA=(go,stay)=>{if(document.querySelector(".lvpop"))return;if(!aLive())return go();const q=aSt();hD(q,1);const d=document.createElement("div");d.className="epop lvpop";d.innerHTML=`<div class="in"><div class="et r">Oyundan çıkılsın mı?</div><div class="eb">Çıkarsan bu oyundaki ilerlemen kaybolur.</div><div class="row"><button class="big" id="lvN">Oyuna dön ▶</button><button id="lvY">Evet, çık</button></div></div>`;document.body.appendChild(d);const back=()=>{d.remove();hD(q,0);stay&&stay()};d.querySelector("#lvN").onclick=back;d.querySelector("#lvY").onclick=()=>{d.remove();hD(q,0);go()};d.onclick=e=>{if(e.target===d)back()};d.querySelector("#lvN").focus()};$("#aback").onclick=()=>askA(closeA);addEventListener("beforeunload",e=>{if(aLive()){e.preventDefault();e.returnValue=""}});
  $("#ageri").onclick=()=>{if(ap.dataset.intro==="1"||!curA)return $("#aback").click();askA(()=>{const r=S.A[curA],p=r&&r.p;openA(curA);if(r&&p!=null){r.p=p;save()}ap.scrollIntoView({block:"start"})})};
  $("#ggeri").onclick=()=>{if(gp.dataset.intro==="1"||curGi==null)return $("#gback").click();startG(curGi,false);gp.dataset.intro="1";gp.scrollIntoView({block:"start"})}}
 addEventListener("popstate",()=>{if(inG())return;if(gOpen())askA(closeA,()=>history.pushState({g:1},"",location.hash));if(hzOpen())gbackFn()});
