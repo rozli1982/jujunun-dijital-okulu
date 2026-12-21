@@ -585,7 +585,7 @@ body.kbd:has(#ap:not([hidden]):not([style*="none"])) #kbdh{display:block}
   <div class="box konu noaud">
     <h3>Bir sayının karesi ve küpü</h3>
     <div class="rule">3² = 3 × 3 = 9 &nbsp;·&nbsp; 2³ = 2 × 2 × 2 = 8</div>
-    <p>Bir sayıyı <b>kendisiyle çarpmaya</b> o sayının <b>karesi</b> denir: 3² (üç kare) = 3 × 3 = 9. Bir sayıyı kendisiyle <b>üç kez</b> çarpmaya o sayının <b>küpü</b> denir: 2³ (iki küp) = 2 × 2 × 2 = 8.</p>
+    <p>Bir sayıyı <b>kendisiyle çarpmaya</b> o sayının <b>karesi</b> denir: 3² (üç kare) = 3 × 3 = 9. Bir sayıyı kendisiyle <b>üç kez</b> çarpmaya o sayının <b>küpü</b> denir: 2³ (iki küp) = 2 × 2 × 2 = 8. 3² ve 2³ gibi yazılışlara <b>üslü ifade</b> denir; üstteki küçük sayı (<b>üs</b>) sayıyı kendisiyle kaç kez çarptığımızı gösterir.</p>
     <p style="margin-bottom:0">İşlem önceliğinde kare ve küp, <b>parantezden hemen sonra</b>, çarpma ve bölmeden önce yapılır: 2 + 3² × 2 işleminde önce 3² = 9, sonra 9 × 2 = 18, en son 2 + 18 = 20.</p>
     <div class="gm mini" data-a="1"><p>Mini soru: 4² kaçtır?</p><div class="mo"><button>8</button><button>16</button><button>42</button></div><div class="mfb">4² = 4 × 4 = 16. Dikkat: 4 × 2 değil!</div></div>
   </div>
@@ -612,7 +612,7 @@ body.kbd:has(#ap:not([hidden]):not([style*="none"])) #kbdh{display:block}
   <div class="box konu noaud">
     <h3>Artış sabit değilse kural geçer mi?</h3>
     <div class="rule">1, 2, 4, 7, 11, ... → artışlar: +1, +2, +3, +4</div>
-    <p>Bu ünitede bulduğumuz kurallar ("adım × 3 + 1" gibi) <b>artışı her adımda aynı olan</b> örüntüler için geçerlidir. 4, 7, 10, 13 örüntüsünde artış hep 3'tür; 50. adımı 3 × 50 + 1 = 151 diye bulabiliriz. Dikkat: yalnız 3 × 50 demek yanlış olur, başlangıcı da hesaba katmalıyız.</p>
+    <p>Bu ünitede bulduğumuz kurallar ("adım × 3 + 1" gibi) <b>artışı her adımda aynı olan</b> örüntüler için geçerlidir. 4, 7, 10, 13 örüntüsünde artış hep 3'tür; 50. adımı 3 × 50 + 1 = 151 diye bulabiliriz. Aynı kuralı ilk terimden başlayarak da yazabiliriz: <b>Terim = 4 + 3 × (adım sayısı − 1)</b>. İlk terim değişirse bütün terimler aynı miktarda kayar; artış değişirse terimler daha hızlı ya da daha yavaş büyür. Dikkat: yalnız 3 × 50 demek yanlış olur, başlangıcı da hesaba katmalıyız.</p>
     <p style="margin-bottom:0">Yukarıdaki 1, 2, 4, 7, 11 örüntüsünde ise artış her adımda değişiyor. Böyle bir örüntüde "adım × artış" kuralımız <b>geçmez</b>; örüntüyü anlamak için <b>yeni bir kural</b> bulmak gerekir. Bir kuralı kullanmadan önce artışların aynı olup olmadığına mutlaka bak!</p>
     <div class="gm mini" data-a="2"><p>Mini soru: Hangi örüntüde artış her adımda aynı <b>değildir</b>?</p><div class="mo"><button>5, 9, 13, 17</button><button>40, 35, 30, 25</button><button>2, 3, 5, 8</button></div><div class="mfb">2, 3, 5, 8 örüntüsünde artışlar +1, +2, +3: sabit değil. Diğerlerinde hep +4 ve hep −5.</div></div>
   </div>
@@ -626,7 +626,7 @@ body.kbd:has(#ap:not([hidden]):not([style*="none"])) #kbdh{display:block}
   </div>
   <div class="box konu noaud">
     <h3>Algoritmayı dört yolla gösterme</h3>
-    <p>Aynı algoritmayı farklı yollarla yazabiliriz. Örnek algoritma: "Bir sayı al, 3 ile çarp, 2 ekle, sonucu yaz."</p>
+    <p>"Algoritma" sözcüğü, ünlü matematikçi <b>Harizmi</b>'nin adından gelir. Aynı algoritmayı farklı yollarla yazabiliriz. Örnek algoritma: "Bir sayı al, 3 ile çarp, 2 ekle, sonucu yaz."</p>
     <p><b>1. Doğal dil:</b> Adımları günlük konuşma diliyle, cümlelerle yazarız: "Bir sayı al. Sayıyı 3 ile çarp. Sonuca 2 ekle. Bulduğun sayıyı yaz."</p>
     <p style="margin-bottom:4px"><b>2. Sözde kod:</b> Adımları kısa komutlarla, bir program yazar gibi alt alta yazarız:</p>
     <div class="say" style="text-align:left;font-family:monospace;font-size:17px;line-height:1.5">BAŞLA<br>Sayıyı gir<br>Hesapla: sayı × 3<br>Hesapla: sonuç + 2<br>Sonucu yazdır<br>BİTİR</div>
@@ -663,7 +663,7 @@ body.kbd:has(#ap:not([hidden]):not([style*="none"])) #kbdh{display:block}
       <div class="tools"><label>Kural: <select id="omo" class="sel"><option value="+">ekle</option><option value="−">çıkar</option></select></label></div>
       <div class="big4" id="omout" style="font-size:20px"></div></div>
   </div>
-  <div class="box" id="alibox"><h3>✏️ Alıştırmalar</h3><p class="muted">24 soru. Cevabını yaz, <b>Kontrol et</b>'e bas. Takılırsan önce 💡 İpucu 1'e, sonra İpucu 2'ye bak. İlk denemede doğru bilirsen ⭐ kazanırsın!</p>
+  <div class="box" id="alibox"><h3>✏️ Alıştırmalar</h3><p class="muted">25 soru. Cevabını yaz, <b>Kontrol et</b>'e bas. Takılırsan önce 💡 İpucu 1'e, sonra İpucu 2'ye bak. İlk denemede doğru bilirsen ⭐ kazanırsın!</p>
     <div class="alinav" id="alinav"></div><div id="aliq"></div></div>
   <div class="row"><span></span><button class="big" data-go="oyunlar">Oyunlara geç →</button></div>
 </section>

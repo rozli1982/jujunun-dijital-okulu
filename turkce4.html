@@ -572,6 +572,7 @@ body.kbd:has(#ap:not([hidden]):not([style*="none"])) #kbdh{display:block}
       <li><b>Rakamla yazılan sayılara</b> gelen ekleri ayırır: <i>1923'te, 5'inci, 3'ü</i></li>
       <li>Belirli bir tarih bildiren ay ve gün adlarına gelen ekleri ayırır: <i>23 Nisan'da</i></li>
       <li>Bir harf ya da ekten sonra gelen ekleri ayırır: <i>a'dan z'ye</i></li>
+      <li>Özel adlara gelen <b>-dır, -dir</b> (bildirme) eki de kesmeyle ayrılır: <i>Başkentimiz Ankara'dır. En sevdiğim şair Yunus Emre'dir.</i></li>
     </ul>
     <p>Dikkat: <b>Cins isimlere</b> gelen ekler ayrılmaz: <i>okulda, şehre</i>.</p>
     <div class="mini" data-a="1"><p>Mini soru: Hangisi doğru yazılmıştır?</p><div class="mo"><button>okul'da</button><button>İzmir'de</button><button>şehir'e</button></div><div class="mfb">İzmir özel addır; okul ve şehir cins isimdir.</div></div>
@@ -596,7 +597,7 @@ body.kbd:has(#ap:not([hidden]):not([style*="none"])) #kbdh{display:block}
   <div class="box konu">
     <h3>Özet bildiren sözler</h3>
     <p>Söylediklerimizi toparlarken şu sözleri kullanırız:</p>
-    <div class="rule">kısacası · özetle · sonuç olarak · yani · özet olarak · sözün kısası · uzun lafın kısası</div>
+    <div class="rule">kısacası · özetle · sonuç olarak · yani · özet olarak · sözün kısası · uzun lafın kısası · açıkçası</div>
     <p>Örnek: <b>Kısacası</b> gelenekler bizi birbirimize bağlar.</p>
   </div>
   <div class="box konu">
@@ -609,6 +610,16 @@ body.kbd:has(#ap:not([hidden]):not([style*="none"])) #kbdh{display:block}
     </ul>
     <div class="rule">Yazarken en az iki yolu birlikte kullanmak yazıyı güçlendirir.</div>
     <div class="mini" data-a="2"><p>Mini soru: "Mahalle düğünü âdeta bir şenlik gibiydi." cümlesinde hangi yol kullanılmıştır?</p><div class="mo"><button>tanımlama</button><button>örnekleme</button><button>benzetme</button></div><div class="mfb">Düğün şenliğe benzetilmiş.</div></div>
+  </div>
+  <div class="box konu">
+    <h3>Paragraf türleri</h3>
+    <p>Paragraflar amacına göre farklı yazılır:</p>
+    <ul>
+      <li><b>Betimleyici paragraf:</b> Bir yeri, kişiyi ya da nesneyi gözümüzde canlandıracak ayrıntılarla anlatır. <i>Köy meydanında yaşlı bir çınar vardı. Geniş dalları gölge yapar, yaprakları rüzgârda hışırdardı.</i></li>
+      <li><b>Öyküleyici paragraf:</b> Bir olayı oluş sırasıyla anlatır. <i>Bayram sabahı erkenden kalktık. Önce dedemin elini öptük, sonra komşulara gittik.</i></li>
+      <li><b>Tanıtıcı (bilgilendirici) paragraf:</b> Bir şey hakkında bilgi verir. <i>Hıdırellez, baharın gelişini kutlamak için her yıl 6 Mayıs'ta yapılan bir gelenektir.</i></li>
+    </ul>
+    <div class="mini" data-a="1"><p>Mini soru: "Ninemin evi küçük ama çok sıcaktı. Pencerelerinde kırmızı sardunyalar, mutfağında taze ekmek kokusu vardı." Bu paragraf hangi türdedir?</p><div class="mo"><button>öyküleyici</button><button>betimleyici</button><button>tanıtıcı</button></div><div class="mfb">Ev, gözümüzde canlanacak ayrıntılarla anlatılıyor: betimleyici paragraf.</div></div>
   </div>
   <div class="box konu">
     <h3>Konuşurken çoklu ortam ögeleri</h3>
@@ -996,6 +1007,9 @@ const OZT=[{t:["Nevruz, baharın gelişinin kutlandığı bir bayramdır.","Her 
  {t:["Mangala, binlerce yıllık bir Türk zekâ oyunudur.","Oyun, üzerinde çukurlar olan bir tahtada oynanır.","Tahtanın rengi kahverengiydi.","Oyuncular taşları sırayla çukurlara dağıtır.","Dedem bu oyunda hep kazanır."],k:[0,1],o:"Mangala, çukurlu bir tahtada oynanan eski bir Türk zekâ oyunudur."}];
 const KD={
  Q:[["kars", "Hangi cümlede benzerlik bildiren \"tıpkı … gibi\" yapısı vardır?", "Kar tıpkı pamuk gibi yağıyordu.", ["Kar dün akşam yağdı.", "Kar yağınca okul tatil oldu.", "Kar dünden daha çok yağdı."], "<b>Tıpkı … gibi</b> benzerlik bildirir."],["kars", "\"Sokaklar bayramda âdeta çiçek bahçesiydi.\" cümlesinde \"âdeta\" ne bildirir?", "benzerlik", ["farklılık", "özet", "amaç"], "<b>Âdeta</b>: sanki, tıpkı."],["kars", "\"Hiç duymamış gibi davrandı.\" cümlesinde benzerlik bildiren yapı hangisidir?", "-mış gibi", ["hiç", "davrandı", "duy-"], "<b>-mış gibi</b> benzerlik bildirir."],["kars", "\"Gökyüzü mavimsi bir renk aldı.\" cümlesinde \"-msi\" eki ne anlam katmıştır?", "maviye benzer, mavimtırak", ["çok mavi", "hiç mavi değil", "mavinin zıddı"], "<b>-msı/-msi</b>: ona benzer."],["kars", "\"Dedem benden ___ kitap okur.\" Karşılaştırma bildiren hangi söz boşluğa gelir?", "çok", ["için", "diye", "ki"], "<b>-den çok</b> karşılaştırma bildirir."],["kars", "\"___ yorgun olsak da bayram ziyaretine gittik.\" Boşluğa hangisi gelir?", "Her ne kadar", ["Kısacası", "Örneğin", "Çünkü"], "<b>Her ne kadar … -se de</b> karşılaştırma ve zıtlık bildirir."],["kars", "\"Kardeşim neredeyse benim kadar uzun.\" cümlesi ne anlatır?", "kardeşimin boyunun benimkine çok yakın olduğunu", ["kardeşimin benden çok uzun olduğunu", "boylarımızın hiç benzemediğini", "kardeşimin çok kısa olduğunu"], "<b>Neredeyse</b>: az kalsın, hemen hemen."],["kars", "\"Hıdırellez, Nevruz'dan farklı olarak mayısta kutlanır.\" cümlesi ne bildirir?", "farklılık", ["benzerlik", "özet", "amaç"], "<b>-den farklı olarak</b> farklılık bildirir."],["kars", "Hangisi bir özet sözüdür?", "uzun lafın kısası", ["tıpkı", "neredeyse", "her ne kadar"], "<b>Uzun lafın kısası</b>: kısacası."],["ozet", "Bir geleneği sınıfta anlatırken sözlerimizi desteklemek için hangisini kullanmak uygun olur?", "konuyla ilgili bir fotoğraf ya da türkü", ["konuyla ilgisiz bir çizgi film", "hiçbir görsel", "başka bir konunun haritası"], "Çoklu ortam ögeleri konuşmayı destekler."],["gelenek", "\"Annem misafirlere ikram için lokum hazırladı.\" cümlesinde \"ikram\" ne anlama geliyor olabilir?", "misafire bir şey sunmak", ["misafiri uğurlamak", "ev temizlemek", "alışveriş yapmak"], "Cümleden tahmin edilir: misafire lokum sunuluyor."],["kesme", "Hangisinde ay adına gelen ek doğru ayrılmıştır?", "Okulumuz 12 Eylül'de açılacak.", ["Okulumuz 12 Eylülde açılacak.", "Okulumuz Eylül'de açılacak.", "Okulumuz eylül'de açılacak."], "Belirli tarih bildiren ay adına gelen ek kesmeyle ayrılır; belirli tarih yoksa ayrılmaz: eylülde."],["kars", "Hangi cümlede benzetme yapılmıştır?", "Bebeğin yanakları elma gibi kırmızıydı.", ["Bebeğin yanakları kırmızıydı.", "Bebek çok güldü.", "Bebek elma yedi."], "<b>elma gibi</b>: yanaklar elmaya benzetilmiştir."],["kars", "Karşılaştırma yaparken iki şeyin hangi yönlerini anlatırız?", "benzer ve farklı yönlerini", ["yalnız adlarını", "yalnız renklerini", "yalnız sayılarını"]],["zamir", "\"Ayşe okula geldi. ___ sınıfa koştu.\" Boşluğa hangi zamir gelir?", "O", ["Biz", "Siz", "Ben"], "Ayşe'nin yerine <b>O</b> kullanılır."],["zamir", "\"Bu kitap benim.\" cümlesinde \"benim\" kimi gösterir?", "konuşan kişiyi", ["dinleyen kişiyi", "başka birini", "kitabı"]],["zamir", "Zamir kullanınca cümlede neyi önleriz?", "aynı ismin tekrarını", ["cümlenin bitmesini", "noktalamayı", "büyük harfi"], "Zamir, aynı ismi tekrar tekrar söylememizi önler."],
+  ["kars","Bir olayı oluş sırasıyla anlatan paragrafa ne denir?","öyküleyici paragraf",["betimleyici paragraf","tanıtıcı paragraf","şiir"]],
+  ["kars","\"Göl kenarındaki kulübenin kırmızı çatısı, yeşil ağaçların arasında parlıyordu.\" Bu cümle hangi paragraf türüne uygundur?","betimleyici",["öyküleyici","tanıtıcı","özet"]],
+  ["kesme","Hangisinde bildirme eki doğru yazılmıştır?","Başkentimiz Ankara'dır.",["Başkentimiz Ankaradır.","Başkentimiz Ankara-dır.","Başkentimiz Ankara dır."]],
   ["kesme","\"Hasan amca + ya\" nasıl yazılır?","Hasan amcaya",["Hasan amca'ya","Hasan Amca'ya","Hasan Amcaya"],"Akrabalık sözü (amca) küçük yazılır ve ekini kesmeyle ayırmayız: <b>Hasan amcaya</b>."],
   ["kesme","Hangisi doğru yazılmıştır?","Ayşe teyzenin bahçesi",["Ayşe Teyze'nin bahçesi","Ayşe teyze'nin bahçesi","ayşe teyzenin bahçesi"],"Akrabalık sözü küçük yazılır, eki bitişik yazılır. Ama unvanda kesme var: Ayşe Hanım'ın."],
   ["gelenek","Mangala nedir?","taşlarla oynanan geleneksel bir akıl oyunu",["bir bahar bayramı","bir tatlı çeşidi","bir gölge oyunu"]],

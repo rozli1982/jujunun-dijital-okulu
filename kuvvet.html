@@ -539,6 +539,12 @@ body.kbd:has(#ap:not([hidden]):not([style*="none"])) #kbdh{display:block}
     <p style="margin-bottom:0">Basit malzemelerle bir dinamometre modeli yapabilirsin: Bir kartonun üstüne lastik ya da yay tutturulur, ucuna kanca olarak bir ataş takılır. Sonra ağırlığı bilinen cisimler asılarak lastiğin uzadığı yerler kartona işaretlenir. Buna <b>ölçekleme</b> denir. Modelini denerken bir sorun görürsen, örneğin lastik çok uzuyorsa daha kalın bir lastik kullanarak modelini geliştirebilirsin. Bilim insanları da modellerini böyle geliştirir!</p>
   </div>
   <div class="box konu noaud">
+    <h3>📋 Ölçümlerini tabloya kaydet</h3>
+    <p>Dinamometreyle yaptığın ölçümleri bir tabloya yazarsan sonuçları kolayca karşılaştırırsın. Bir sütuna cismin adını, diğerine dinamometrede okuduğun değeri birimiyle (N) yaz.</p>
+    <table style="border-collapse:collapse;margin:8px auto;font-size:.95em"><tr><th style="border:2px solid #94a3b8;padding:5px 12px;text-align:center">Cisim</th><th style="border:2px solid #94a3b8;padding:5px 12px;text-align:center">Okunan değer</th></tr><tr><td style="border:2px solid #94a3b8;padding:5px 12px;text-align:center">🍎 Elma</td><td style="border:2px solid #94a3b8;padding:5px 12px;text-align:center">2 N</td></tr><tr><td style="border:2px solid #94a3b8;padding:5px 12px;text-align:center">📕 Kitap</td><td style="border:2px solid #94a3b8;padding:5px 12px;text-align:center">5 N</td></tr><tr><td style="border:2px solid #94a3b8;padding:5px 12px;text-align:center">🎒 Çanta</td><td style="border:2px solid #94a3b8;padding:5px 12px;text-align:center">12 N</td></tr></table>
+    <p style="margin-bottom:0">Tabloya bakınca dinamometreyi en çok çantanın uzattığını, kitabın elmadan 3 N daha fazla değer gösterdiğini hemen görürüz. Sen de evde birkaç eşyayı kendi yaptığın dinamometreyle ölç ve böyle bir tablo hazırla!</p>
+  </div>
+  <div class="box konu noaud">
     <h3>El kantarı da bir dinamometredir</h3>
     <p style="margin-bottom:0">Pazarda sebze ve balık tartmak için kullanılan <b>el kantarının</b> içinde de esnek bir yay vardır. Tartılan cisim kancaya asılınca yay uzar, gösterge hareket eder. Yani el kantarı da <b>bir çeşit dinamometredir</b>.</p>
   </div>
@@ -588,6 +594,10 @@ body.kbd:has(#ap:not([hidden]):not([style*="none"])) #kbdh{display:block}
     <h3>Sanatta sürtünme</h3>
     <p style="margin-bottom:0">Resim yaparken de sürtünmeden yararlanırız. <b>Kurşun kalem, kömür kalem ve pastel boya</b> kâğıda sürtündükçe uçlarından küçük parçalar kâğıtta kalır; çizgi böyle oluşur. Bu yüzden <b>resim kâğıtları</b> farklı pürüzlülükte üretilir: <b>Pürüzlü (dokulu) kâğıt</b> daha çok sürtünme oluşturur, pastel ve kömür kalemin tozunu iyi tutar. <b>Az pürüzlü kâğıt</b> ise ince ve net çizgiler, mürekkepli kalemler için uygundur. <b>Kalem türleri</b> de farklıdır: Yumuşak uçlu kalemler kâğıda sürtündükçe daha çok iz bırakır ve koyu çizer; sert uçlu kalemler daha açık ve ince çizer. Cam gibi çok az pürüzlü, kaygan bir yüzeye kurşun kalemle çizmek ise neredeyse imkânsızdır, çünkü sürtünme çok azdır. Müzikte de sürtünme işe yarar: Keman çalınırken yay tellere sürtünür ve teller titreşerek ses çıkarır.</p>
     <div class="gm mini" data-a="0"><p>Mini soru: Pastel boyayı hangi kâğıt daha iyi tutar?</p><div class="mo"><button>Pürüzlü kâğıt</button><button>Cam gibi kaygan yüzey</button><button>Fark etmez</button></div><div class="mfb">Pürüzlü yüzey daha çok sürtünme oluşturur; boya kâğıda tutunur.</div></div>
+  </div>
+  <div class="box konu noaud">
+    <h3>🌟 Merak ettin mi?</h3>
+    <ul><li>12. yüzyılda yaşamış <b>Hazinî</b>, <i>Mîzânü'l-Hikme</i> adlı kitabında teraziler ve ağırlık ölçme üzerine çalışmıştır.</li><li><b>Bîrûnî</b>, farklı maddelerin aynı hacimdeki ağırlıklarını ölçerek karşılaştırmıştır.</li></ul>
   </div>
   <div class="box pink konu">
     <h3>Tebrikler, konuyu bitirdin!</h3>
@@ -1045,7 +1055,12 @@ const YN=[
  ()=>big("Hassas bir dinamometreyle aynı elmanın ağırlığı İstanbul'da deniz kıyısında ve Erciyes Dağı'nın zirvesinde ölçülüyor. Zirvedeki ölçüm biraz daha küçük çıkıyor. Bunun sebebi nedir?","Ağırlığın Dünya'daki konuma göre değişebilmesi",["Elmanın kütlesinin azalması","Dinamometrenin bozulması","Elmanın soğuyunca küçülmesi"],"Yükseklere çıkınca yer çekimi biraz azalır; ağırlık biraz azalır. Elmanın kütlesi aynı kalır.","kutle"),
  ()=>{const a=R([100,200]),b=R([50,20]);return{kind:"num",q:`Eşit kollu terazinin bir kefesine bir elma, diğer kefesine ${a} g ve ${b} g'lık iki kütle konunca terazi dengeye geldi. Elmanın kütlesi kaç gramdır?`,ans:a+b,unit:"g",exp:`${a} + ${b} = ${a+b} g.`,k:"kutle"}}];
 
-const OLDT=[["Kuvvet ve Nitelikleri",[gKuvvet,gKuvvet,gKuvvet,gEtki],10,8],["Kuvvetin Ölçülmesi",[gOlcme,gDinaOku,gDinaSec],10,10],["Kütle ve Ağırlık",[gKA,gKutleB,gAyAg,gTerazi],10,10],["Sürtünme Kuvveti",[gSurt,gFayda,gArtAz,gSanat],10,8],["Su ve Hava Direnci",[gOrtam,gDirenc],10,8]];
+/* ölçüm sonuçlarını tabloya kaydetme ve karşılaştırma (FB.5.2.1) */
+function dinaTablo(rows){return `<table style="border-collapse:collapse;margin:8px auto;font-size:.95em"><tr><th style="border:2px solid #94a3b8;padding:5px 12px;text-align:center">Cisim</th><th style="border:2px solid #94a3b8;padding:5px 12px;text-align:center">Dinamometrede okunan değer</th></tr>${rows.map(r=>`<tr><td style="border:2px solid #94a3b8;padding:5px 12px;text-align:center">${r[0]}</td><td style="border:2px solid #94a3b8;padding:5px 12px;text-align:center">${r[1]} N</td></tr>`).join("")}</table>`}
+function gDinaTablo(){const C=sh(["🍎 Elma","📕 Kitap","🎒 Çanta","🥛 Süt kutusu","🧸 Oyuncak ayı","⚽ Top"]).slice(0,4);const V=sh([2,3,4,5,6,8,10,12]).slice(0,4);const rows=C.map((c,i)=>[c,V[i]]);const t=R(["max","min","fark"]);
+  if(t==="fark"){const [a,b]=sh([0,1,2,3]).slice(0,2);const d=Math.abs(V[a]-V[b]);const ws=sh([d+1,d+2,Math.max(1,d-1),V[a]+V[b]].filter(x=>x!==d&&x>0)).slice(0,3);return big(`Elif dinamometreyle ölçtüğü değerleri tabloya kaydetti.<div class="mrow">${dinaTablo(rows)}</div><b>${C[a]}</b> ile <b>${C[b]}</b> için ölçülen değerlerin farkı kaç N'dir?`,d+" N",ws.map(x=>x+" N"),`${C[a]}: ${V[a]} N, ${C[b]}: ${V[b]} N. Fark ${Math.max(V[a],V[b])} − ${Math.min(V[a],V[b])} = ${d} N.`,"olcme","Tablodan iki değeri bul.","Büyükten küçüğü çıkar.")}
+  const i=t==="max"?V.indexOf(Math.max(...V)):V.indexOf(Math.min(...V));return big(`Elif dinamometreyle ölçtüğü değerleri tabloya kaydetti.<div class="mrow">${dinaTablo(rows)}</div>Tabloya göre dinamometreyi <b>${t==="max"?"en çok":"en az"}</b> uzatan cisim hangisidir?`,C[i],C.filter((_,j)=>j!==i),`Dinamometrede okunan değer ne kadar büyükse yay o kadar çok uzar. ${C[i]}: ${V[i]} N, tablodaki ${t==="max"?"en büyük":"en küçük"} değer.`,"olcme","Tablodaki sayıları karşılaştır.",t==="max"?"En büyük sayıyı bul.":"En küçük sayıyı bul.")}
+const OLDT=[["Kuvvet ve Nitelikleri",[gKuvvet,gKuvvet,gKuvvet,gEtki],10,8],["Kuvvetin Ölçülmesi",[gOlcme,gDinaOku,gDinaSec,gDinaTablo],10,10],["Kütle ve Ağırlık",[gKA,gKutleB,gAyAg,gTerazi],10,10],["Sürtünme Kuvveti",[gSurt,gFayda,gArtAz,gSanat],10,8],["Su ve Hava Direnci",[gOrtam,gDirenc],10,8]];
 /* konu çizimleri */
 document.querySelectorAll(".fg").forEach(el=>{const t=el.dataset.f;let h="";
   if(t==="arrows")h=figArrows([["İt",3,1],["Çek",5,-1]]);

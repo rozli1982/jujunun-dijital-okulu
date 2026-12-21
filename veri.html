@@ -513,7 +513,7 @@ body.kbd:has(#ap:not([hidden]):not([style*="none"])) #kbdh{display:block}
   <div class="box konu">
     <h3>Kategorik veri ve veri toplama</h3>
     <p>Cevapları <b>sayı değil, grup</b> olan verilere <b>kategorik veri</b> denir: en sevilen renk, meyve, spor dalı ya da okula geliş şekli gibi. Bu ünitede kategorik verilerle çalışacağız.</p>
-    <p style="margin-bottom:0">Veri toplamanın iki yolu vardır: <b>Anket</b> yaparak kişilere soru sorabiliriz ya da <b>gözlem</b> yaparak bakıp sayabiliriz. Okul kapısının önünde durup kaç öğrencinin servisle geldiğini saymak bir gözlemdir. Sonuçların güvenilir olması için yeterince çok ve farklı kişiye sormalıyız.</p>
+    <p style="margin-bottom:0">Veri toplamanın iki yolu vardır: <b>Anket</b> yaparak kişilere soru sorabiliriz ya da <b>gözlem</b> yaparak bakıp sayabiliriz. Okul kapısının önünde durup kaç öğrencinin servisle geldiğini saymak bir gözlemdir. Sonuçların güvenilir olması için yeterince çok ve farklı kişiye sormalıyız. Anket sorusu <b>açık, anlaşılır ve araştırmanın amacına uygun</b> olmalı; soracağımız kişilerin yaşına göre hazırlanmalı. Ankette kişilerin adı, adresi, telefonu gibi <b>kişisel bilgilerini</b> istemeyiz; bu bilgiler gizlidir.</p>
   </div>
 
   <div class="box konu noaud">
@@ -625,7 +625,7 @@ body.kbd:has(#ap:not([hidden]):not([style*="none"])) #kbdh{display:block}
     <div class="box"><h3>🕵️ Yanıltıcı grafik dedektifi</h3><p class="muted" style="margin-top:0">İki okulun öğrenci sayıları: Okul A 312, Okul B 298. Kutucuğa dokun ve grafiğin nasıl değiştiğine bak!</p>
       <div id="msf"></div><label class="tgl"><input type="checkbox" id="msz"> Dikey eksen 0'dan başlasın</label><p id="msout" style="font-weight:700"></p></div>
   </div>
-  <div class="box" id="alibox"><h3>✏️ Alıştırmalar</h3><p class="muted">22 soru. Cevabını yaz, <b>Kontrol et</b>'e bas. Takılırsan önce 💡 İpucu 1'e, sonra İpucu 2'ye bak. İlk denemede doğru bilirsen ⭐ kazanırsın!</p>
+  <div class="box" id="alibox"><h3>✏️ Alıştırmalar</h3><p class="muted">23 soru. Cevabını yaz, <b>Kontrol et</b>'e bas. Takılırsan önce 💡 İpucu 1'e, sonra İpucu 2'ye bak. İlk denemede doğru bilirsen ⭐ kazanırsın!</p>
     <div class="alinav" id="alinav"></div><div id="aliq"></div></div>
   <div class="row"><span></span><button class="big" data-go="oyunlar">Oyunlara geç →</button></div>
 </section>
@@ -966,7 +966,7 @@ function gKarar(){const L=[
   ()=>{const D=dataset(4,4,14);const s=D.V.reduce((x,y)=>x+y,0);return mc(`Bir sınıfta ${s} öğrenci var. ${D.t} anketinde ${D.L[0]} seçeneğini ${D.V[0]} kişi seçti. Can "Sınıfın yarısından fazlası ${D.L[0]} seçti." diyor. Can haklı mı?`,D.V[0]*2>s?"Evet, haklı":"Hayır, haklı değil",[D.V[0]*2>s?"Hayır, haklı değil":"Evet, haklı","Karar verilemez"],`Yarısı ${s/2} kişi eder. ${D.V[0]} ${D.V[0]*2>s?"bundan fazla":"bundan fazla değil"}.`,{k:"yorum"})}];
   return R(L)()}
 const DY=[["Çetelede her çapraz çizilmiş grup 5'i gösterir.",1,"Dört dikey çizgi ve bir çapraz çizgi: 5."],["Sütun grafiğinde sütunların genişlikleri farklı olabilir.",0,"Sütunlar eşit genişlikte çizilir; sadece yükseklikleri farklıdır."],["Sıklık, bir seçeneğin kaç kez seçildiğini gösterir.",1,"Sıklık = tekrar sayısı."],["Sütun grafiğinde en kısa sütun, en çok seçilen seçeneği gösterir.",0,"En çok seçilen, en uzun sütundur."],
- ["Grafiğin bir başlığı olmalıdır.",1,"Başlık, grafiğin neyi gösterdiğini anlatır."],["Sadece 3 kişiye sorarak bütün okul hakkında karar verebiliriz.",0,"Az kişiye sorulan sorunun sonucu herkesi temsil etmez."],["Göz rengi kategorik bir veridir.",1,"Cevaplar sayı değil, gruptur."],["Şekil grafiğinde anahtar, bir şeklin kaç kişiyi gösterdiğini söyler.",1,"Anahtarı okumadan grafik doğru okunamaz."],["Veri toplamak için anket ya da gözlem yapılabilir.",1,"İkisi de veri toplama yöntemidir."],["Sütun grafiğinde dikey eksen her zaman 0'dan başlamalıdır.",1,"Başlamazsa farklar olduğundan büyük görünür ve yanıltıcı olur."]];
+ ["Grafiğin bir başlığı olmalıdır.",1,"Başlık, grafiğin neyi gösterdiğini anlatır."],["Sadece 3 kişiye sorarak bütün okul hakkında karar verebiliriz.",0,"Az kişiye sorulan sorunun sonucu herkesi temsil etmez."],["Göz rengi kategorik bir veridir.",1,"Cevaplar sayı değil, gruptur."],["Şekil grafiğinde anahtar, bir şeklin kaç kişiyi gösterdiğini söyler.",1,"Anahtarı okumadan grafik doğru okunamaz."],["Veri toplamak için anket ya da gözlem yapılabilir.",1,"İkisi de veri toplama yöntemidir."],["Sütun grafiğinde dikey eksen 0'dan başlamazsa sütunlar arasındaki farklar olduğundan büyük görünebilir.",1,"Başlamazsa farklar olduğundan büyük görünür ve yanıltıcı olur."]];
 function gDY(){const x=R(DY);return dyh(x[0],!!x[1],x[2],{k:R(["yorum","sutun","cetele"])})}
 const YN=[
  ()=>{const D=dataset(4,3,15);const fig=figBars(D.L,D.V,{title:D.t});const i=0,j=1;return{kind:"num",q:`Sınıftaki öğrencilere "${D.t.toLowerCase()} nedir?" diye soruldu.${fig}${D.L[i]} ve ${D.L[j]} seçeneklerini seçenlerin toplamı kaçtır?`,ans:D.V[i]+D.V[j],exp:`${D.V[i]} + ${D.V[j]} = ${D.V[i]+D.V[j]}.`,k:"sutun"}},

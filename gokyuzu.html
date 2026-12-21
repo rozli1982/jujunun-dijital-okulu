@@ -651,11 +651,15 @@ body.kbd:has(#ap:not([hidden]):not([style*="none"])) #kbdh{display:block}
   <div class="box konu">
     <h3>Hacim nedir?</h3>
     <div class="fg gm" data-f="cubes"></div>
-    <p style="margin-bottom:0">Bir cismin uzayda kapladığı yere <b>hacim</b> denir. Güneş'in hacmi Dünya'nınkinden çok büyüktür çünkü çok daha fazla yer kaplar. Hacim birimleri santimetreküp ve metreküptür. Kenarları 1 santimetre olan küçük bir küpün hacmi 1 santimetreküptür. Yukarıdaki yapıda 12 küçük küp var, yani hacmi 12 santimetreküptür.</p>
+    <p style="margin-bottom:0">Bir cismin boşlukta kapladığı yere <b>hacim</b> denir. Güneş'in hacmi Dünya'nınkinden çok büyüktür çünkü çok daha fazla yer kaplar. Hacim birimleri santimetreküp ve metreküptür. Kenarları 1 santimetre olan küçük bir küpün hacmi 1 santimetreküptür. Yukarıdaki yapıda 12 küçük küp var, yani hacmi 12 santimetreküptür.</p>
   </div>
   <div class="box konu">
     <h3>Hep birlikte hareket</h3>
     <p style="margin-bottom:0">Güneş, Dünya ve Ay'ın hareketlerini bir model ile gösterebiliriz. Güneş ortada kendi etrafında döner. Dünya hem kendi etrafında döner hem de Güneş'in etrafında dolanır. Ay ise hem kendi etrafında döner, hem Dünya'nın etrafında dolanır, hem de Dünya ile birlikte Güneş'in etrafında dolanır. Atölye bölümündeki simülatörde bu dansı izleyebilirsin!</p>
+  </div>
+  <div class="box konu noaud">
+    <h3>🌟 Merak ettin mi?</h3>
+    <ul><li>Ay, Dünya'ya en yakın olduğu sırada dolunay evresindeyse her zamankinden biraz daha büyük ve parlak görünür; buna <b>süper Ay</b> denir. En uzaktayken görülen dolunaya ise <b>mikro Ay</b> denir.</li><li>Eski Türkler yılları on iki hayvanın adıyla sayan <b>On İki Hayvanlı Türk Takvimi</b>'ni kullanmıştır.</li><li><b>Battani</b> yılın uzunluğunu çok doğru hesaplamış, <b>Fergani</b> de yazdığı gök bilimi kitabıyla yüzyıllarca kaynak olmuştur.</li></ul>
   </div>
   <div class="box pink konu">
     <h3>Tebrikler, konuyu bitirdin!</h3>
@@ -1068,7 +1072,7 @@ const EVREB=[["Ay'ın evreleri neden oluşur?","Ay'ın Güneş'ten aydınlanan y
  ["İlk Dördün'den yaklaşık bir hafta sonra Ay hangi evrede olur?","Dolunay",["Yeni Ay","Son Dördün","Hilal"],"Ana evreler arasında yaklaşık 7 gün vardır: Yeni Ay → İlk Dördün → Dolunay → Son Dördün."]];
 const BOYUT=[["Güneş, Dünya ve Ay'ı büyükten küçüğe doğru sıralayan seçenek hangisidir?","Güneş > Dünya > Ay",["Dünya > Güneş > Ay","Ay > Dünya > Güneş","Güneş > Ay > Dünya"],"Güneş en büyük, Ay en küçüktür."],
  ["Dünya'nın çapı Ay'ın çapının yaklaşık kaç katıdır?","4 katı",["109 katı","2 katı","50 katı"],"Dünya'nın çapı Ay'ınkinin yaklaşık 4 katıdır."],
- ["Bir cismin uzayda kapladığı yere ne denir?","Hacim",["Kütle","Ağırlık","Sıcaklık"],"Hacim, bir cismin kapladığı yerdir. Birimleri cm³ (santimetreküp) ve m³ (metreküp) gibi birimlerdir."],
+ ["Bir cismin boşlukta kapladığı yere ne denir?","Hacim",["Kütle","Ağırlık","Sıcaklık"],"Hacim, bir cismin kapladığı yerdir. Birimleri cm³ (santimetreküp) ve m³ (metreküp) gibi birimlerdir."],
  ["Aşağıdakilerden hangisi bir hacim birimidir?","cm³",["kg","°C","N"],"cm³ ve m³ hacim birimleridir. kg kütle, °C sıcaklık, N kuvvet birimidir."],
  ["Ay bir bezelye kadar olsaydı Dünya hangisi kadar olurdu?","Bir ceviz",["Bir kum tanesi","Bir ev","Bir kamyon"],"Dünya'nın çapı Ay'ınkinin yaklaşık 4 katıdır: bezelye ↔ ceviz gibi."],
  ["Dünya bir nohut kadar olsaydı Güneş'i hangisiyle modelleyebilirdik?","Bir pilates topu",["Bir mercimek","Bir nohut","Bir ceviz"],"Güneş'in çapı Dünya'nınkinin yaklaşık 109 katıdır; nohut ↔ dev bir top."],
@@ -1128,7 +1132,7 @@ const YN=[
  ()=>big("Uzay haberlerinde 'Ay'da su bulundu.' yazıyor. Emre 'Ay'da göller var demek!' diyor. Emre'nin düşüncesi neden yanlıştır?","Ay'da su, kutuplardaki karanlık kraterlerde buz hâlinde bulunmuştur; sıvı göller yoktur",["Ay'da hiç su bulunmamıştır","Ay'daki su buhar olarak gökyüzündedir","Ay'da denizler ve okyanuslar vardır"],"Ay'ın yüzeyinde sıvı su yoktur; su, Güneş ışığı almayan kutup kraterlerinde buz hâlindedir.","ay"),
  ()=>{const a=ri(3,5),b=ri(2,3),c=ri(2,3);return{kind:"num",q:`Ali, 1 cm³'lük küplerle ${a} küp uzunluğunda, ${b} küp genişliğinde ve ${c} kat yüksekliğinde bir yapı yaptı. Yapının hacmi kaç cm³'tür?`,ans:a*b*c,unit:"cm³",exp:`${a} × ${b} × ${c} = ${a*b*c} küp = ${a*b*c} cm³.`,k:"boyut"}}];
 
-const OLDT=[["Güneş",[gGunes,gArac,gDY],10,8],["Ay",[gAy,gAy,gAyEk,gDYAy],10,8],["Ay'ın Evreleri",[gEvreAd,gEvreResim,gEvreSonra,gEvreB,gKonumAd],10,10],["Dönme ve Dolanma",[gHareket],10,8],["Büyüklük ve Hacim",[gBoyut,gBoyut,gBoyut,gBoyut,gKup],8,8]];
+const OLDT=[["Güneş",[gGunes,gArac,gDY],10,8],["Ay",[gAy,gAy,gAyEk,gDYAy],10,8],["Ay'ın Evreleri",[gEvreAd,gEvreResim,gEvreSonra,gEvreB,gKonumAd],10,10],["Dönme ve Dolanma",[gHareket],10,8],["Büyüklük ve Hacim",[gBoyut,gBoyut,gBoyut,gBoyut,gBoyut],8,8]];
 /* konu çizimleri */
 document.querySelectorAll(".fg").forEach(el=>{const t=el.dataset.f;let h="";
   if(t==="phases")h=`<div class="phs">${[0,1,2,3,4,5,6,7].map(p=>`<div>${figMoon(p,58)}<small>${PH[p]}</small></div>`).join("")}</div>`;

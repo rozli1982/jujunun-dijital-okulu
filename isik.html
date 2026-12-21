@@ -531,7 +531,7 @@ body.kbd:has(#ap:not([hidden]):not([style*="none"])) #kbdh{display:block}
   </div>
   <div class="box konu">
     <h3>Delikli karton deneyi</h3>
-    <p style="margin-bottom:0">Üç kartonun ortasına aynı yükseklikte birer delik açalım ve kartonları arka arkaya dizelim. En arkaya yanan bir mum koyalım. Delikler <b>aynı doğru üzerindeyse</b> mumun ışığını görebiliriz. Kartonlardan birini biraz kaydırırsak ışık artık gözümüze ulaşamaz ve mumu göremeyiz. Bu deney, ışığın doğrusal yayıldığını gösterir.</p>
+    <p style="margin-bottom:0">Üç kartonun ortasına aynı yükseklikte birer delik açalım ve kartonları arka arkaya dizelim. En arkaya yanan bir mum koyalım. Delikler <b>aynı doğru üzerindeyse</b> mumun ışığını görebiliriz. Kartonlardan birini biraz kaydırırsak ışık artık gözümüze ulaşamaz ve mumu göremeyiz. Bu deney, ışığın doğrusal yayıldığını gösterir. Aynı şeyi bir boruyla da deneyebilirsin: Düz bir borunun içinden yanan mumu görürsün; boruyu bükersen artık göremezsin. Işık bükülmüş borunun içinden geçemez, çünkü <b>doğrusal</b> yayılır.</p>
   </div>
   <div class="box konu noaud">
     <h3>Optik biliminin mimarı: İbnülheysem ve karanlık oda</h3>
@@ -563,12 +563,20 @@ body.kbd:has(#ap:not([hidden]):not([style*="none"])) #kbdh{display:block}
     <div class="fg gm" data-f="golge"></div>
     <p style="margin-bottom:0">Işık doğrusal yayıldığı için, yoluna çıkan <b>opak</b> bir cismin etrafından dolaşamaz. Opak cisim ışığın yolunu keser ve arkasında ışık ulaşmayan karanlık bir bölge oluşur. Bu karanlık bölgeye <b>tam gölge</b> denir. Gölge oluşması için bir ışık kaynağı, ışığı geçirmeyen bir cisim ve gölgenin düştüğü bir yüzey, yani perde gerekir. Gölgenin şekli, ışığın yolunu kesen cismin şekline benzer. Saydam maddeler belirgin bir gölge oluşturmaz. <b>Tam gölgeyi opak cisimler oluşturur.</b></p>
   </div>
+  <div class="box konu noaud">
+    <h3>✏️ Kendin çiz: ışın ve tam gölge</h3>
+    <p style="margin-bottom:0">Bir kâğıda solda küçük bir daire (ışık kaynağı), ortada dik bir çizgi (opak cisim), sağda uzun bir çizgi (perde) çiz. Cetvelle ışık kaynağından cismin <b>üst ucuna</b> bir doğru çiz ve perdeye kadar uzat. Aynısını cismin <b>alt ucu</b> için yap. Perdede iki doğrunun arasında kalan bölgeyi karala: işte <b>tam gölge</b>! Sonra cismi kaynağa yaklaştırıp yeniden çiz; gölgenin büyüdüğünü göreceksin.</p>
+  </div>
   <div class="box konu">
     <h3>Gölgeyi büyütüp küçültelim</h3>
     <div class="fg gm" data-f="degis"></div>
     <p>Perde (ekran) aynı yerde <b>sabit tutulduğunda</b> tam gölgenin büyüklüğü bazı değişkenlere bağlıdır. Cisim <b>ışık kaynağına yaklaştırılırsa</b> gölge büyür, ışık kaynağından uzaklaştırılırsa gölge küçülür. Daha <b>büyük bir cisim</b> kullanılırsa gölge de büyür. Cismin rengi ise gölgenin büyüklüğünü değiştirmez.</p>
     <p style="margin-bottom:0">Bunu bir deneyle araştırırken sadece bir şeyi değiştiririz; buna <b>bağımsız değişken</b> denir. Ölçtüğümüz sonuç, yani gölgenin büyüklüğü <b>bağımlı değişkendir</b>. Diğer her şeyi sabit tutarız; bunlar da <b>kontrol edilen değişkenlerdir</b>.</p>
     <div class="gm mini" data-a="0"><p>Mini soru: Cisim ışık kaynağına yaklaştırılırsa gölge ne olur?</p><div class="mo"><button>Büyür</button><button>Küçülür</button><button>Değişmez</button></div><div class="mfb">Cisim daha çok ışığı keser, gölge büyür.</div></div>
+  </div>
+  <div class="box konu noaud">
+    <h3>🌟 Merak ettin mi?</h3>
+    <ul><li>Sivas'taki <b>Divriği Ulu Camii</b>'nin kapısında, günün belli saatlerinde güneş ışığının oluşturduğu gölge, namaz kılan bir insan silüetine benzer.</li><li><b>Güneş saatleri</b>, bir çubuğun gölgesinin yönüne ve boyuna bakarak zamanı gösterir: ışık doğrusal yayıldığı için gölge, Güneş'in konumuna göre yer değiştirir.</li></ul>
   </div>
   <div class="box pink konu">
     <h3>Tebrikler, konuyu bitirdin!</h3>
@@ -934,7 +942,7 @@ const GOL=[["Tam gölge nasıl oluşur?","Opak bir cismin ışığın yolunu kap
 const DEG=[["Opak cisim ışık kaynağına yaklaştırılırsa tam gölgenin boyu nasıl değişir?","Büyür",["Küçülür","Değişmez","Kaybolur"],"Cisim kaynağa yaklaştıkça daha fazla ışığı keser; gölge büyür."],
  ["Opak cisim ışık kaynağından uzaklaştırılıp perdeye yaklaştırılırsa tam gölge nasıl değişir?","Küçülür",["Büyür","Değişmez","Renk değiştirir"],"Cisim perdeye yaklaştıkça gölgesi cismin boyuna yaklaşır, küçülür."],
  ["Işık kaynağı ve perde sabitken daha büyük bir cisim kullanılırsa tam gölge nasıl değişir?","Büyür",["Küçülür","Değişmez","Yarıya iner"],"Büyük cisim daha çok ışığı keser; gölge büyür."],
- ["Tam gölgenin büyüklüğünü aşağıdakilerden hangisi etkilemez?","Cismin rengi",["Cismin büyüklüğü","Cismin ışık kaynağına uzaklığı","Işık kaynağının cisme uzaklığı"],"Opak cismin rengi gölgenin büyüklüğünü değiştirmez."],
+ ["Tam gölgenin büyüklüğünü aşağıdakilerden hangisi etkilemez?","Cismin rengi",["Cismin büyüklüğü","Cismin ışık kaynağına uzaklığı","Perdenin cisme uzaklığı"],"Opak cismin rengi gölgenin büyüklüğünü değiştirmez."],
  ["Bir deneyde sadece cisim ile ışık kaynağı arasındaki uzaklık değiştiriliyor. Bu deneyde değiştirilen (bağımsız) değişken hangisidir?","Cisim ile ışık kaynağı arasındaki uzaklık",["Gölgenin büyüklüğü","Cismin büyüklüğü","Perdenin rengi"],"Deneyde bilerek değiştirdiğimiz şey bağımsız değişkendir."],
  ["Cisim-kaynak uzaklığının gölgeye etkisini araştıran Ayşe'nin deneyinde ölçülen (bağımlı) değişken hangisidir?","Gölgenin büyüklüğü",["Cisim-kaynak uzaklığı","Cismin büyüklüğü","Işık kaynağının türü"],"Sonucunda ölçtüğümüz şey bağımlı değişkendir: gölgenin büyüklüğü."],
  ["Gölgenin büyüklüğüne cisim-kaynak uzaklığının etkisini araştıran bir deneyde hangisi sabit tutulmalıdır?","Cismin büyüklüğü ve perdenin yeri",["Cisim-kaynak uzaklığı","Gölgenin büyüklüğü","Hiçbir şey"],"Doğru sonuç için değiştirdiğimiz şey dışındaki her şey sabit (kontrol edilen) tutulur."]];
@@ -990,7 +998,17 @@ const YN=[
  ()=>big("Deniz gece odasının ışığını yakınca tül perdenin arkasındaki ağacı bulanık görüyor. Tül perde ışık geçirgenliğine göre nasıl bir maddedir?","Yarı saydam",["Saydam","Opak","Işık kaynağı"],"Işığın bir kısmını geçiren, arkasındaki cismi bulanık gösteren maddeler yarı saydamdır.","gecirgen"),
  ()=>big("Ece kamp yaparken gökyüzünde Ay'ı ve yıldızları, yerde kamp ateşini ve el fenerini görüyor. Bunlardan hangisi kendi ışığını üretmez, Güneş'ten gelen ışığı yansıtır?","Ay",["Yıldızlar","Kamp ateşi","El feneri"],"Ay bir ışık kaynağı değildir; Güneş'ten aldığı ışığı yansıtır. Yıldızlar, ateş ve el feneri ışık kaynağıdır.","yayilma")];
 
-const OLDT=[["Işığın Yayılması",[gYay,gKaynak],10,8],["Işık Geçirgenliği",[gMadde,gTekBul,gGec,gKalin],10,8],["Tam Gölge",[gGol,gGolgeVarMi,gSekil],10,8],["Gölgeyi Etkileyen Değişkenler",[gNeOlur,gBuyuk,gDeg],10,10]];
+/* ışın çizimi: görsel tamamlama */
+function gIsinCiz(){const W=420,H=230,cy=115,lx=30,sx=360;let ox,oh,t,yT,tries=0;do{ox=R([110,125,140,160]);oh=R([30,40,50]);t=cy-oh/2;yT=cy+(t-cy)*(sx-lx)/(ox-lx);tries++}while((yT<22||t-yT<32)&&tries<60);
+  const alt=Math.random()<.5;const want=alt?2*cy-yT:yT;const ds=[alt?cy+oh/2:t,alt?yT:2*cy-yT].map(y=>Math.round(y));let ys=[Math.round(want)].concat(ds).filter((y,i,a)=>a.findIndex(z=>Math.abs(z-y)<30)===i);if(ys.length<3)return gIsinCiz();
+  const ord=ys.slice().sort((a,b)=>a-b);const L=["A","B","C"];const ans=L[ord.indexOf(Math.round(want))];const ey=alt?cy+oh/2:t;
+  let s=`<rect x="${sx}" y="10" width="10" height="${H-20}" class="screen"/>`;
+  s+=ln(lx,cy,ox,ey,"ray2",2)+`<line x1="${ox}" y1="${f1(ey)}" x2="${ox+40}" y2="${f1(ey+(ey-cy)*40/(ox-lx))}" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 4"/>`;
+  s+=`<rect x="${ox-6}" y="${f1(t)}" width="12" height="${oh}" rx="2" class="opq"/>`+`<circle cx="${lx}" cy="${cy}" r="11" class="bulb"/>`;
+  s+=ord.map((y,i)=>`<circle cx="${sx+5}" cy="${y}" r="7" fill="#fff" stroke="#1f2550" stroke-width="2"/>`+txt(sx-14,y+4,L[i],"tx b",14)).join("");
+  s+=txt(lx,cy+26,"Işık","tx b",11)+txt(ox,cy+oh/2+16,"Cisim","tx b",11)+txt(sx+5,H-5,"Perde","tx b",11);
+  return big(`Işın, kaynaktan cismin <b>${alt?"alt":"üst"}</b> kenarına kadar çizildi. Işık doğrusal yayıldığına göre bu ışın perdede hangi noktaya ulaşır? Cetvel tutar gibi düşün!<div class="mrow">${svg(W,H,s,"shfig")}</div>`,ans+" noktası",L.filter(x=>x!==ans).map(x=>x+" noktası"),`Işın kaynaktan çıkıp cismin kenarından geçerek dümdüz devam eder ve perdede ${ans} noktasına ulaşır. Cismin öbür kenarından geçen ışınla bu ışının arasında kalan bölge tam gölgedir.`,"golge","Işık doğrusal yayılır: çizgiyi aynı doğrultuda uzat.","Kesik çizgiyi perdeye kadar devam ettir.")}
+const OLDT=[["Işığın Yayılması",[gYay,gKaynak],10,8],["Işık Geçirgenliği",[gMadde,gTekBul,gGec,gKalin],10,8],["Tam Gölge",[gGol,gGolgeVarMi,gSekil,gIsinCiz,gIsinCiz],10,8],["Gölgeyi Etkileyen Değişkenler",[gNeOlur,gBuyuk,gDeg],10,10]];
 /* konu çizimleri */
 document.querySelectorAll(".fg").forEach(el=>{const t=el.dataset.f;let h="";
   if(t==="rays"){let s=`<circle cx="160" cy="100" r="16" class="bulb"/>`;for(let i=0;i<12;i++){const a=i*Math.PI/6;s+=ln(160+22*Math.cos(a),100+22*Math.sin(a),160+90*Math.cos(a),100+90*Math.sin(a),"ray2",2.5)+`<circle cx="${f1(160+90*Math.cos(a))}" cy="${f1(100+90*Math.sin(a))}" r="3" class="rayh"/>`}h=svg(320,200,s,"raysf")}
