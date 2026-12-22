@@ -1408,7 +1408,7 @@ function regSvg(k){const id="yc"+k+(uid++);return `<svg viewBox="${regBox(k)}" a
 function yStop(){if(Y){clearInterval(Y.tm);Y.over=true}}
 function yIntro(){yStop();Y=null;$("#actl").classList.remove("stk");$("#ahud").innerHTML="";$("#am").innerHTML="";amsg("");
   $("#aq").innerHTML="Parçaları haritada doğru yerine <b>sürükle</b>. Sürüklemek zor gelirse önce parçaya <b>dokun</b>, sonra haritada yerine <b>dokun</b>. Önce 7 bölgeyi yerleştir, sonra her bölgenin illerini!";
-  $("#actl").innerHTML=`<div style="font-weight:800">Hangi yapboz?</div><div class="tools" id="ylv">${YLV.map(k=>`<button data-k="${k}" style="${k!=="reg"?`border-left:8px solid ${R[k].c}`:""}">${k==="reg"?"🧩 7 Bölge":R[k].ad+" illeri"}${S.A.yap.dn[k]?" "+"⭐".repeat(S.A.yap.dn[k]):""}</button>`).join("")}</div>
+  $("#actl").innerHTML=`<div style="font-weight:800">Hangi yapboz?</div><div class="tools" id="ylv" style="flex-wrap:wrap;overflow-x:visible">${YLV.map(k=>`<button data-k="${k}" style="${k!=="reg"?`border-left:8px solid ${R[k].c}`:""}">${k==="reg"?"🧩 7 Bölge":R[k].ad+" illeri"}${S.A.yap.dn[k]?" "+"⭐".repeat(S.A.yap.dn[k]):""}</button>`).join("")}</div>
    <p class="muted" style="margin:4px 0 0">Hatasız ve hızlı bitirirsen 3 ⭐ alırsın.</p>`;
   $("#arow").innerHTML="";$("#ylv").onclick=e=>{const b=e.target.closest("button");if(b){yStart(b.dataset.k);$("#ap").scrollIntoView({block:"start"})}}}
 function yHud(){if(!Y)return;const s=Math.round(((Y.end||Date.now())-Y.t0)/1000);$("#ahud").innerHTML=`<span>⏱ ${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}</span><span>🧩 ${Y.done.size} / ${Y.items.length}</span><span>❌ ${Y.err} hata</span>${S.A.yap.tm[Y.k]?`<span class="muted">🏆 En iyi süre: ${Math.floor(S.A.yap.tm[Y.k]/60)}:${String(S.A.yap.tm[Y.k]%60).padStart(2,"0")}</span>`:""}`}
@@ -2039,7 +2039,7 @@ $("#gback").onclick=()=>{inG()?history.back():gbackFn()};
  const _o=openA;openA=function(g){curA=g;_o(g);ap.dataset.intro="1";if(KEYS[g])$("#aq").insertAdjacentHTML("beforeend",`<p class="kbinfo">⌨️ <b>Klavyeyle:</b> ${KEYS[g]} <b>Enter</b> başlatır, <b>Esc</b> oyundan çıkar.</p>`);
   /* açıklama uzunsa da başlamak kolay olsun: en üste Başla (seçmeli oyunlarda seçeneklere götürür) */
   const an=$("#anext"),hasA=!!(an&&an.isConnected),ch=$("#actl").querySelectorAll("button").length;
-  if(hasA||ch){$("#aq").insertAdjacentHTML("afterbegin",`<div class="igo"><button class="big${hasA?"":" noint"}" id="anextT">${hasA?an.textContent:"Başla ⬇"}</button></div>`);
+  if(hasA||ch){$("#aq").insertAdjacentHTML("afterbegin",`<div class="igo"><button class="big${hasA?"":" noint"}" id="anextT">${hasA?an.textContent:"⬇ Aşağıdan seç"}</button></div>`);
    $("#anextT").onclick=()=>{if(hasA){const a=$("#anext");if(a)a.click()}else{const c=$("#actl");c.scrollIntoView({block:"center",behavior:"smooth"});c.classList.add("pulseo");setTimeout(()=>c.classList.remove("pulseo"),1600)}}}};
  const _s=startG;startG=function(i,go){curGi=i;_s(i,go);gp.dataset.intro=go?"0":"1"};
  document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.closest("#ageri,#ggeri,#aback,#gback,.dinle,.noint"))return;if(b.closest("#ap")){if(ap.dataset.intro==="1"&&curA&&S.A[curA]){S.A[curA].p=(S.A[curA].p||0)+1;save()}ap.dataset.intro="0"}if(b.closest("#gp"))gp.dataset.intro="0"},true);
