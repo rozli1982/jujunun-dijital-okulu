@@ -417,6 +417,7 @@ body.kbd:has(#ap:not([hidden]):not([style*="none"])) #kbdh{display:block}
 @media(max-width:600px){.rgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.rstat{padding:8px}.rstat b{font-size:22px}.rgen{font-size:15.5px}.rtab td,.rtab th{font-size:13.5px;padding:6px 4px}.rsec>summary{font-size:16px}.rone{padding:2px 10px 6px}.rone h3{font-size:18px;margin:6px 0 2px}.rone li{font-size:15px;margin:6px 0}.rone .wkgo,.rchip{font-size:13px;padding:2px 8px}}
 #kmap[hidden]{display:none}#kmap input{font:800 20px Nunito,sans-serif;width:100%;min-height:46px;border-radius:12px;border:2px solid var(--line);padding:4px 10px;background:var(--bg);color:var(--ink)}#kmap label{font-weight:800}#kmaps{font-weight:800;color:var(--ok);min-height:20px}#kmap small{color:var(--soft)}
 </style>
+<style>#ap,#gp,#gpick,#exam,#sinav,#wbox{scroll-margin-top:var(--nvh,72px)}</style><script>{const f=()=>{const n=document.querySelector("nav");if(!n)return;const st=getComputedStyle(n).position;document.documentElement.style.setProperty("--nvh",(st==="sticky"||st==="fixed"?n.offsetHeight+6:0)+"px")};addEventListener("DOMContentLoaded",f);addEventListener("load",f);addEventListener("resize",f)}</script>
 <style>#ageri,#ggeri{min-height:0;padding:6px 14px;font-weight:800;border-radius:99px;margin-right:4px}</style>
 <style id="rapsade">
 /* Gelişim raporu: sade görünüm (dolgu renkleri yok, ince çizgiler, tek yazı tipi) */
@@ -502,7 +503,7 @@ body button{min-height:44px!important}#sndT{min-width:44px}button.stars{min-heig
       <text x="134" y="38">KD</text><text x="36" y="38">KB</text><text x="134" y="140">GD</text><text x="36" y="140">GB</text></g>
     </svg>
     <div>
-      <p style="margin-top:0">Haritada <b>yukarısı kuzey (K)</b>, <b>aşağısı güney (G)</b>, <b>sağ doğu (D)</b>, <b>sol batı (B)</b>dır. Bunlar <b>ana yönler</b>dir.</p>
+      <p style="margin-top:0">Haritada <b>yukarısı kuzey (K)</b>, <b>aşağısı güney (G)</b>, <b>sağ doğu (D)</b>, <b>sol batıdır (B)</b>. Bunlar <b>ana yönler</b>dir.</p>
       <p>Arasında kalanlar <b>ara yönler</b>dir: kuzeydoğu (KD), kuzeybatı (KB), güneydoğu (GD), güneybatı (GB).</p>
       <p style="margin-bottom:0"><b>Hafıza cümlesi:</b> Kuzeyden başla, saat yönünde dön: <b>K</b>edi <b>D</b>ondurmayı <b>G</b>örünce <b>B</b>ayıldı. (Kuzey, Doğu, Güney, Batı)</p>
     </div>
@@ -1130,7 +1131,7 @@ function drawBadges(){$("#bdg").innerHTML=RK.map(k=>{const cs=C.filter(c=>c[1]==
   return `<div class="bdg${on?" on":""}" style="--c:${R[k].c}"><b>${on?"🏅 ":""}${R[k].ad}</b>🎨 ${b?"✓":"–"} · 📒 ${n}/${cs.length}</div>`}).join("")}
 function drawPick(){$("#apick").innerHTML=Object.keys(AG).map(g=>{const a=AG[g],r=S.A[g];
   return `<button class="acard" data-a="${g}" style="--ac:${a[3]}"><span class="ai">${a[0]}</span><span class="at"><b>${a[1]}</b><span class="ad">${a[2]}</span><span class="ar">${gAr(r)}</span></span></button>`}).join("");drawBadges();}
-function openA(g){FX.stop();$("#abt").style.display="none";balStop();$("#actl").classList.remove("stk");$("#am").classList.remove("minimap");const A=AG[g];$("#apick").after($("#ap"));$("#apick").style.display="none";$("#bdgw").style.display="none";$("#hzt").style.display="none";$("#ap").style.display="block";$("#at").textContent=A[0]+" "+A[1];Pq=null;yStop();kStop();nStop();({boya:boyaIntro,ded:dedIntro,balon:balIntro,pusula:pIntro,yap:yIntro,kam:kIntro,lab:lbIntro,sep:spIntro,haf:hfIntro,hiz:hzIntro,bil:bmIntro,tren:tnIntro})[g]();$("#ap").scrollIntoView({block:"start"})}
+function openA(g){FX.stop();$("#abt").style.display="none";balStop();$("#actl").classList.remove("stk");$("#am").classList.remove("minimap");const A=AG[g];$("#apick").after($("#ap"));$("#apick").style.display="none";$("#bdgw").style.display="none";$("#hzt").style.display="none";$("#ap").style.display="block";$("#at").textContent=A[0]+" "+A[1];Pq=null;yStop();kStop();nStop();({boya:boyaIntro,ded:dedIntro,balon:balIntro,pusula:pIntro,yap:yIntro,kam:kIntro,lab:lbIntro,sep:spIntro,haf:hfIntro,hiz:hzIntro,bil:bmIntro,tren:tnIntro})[g]();$("#ap").scrollIntoView({block:"start"});{const fx=()=>{const nv=document.querySelector("nav"),nh=nv&&getComputedStyle(nv).position!=="static"?nv.offsetHeight+6:0,t=$("#ap").getBoundingClientRect().top;if(t<nh-2&&t>-60)scrollBy(0,t-nh)};fx();setTimeout(fx,250);setTimeout(fx,700)}}
 function closeA(){$("#abt").style.display="none";document.querySelectorAll(".epop").forEach(x=>x.remove());FX.stop();balStop();yStop();kStop();nStop();toastEl.classList.remove("on");if(B)B.over=true;if(D)D.over=true;$("#ap").style.display="none";$("#apick").style.display="";$("#bdgw").style.display="";$("#hzt").style.display="";drawPick();$("#apick").scrollIntoView({block:"center"})}
 $("#apick").onclick=e=>{const b=e.target.closest("[data-a]");if(b)openA(b.dataset.a)};
 $("#aback").onclick=closeA;
@@ -1227,7 +1228,7 @@ function idCard(t){const c=C[t],k=c[1],un=UN.find(u=>u[0]===c[0]),pl=PL.filter(p
    <li><b>${R[k].ad} Bölgesi</b>'nde, bölgenin ${regPos(t)}.</li><li>${isC(t)?`${COAST[c[0]].split("").map(x=>SEA[x]).join(" ve ")} kıyısında.`:"Denize kıyısı yok."}</li>
    ${un?`<li>${cap(un[1])} ile ünlü.</li>`:""}${pl.length?`<li>Görülecek yer: ${pl.map(p=>p[0]).join(", ")}.</li>`:""}
    <li>Yakınındaki iller: ${nb.map(j=>`${C[j][0]} (${dkl(dirOf(t,j))})`).join(", ")}.</li></ul></div>`}
-const dVal=()=>Math.max(20,100-20*(D.shown-1)-15*D.wrong);
+const dVal=()=>Math.max(20,100-20*(D.shown-1-(D.free||0))-15*D.wrong);
 function dHud(){$("#ahud").innerHTML=`${hearts(Math.max(0,3-D.wrong))}<span>⭐ ${D.score} puan</span>${D.ok?"":`<span>🔎 Bu dosya: ${dVal()} puan</span>`}<span>${DM[D.mode][0]} ${DM[D.mode][1]}</span><span class="muted">🏆 Rekor: ${S.A.ded.best}</span>`}
 function drawClues(){const all=D.ok;$("#actl").innerHTML=`<ol class="clues">${D.cl.slice(0,all?D.cl.length:D.shown).map((x,j)=>`<li${all&&j>=D.shown?' style="opacity:.6"':""}>🔎 ${x}</li>`).join("")}</ol>${!all&&D.shown<D.cl.length?`<button id="dmore">🔍 Yeni ipucu aç (−20 puan)</button>`:""}`;
   const b=$("#dmore");if(b)b.onclick=()=>{if(D.ok||D.over)return;D.shown++;FX.tick();drawClues();dHud()}}
@@ -1237,7 +1238,7 @@ function arrow(svg,i,d){const[x,y]=P(C[i][2],C[i][3]);let vx=0,vy=0;Object.keys(
   g.innerHTML=`<line class="aw" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><path d="M${x2+vx*20},${y2+vy*20}L${x2+px},${y2+py}L${x2-px},${y2-py}Z"/>`;svg.appendChild(g)}
 const clrArw=()=>D.svg.querySelectorAll(".arw").forEach(x=>x.remove());
 function dedCase(){const m=D.mode,easy=m===1?D.n<5:m===2?D.n<3:false,pool=easy?ALL.filter(i=>C[i][4]):ALL,t=pickW(pool,D.used);D.used.add(t);const k=C[t][1];
-  Object.assign(D,{t,cl:clues(t,m),shown:1,wrong:0,ok:false});document.querySelectorAll(".epop").forEach(x=>x.remove());
+  Object.assign(D,{t,cl:clues(t,m),shown:1,wrong:0,free:0,ok:false});document.querySelectorAll(".epop").forEach(x=>x.remove());
   D.svg=trMap($("#am"),{grey:1,tap:dedTap});if(m<3)D.svg.classList.add("names");
   cellsOf(D.svg).forEach(c=>{c.classList.remove("pt","oops");c.classList.toggle("dim",m===1&&C[+c.dataset.i][1]!==k)});
   D.svg.querySelectorAll(".lab").forEach(l=>l.classList.toggle("off",m===1&&l.dataset.r!==k));
@@ -1256,6 +1257,9 @@ function dedEnd(win){const t=D.t;D.ok=true;toastEl.classList.remove("on");setTim
   $("#arow").innerHTML=`<button id="dmx">Seviye değiştir</button><button class="big" id="anext">Sonraki dosya ▶</button>`;$("#dmx").onclick=dedIntro;$("#anext").onclick=()=>{dedCase();$("#ap").scrollIntoView({block:"start"})}}
 function dedTap(i){if(!D||D.over||D.ok||Date.now()-(D.wt||0)<450)return;clrArw();
   if(i===D.t)return dedEnd(true);
+  {const sh=D.cl.slice(0,D.shown),ci=clues(i,D.mode);if((D.mode>1||C[i][1]===C[D.t][1])&&sh.every(x=>ci.includes(x))){D.wt=Date.now();const d=dirOf(i,D.t);mark(D.svg,[{i,b:1}]);if(d)arrow(D.svg,i,d);
+   const more=D.shown<D.cl.length;if(more){D.shown++;D.free=(D.free||0)+1;FX.tick();drawClues()}
+   toast(`🤔 <b>${C[i][0]}</b> ${/[aıouAIOU][^aeıioöuüAEIİOÖUÜ]*$/.test(C[i][0])?"da":"de"} bu ipuçlarına uyuyor, iyi düşündün! Ama gizli il başka${d?`: buradan <b>${dkl(d)}</b>`:""}. ${more?"Sana bedava yeni bir ipucu açtım. ":""}Hakkın gitmedi.`,"g");dHud();return}}
   D.wrong++;D.wt=Date.now();const d=dirOf(i,D.t);mark(D.svg,[{i,b:1}]);flash(D.svg,i);FX.lose(true);
   if(D.wrong>=3)return dedEnd(false);
   if(d)arrow(D.svg,i,d);
@@ -1313,7 +1317,7 @@ function balPop(b){if(!Bn||Bn.over||Bn.paused||Bn.hold||b.popped)return;b.popped
     bmsg(`💥 ${Bn.T.why(i).replace(C[i][0],`<b>${C[i][0]}</b>`)} ✔️`,"g");bHudB();if(Bn.hit>=Bn.goal)balLevelUp();return}
   Bn.lives--;Bn.wr.add(i);ilQ(i,"Balon patlat");b.el.classList.add("bad");FX.lose(true);
   bmsg(`❌ Olmaz! ${Bn.T.why(i).replace(C[i][0],`<b>${C[i][0]}</b>`)}`,"r");bHudB();if(Bn.lives<=0)balOver()}
-function balMiss(b){ilQ(b.i,"Balon patlat");Bn.lives--;Bn.wr.add(b.i);FX.lose(true);mark(Bn.mini,[{i:b.i,b:1}]);
+function balMiss(b){ilQ(b.i,"Balon patlat");/* art arda kaçan balonlar: 2,5 sn içinde ikinci can gitmez */{const nw=Date.now();if(nw-(Bn.mt||0)<2500){Bn.wr.add(b.i);mark(Bn.mini,[{i:b.i,b:1}]);bmsg(`🎈 <b>${C[b.i][0]}</b> ${/[aıouAIOU][^aeıioöuüAEIİOÖUÜ]*$/.test(C[b.i][0])?"da":"de"} kaçtı! İstenen bölgenin balonlarına dokun.`,"r");return}Bn.mt=nw}Bn.lives--;Bn.wr.add(b.i);FX.lose(true);mark(Bn.mini,[{i:b.i,b:1}]);
   bmsg(`🎈 Kaçtı! <b>${C[b.i][0]}</b> balonunu da patlatmalıydın.`,"r");bHudB();if(Bn.lives<=0)balOver()}
 function balLevelUp(){Bn.paused=true;Bn.score+=50;star();Bn.lv++;const gl=Bn.lives<3;Bn.lives=3;
   S.A.balon.lv=Math.max(S.A.balon.lv,Bn.lv);bump("balon",Bn.score);FX.win();cheer(true);confetti();
@@ -1420,7 +1424,7 @@ function yStart(k){yStop();const reg=k==="reg";Y={k,reg,err:0,done:new Set(),sel
     ALL.forEach(i=>{if(C[i][1]!==k){paintC(svg,i,C[i][1]);svg.querySelectorAll(`.cell[data-i="${i}"]`).forEach(c=>c.classList.add("dim"))}});
     Y.items=sh(ALL.filter(i=>C[i][1]===k)).map(String);$("#aq").innerHTML=`🧩 <b>${R[k].ad} Bölgesi</b>'nin ${Y.items.length} ilini haritada yerine yerleştir! (Gri alan)`}
   $("#actl").classList.add("stk");document.documentElement.style.setProperty("--navh",$("nav").offsetHeight+"px");
-  amsg(reg?"Bir bölge parçasını tut ve haritada yerine sürükle.":"Bir il adını tut ve haritada o ilin noktasına sürükle.");
+  amsg((reg?"Bir bölge parçasını tut ve haritada yerine sürükle.":"Bir il adını tut ve haritada o ilin noktasına sürükle.")+(innerWidth<500?" Harita küçük görünüyorsa önce <b>➕ Büyüt</b>e bas.":""));
   $("#arow").innerHTML=`<span></span><button id="ysel">Yapboz değiştir</button>`;$("#ysel").onclick=()=>{yIntro();$("#ap").scrollIntoView({block:"start"})};
   yTray();requestAnimationFrame(()=>fitLab(svg));Y.tm=setInterval(yHud,1000);yHud()}
 function yTray(){const rest=Y.items.filter(v=>!Y.done.has(v)),vis=new Set(Y.reg?rest:rest.slice(0,Y.cap)),show=Y.items.filter(v=>Y.done.has(v)||vis.has(v)),okc=v=>Y.done.has(v)?" ok":"";
