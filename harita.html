@@ -451,7 +451,7 @@ body button{min-height:44px!important}#sndT{min-width:44px}button.stars{min-heig
 </head>
 <body>
 <div class="okulbar" id="okulbar" hidden><a href="./">🏫 Okul ana sayfası</a></div>
-<script>if(/\/(harita|olcu)\.html$/i.test(location.pathname))document.getElementById("okulbar").hidden=false</script>
+<script>if(/^https?:/.test(location.protocol)&&/\/(harita|olcu)\.html$/i.test(location.pathname))document.getElementById("okulbar").hidden=false</script>
 <header class="band"><div class="wrap">
   <div>
     <h1>Juju'nun Harita Macerası</h1>
@@ -778,7 +778,7 @@ function trMap(host,o={}){const id="tm"+(uid++);
   <g class="mk"></g></svg></div>`;
   const svg=host.querySelector("svg"),wr=host.querySelector(".mapwrap"),zb=host.querySelector(".zbs");
   zoomBtn(wr,svg,zb);
-  if(o.tap)svg.addEventListener("click",e=>{const nw=Date.now(),ty=svg.getBoundingClientRect().top;if(nw-(svg._lt||0)<350&&Math.abs(ty-svg._ly)>3)return;const c=e.target.closest("[data-i]");if(c){svg._lt=nw;svg._ly=ty;return o.tap(+c.dataset.i)}
+  if(o.tap)svg.addEventListener("click",e=>{const nw=Date.now(),ty=svg.getBoundingClientRect().top;if(nw-(window.__zbT||0)<600)return;if(nw-(svg._lt||0)<350&&Math.abs(ty-svg._ly)>3)return;const c=e.target.closest("[data-i]");if(c){svg._lt=nw;svg._ly=ty;return o.tap(+c.dataset.i)}
     /* il dışında bir yere (deniz, göl, kıyı) dokunulduysa en yakın ili al (yakınsa) */
     const m=svg.getScreenCTM();if(!m)return;const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());let bi=-1,bd=1e9;
     C.forEach((cc,i)=>{const[x,y]=P(cc[2],cc[3]),d=(x-pt.x)**2+(y-pt.y)**2;if(d<bd){bd=d;bi=i}});if(bi>=0&&bd<28*28){svg._lt=nw;svg._ly=ty;o.tap(bi)}});
@@ -809,7 +809,7 @@ function zoomBtn(wr,svg,zs){let L=1,base=null;const bp=zs.querySelector(".zp"),b
     else{const bw=base.w.endsWith("px")?parseFloat(base.w):wr.clientWidth;svg.style.width=Math.round(bw*L)+"px";svg.style.maxWidth="none";svg.style.maxHeight="none";wr.style.maxHeight="75vh"}
     const LM=(base&&base.cw||wr.clientWidth)<420?4:3;bm.disabled=L===1;bp.disabled=L>=LM;bp.textContent=L===1?"➕ Büyüt":"➕ Daha çok";wr.classList.toggle("zoomed",L>1);
     void wr.offsetWidth;if(L===1){wr.scrollLeft=base.sl;wr.scrollTop=base.st}else{wr.scrollLeft=cx*wr.scrollWidth-wr.clientWidth/2;wr.scrollTop=cy*wr.scrollHeight-wr.clientHeight/2}fitLab(svg)};
-  bp.onclick=()=>{if(!bp.disabled)apply(L+1)};bm.onclick=()=>{if(L>1)apply(1)};
+  bp.onclick=()=>{window.__zbT=Date.now();if(!bp.disabled)apply(L+1)};bm.onclick=()=>{window.__zbT=Date.now();if(L>1)apply(1)};
   /* fareyle sürükleyerek kaydırma (büyütülmüşken); dokunmatikte tarayıcı zaten kaydırır */
   let dr=null,mv=0;
   wr.addEventListener("pointerdown",e=>{if(L===1||e.pointerType==="touch"||e.button!==0||e.target.closest(".zbs"))return;dr={x:e.clientX,y:e.clientY,sl:wr.scrollLeft,st:wr.scrollTop,id:e.pointerId};mv=0;e.preventDefault()});
@@ -1125,10 +1125,6 @@ const toast=(h,c)=>{amsg(h,c);const r=$("#amsg").getBoundingClientRect(),st=$("#
 const paintC=(svg,i,k,cls)=>svg.querySelectorAll(`.cell[data-i="${i}"]`).forEach(c=>{c.classList.add("pt");if(cls)c.classList.add(cls);c.style.setProperty("--pc",R[k].c)});
 const flash=(svg,i)=>svg.querySelectorAll(`.cell[data-i="${i}"]`).forEach(c=>{c.classList.remove("oops");void c.getBoundingClientRect();c.classList.add("oops")});
 /* dar ekranda oyun haritası çok basık kalmasın: en az ~300px yükseklik, gerekirse yatay kaydırma */
-function fitGame(svg){const wr=svg.parentElement,vb=svg.viewBox.baseVal,ar=vb.width/vb.height,W=wr.clientWidth||innerWidth,H=Math.min(innerHeight*.5,320);
-  if(innerWidth<760&&W/ar<H){svg.style.width=Math.round(H*ar)+"px";svg.style.maxWidth="none";svg.style.maxHeight="none";requestAnimationFrame(()=>{wr.scrollLeft=(wr.scrollWidth-wr.clientWidth)/2});
-    wr.insertAdjacentHTML("afterend",'<p class="muted" style="margin:-4px 0 0;text-align:center">↔ Haritayı parmağınla sağa sola kaydır.</p>')}
-  requestAnimationFrame(()=>fitLab(svg))}
 const bump=(g,sc)=>{const nr=sc>S.A[g].best;if(nr)S.A[g].best=sc;save();return nr};
 function drawBadges(){$("#bdg").innerHTML=RK.map(k=>{const cs=C.filter(c=>c[1]===k),n=cs.filter(c=>(S.m[c[0]]||0)>=3).length,b=!!S.BB[k],on=b&&n===cs.length;
   return `<div class="bdg${on?" on":""}" style="--c:${R[k].c}"><b>${on?"🏅 ":""}${R[k].ad}</b>🎨 ${b?"✓":"–"} · 📒 ${n}/${cs.length}</div>`}).join("")}
@@ -1441,12 +1437,12 @@ function ySel(v){Y.sel=Y.sel===v?null:v;$("#tray").querySelectorAll(".yit").forE
   if(Y.sel!=null)amsg(`👉 Şimdi haritada <b>${Y.reg?R[v].ad+" Bölgesi":C[+v][0]}</b>'nin yerine dokun.`)}
 function yMark(l,ms){mark(Y.svg,l);clearTimeout(Y.mt);Y.mt=setTimeout(()=>{if(Y&&Y.svg)Y.svg.querySelector(".mk").innerHTML=""},ms)}
 function yDrop(v,x,y){const el=document.elementFromPoint(x,y),c=el&&el.closest("#am [data-i]");if(!c){toast("Parçayı haritanın üstüne bırak! 🧩","r");return}yPlace(v,+c.dataset.i)}
-function yPlace(v,i){if(!Y||Y.over||Y.done.has(v))return;{const k=v+"/"+i,n=Date.now();if(Y.lk===k&&n-Y.lt<700)return;Y.lk=k;Y.lt=n}const svg=Y.svg;
-  if(Y.reg){if(C[i][1]===v){Y.done.add(v);Y.sel=null;ALL.filter(j=>C[j][1]===v).forEach(j=>paintC(svg,j,v));
+function yPlace(v,i){if(!Y||Y.over||Y.done.has(v))return;{const k=v+"/"+i,n=Date.now();if(i===Y.okI&&n-(Y.okT||0)<600)return;if(Y.lk===k&&n-Y.lt<700)return;Y.lk=k;Y.lt=n}const svg=Y.svg;
+  if(Y.reg){if(C[i][1]===v){Y.done.add(v);Y.okT=Date.now();Y.okI=i;Y.sel=null;ALL.filter(j=>C[j][1]===v).forEach(j=>paintC(svg,j,v));
       const[x,yy]=P(RC[v][0],RC[v][1]);svg.querySelector(".mk").insertAdjacentHTML("beforebegin",`<text class="rlab" x="${x}" y="${yy}">${R[v].ad}</text>`);
       FX.ok();toast(`✔️ <b>${R[v].ad}</b> yerine oturdu!`,"g")}
     else{Y.err++;yLog(v,i);flash(svg,i);FX.lose(true);toast(`❌ Orası <b>${R[C[i][1]].ad}</b> Bölgesi'nin yeri. ${R[v].ad} Bölgesi Türkiye'nin <b>${posL(v)}</b>.`,"r")}}
-  else{const t=+v;if(i===t){Y.done.add(v);Y.sel=null;paintC(svg,t,C[t][1]);const lb=svg.querySelectorAll(".lab")[t];if(lb)lb.classList.add("on");yMark([{i:t,t:"​"}],1200);addM(t,.5);FX.ok();toast(`✔️ <b>${C[t][0]}</b> doğru yerde!`,"g")}
+  else{const t=+v;if(i===t){Y.done.add(v);Y.okT=Date.now();Y.okI=i;Y.sel=null;paintC(svg,t,C[t][1]);const lb=svg.querySelectorAll(".lab")[t];if(lb)lb.classList.add("on");yMark([{i:t,t:"​"}],1200);addM(t,.5);FX.ok();toast(`✔️ <b>${C[t][0]}</b> doğru yerde!`,"g")}
     else{Y.err++;yLog(v,i);flash(svg,i);FX.lose(true);yMark([{i,b:1}],1800);const d=dirOf(i,t);
       toast(C[i][1]!==Y.k?`❌ Orası ${R[C[i][1]].ad} Bölgesi'nde (${C[i][0]}). <b>${C[t][0]}</b> gri alanın içinde!`:`❌ Orası <b>${C[i][0]}</b>. ${C[t][0]}, ${gen(C[i][0])} <b>${d?loc(d):"hemen yanında"}</b>.`,"r")}}
   yTray();yHud();if(Y.done.size===Y.items.length)yWin()}
@@ -1619,7 +1615,7 @@ const spOk=(i,k)=>SPq.mode==="d"?(k==="-"?!isC(i):isC(i)&&COAST[C[i][0]].include
 function spRun(m){nStop();SPq={mode:m,score:0,n:0,ok:0,streak:0,over:false,wr:[],used:new Set(),wait:false};
   const B=m==="d"?SEAB:RK.map(k=>[k,R[k].ad,R[k].c,""]);
   $("#aq").innerHTML=`<div class="spq"><span>${m==="d"?"🌊 Bu il hangi denizin kıyısında? Aşağıdan <b>o denizin sepetine dokun</b>. Denizi yoksa 🏔️ sepetine dokun!":"🗺️ Bu il hangi bölgede? Aşağıdan <b>o bölgenin sepetine dokun</b>!"}</span><button id="spsw">🔄 ${m==="d"?"Bölge sepetlerine geç":"Deniz sepetlerine geç"}</button></div>`;$("#spsw").onclick=()=>{nStop();spRun(m==="d"?"r":"d")};
-  $("#actl").innerHTML=`<div class="tbar"><i id="sptb" style="width:100%"></i></div><div class="bcard" id="spc"></div><div class="bask" id="spb">${B.map((b,j)=>`<button data-k="${b[0]}" style="--c:${b[2]}">${b[3]?`<i>${b[3]}</i>`:""}${b[1]}<span class="muted" style="display:block;font-size:11px">${j+1}</span></button>`).join("")}</div>`;
+  $("#actl").innerHTML=`<div class="tbar"><i id="sptb" style="width:100%"></i></div><div class="bcard" id="spc"></div><div class="bask" id="spb">${B.map((b,j)=>`<button data-k="${b[0]}" style="--c:${b[2]}">${b[3]?`<i>${b[3]}</i>`:""}${String(b[1]).replace("Güneydoğu","Güney&shy;doğu")}<span class="muted" style="display:block;font-size:11px">${j+1}</span></button>`).join("")}</div>`;
   $("#spb").onclick=e=>{const b=e.target.closest("button");if(b)spPick(b.dataset.k)};
   $("#am").classList.add("minimap");SPq.mini=trMap($("#am"),{grey:m==="r"});requestAnimationFrame(()=>fitLab(SPq.mini));
   amsg("Aşağıdaki harita, yerleştirdiğin ilin yerini gösterir.");$("#arow").innerHTML=`<button id="spx">◀ Sepet seçimine dön</button><button id="spq2">Oyundan çık</button>`;$("#spx").onclick=spIntro;$("#spq2").onclick=closeA;
@@ -2020,7 +2016,7 @@ function shortL(){return matchMedia("(max-height:500px) and (orientation:landsca
 try{new MutationObserver(()=>{const b=$("#gnext");if(!b||b.style.visibility!=="visible")return;const r=b.getBoundingClientRect();if(r.bottom>innerHeight&&r.top>0)setTimeout(()=>b.scrollIntoView({block:"nearest",behavior:"smooth"}),250)}).observe($("#gnext"),{attributes:true,attributeFilter:["style"]})}catch(e){}
 /* üst menü sabitse yüksekliği, sabit değilse (kısa ekranda oyun sırasında) 0 */
 function navH0(){const n=$("nav");return getComputedStyle(n).position==="static"?0:n.offsetHeight}
-function focusPlay(){if(!gOpen())return;if(shortL()){const m=[...document.querySelectorAll("#ap .bz, #ap svg.map")].find(x=>x.getClientRects().length&&!x.closest("#am.minimap"));if(!m)return;const r=m.getBoundingClientRect();if(r.top<0)scrollBy(0,r.top-4);else if(r.bottom>innerHeight)scrollBy(0,Math.min(r.bottom-innerHeight+4,r.top-4));return}{const t=$("#ap").getBoundingClientRect().top,nh0=navH0();if(t>nh0+12)scrollBy(0,t-nh0-4)}const m=[...document.querySelectorAll("#ap .bz, #ap svg.map")].find(x=>x.getClientRects().length&&!x.closest("#am.minimap"));if(!m)return;
+function focusPlay(){if(!gOpen())return;if(shortL()){const m=[...document.querySelectorAll("#ap .bz, #ap svg.map")].find(x=>x.getClientRects().length&&!x.closest("#am.minimap"));if(m){const r=m.getBoundingClientRect();if(r.top<0)scrollBy(0,r.top-4);else if(r.bottom>innerHeight){let d=Math.min(r.bottom-innerHeight+4,r.top-4);const a=$("#amsg");if(a&&a.textContent.trim()&&a.getClientRects().length)d=Math.min(d,a.getBoundingClientRect().top-4);if(d>0)scrollBy(0,d)}}{const ab=[...document.querySelectorAll("#spb button")].filter(x=>x.getClientRects().length);if(ab.length){const mb=Math.max(...ab.map(x=>x.getBoundingClientRect().bottom));if(mb>innerHeight){let d=mb-innerHeight+6;const a=$("#amsg");if(a&&a.getClientRects().length)d=Math.min(d,a.getBoundingClientRect().top-4);if(m)d=Math.min(d,m.getBoundingClientRect().top-4);if(d>0)scrollBy(0,d)}}}return}{const t=$("#ap").getBoundingClientRect().top,nh0=navH0();if(t>nh0+12)scrollBy(0,t-nh0-4)}const m=[...document.querySelectorAll("#ap .bz, #ap svg.map")].find(x=>x.getClientRects().length&&!x.closest("#am.minimap"));if(!m)return;
   const r=m.getBoundingClientRect(),nh=navH0(),pw=$("#ap .padw"),ih=innerHeight-(pw&&getComputedStyle(pw).position==="sticky"?pw.offsetHeight:0);if(r.bottom>ih-4){const d=Math.min(r.bottom-ih+8,r.top-nh-8);if(d>0)scrollBy(0,d)}}
 {const _s=startG;startG=function(i,go){_s(i,go);pushG("hz")}}
 $("#aback").onclick=()=>{inG()?history.back():closeA()};
