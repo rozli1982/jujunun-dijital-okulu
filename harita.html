@@ -1439,17 +1439,17 @@ function yTray(){const rest=Y.items.filter(v=>!Y.done.has(v)),vis=new Set(Y.reg?
       if(gh){gh.remove();it.classList.remove("drag");if(ev.type==="pointerup")yDrop(v,ev.clientX,ev.clientY)}else ySel(v)};
     addEventListener("pointermove",mv);addEventListener("pointerup",up);addEventListener("pointercancel",up)}}
 function ySel(v){Y.sel=Y.sel===v?null:v;$("#tray").querySelectorAll(".yit").forEach(x=>x.classList.toggle("sel",x.dataset.v===Y.sel));
-  if(Y.sel!=null)amsg(`👉 Şimdi haritada <b>${Y.reg?R[v].ad+" Bölgesi":C[+v][0]}</b>${Y.reg?"'nin":gen(C[+v][0]).slice(C[+v][0].length)} yerine dokun.`)}
+  if(Y.sel!=null)amsg(`👉 Şimdi haritada <b>${Y.reg?R[v].ad+" Bölgesi":C[+v][0]}</b>${Y.reg?"'nin":gen(C[+v][0]).slice(C[+v][0].length)} yerine dokun.`);else amsg("Seçim kaldırıldı. Yerleştirmek için bir parça seç.")}
 function yMark(l,ms){mark(Y.svg,l);clearTimeout(Y.mt);Y.mt=setTimeout(()=>{if(Y&&Y.svg)Y.svg.querySelector(".mk").innerHTML=""},ms)}
 function yDrop(v,x,y){const el=document.elementFromPoint(x,y),c=el&&el.closest("#am [data-i]");if(!c){toast("Parçayı haritanın üstüne bırak! 🧩","r");return}yPlace(v,+c.dataset.i)}
 function yPlace(v,i){if(!Y||Y.over||Y.done.has(v))return;{const k=v+"/"+i,n=Date.now();if(i===Y.okI&&n-(Y.okT||0)<600)return;if(Y.lk===k&&n-Y.lt<700)return;Y.lk=k;Y.lt=n}const svg=Y.svg;
   if(Y.reg){if(C[i][1]===v){Y.done.add(v);Y.okT=Date.now();Y.okI=i;Y.sel=null;ALL.filter(j=>C[j][1]===v).forEach(j=>paintC(svg,j,v));
       const[x,yy]=P(RC[v][0],RC[v][1]);svg.querySelector(".mk").insertAdjacentHTML("beforebegin",`<text class="rlab" x="${x}" y="${yy}">${R[v].ad}</text>`);
       FX.ok();toast(`✔️ <b>${R[v].ad}</b> yerine oturdu!`,"g")}
-    else{Y.err++;yLog(v,i);flash(svg,i);FX.lose(true);toast(`❌ Orası <b>${R[C[i][1]].ad}</b> Bölgesi'nin yeri. ${R[v].ad} Bölgesi Türkiye'nin <b>${posL(v)}</b>.`,"r")}}
+    else{Y.err++;yLog(v,i);flash(svg,i);FX.lose(true);toast(`❌ Orası <b>${R[C[i][1]].ad}</b> Bölgesi'nin yeri. ${R[v].ad} Bölgesi Türkiye'nin <b>${posL(v)}</b>.${Y.sel===v?" Parça hâlâ seçili, yerini yeniden dene.":""}`,"r")}}
   else{const t=+v;if(i===t){Y.done.add(v);Y.okT=Date.now();Y.okI=i;Y.sel=null;paintC(svg,t,C[t][1]);const lb=svg.querySelectorAll(".lab")[t];if(lb)lb.classList.add("on");yMark([{i:t,t:"​"}],1200);addM(t,.5);FX.ok();toast(`✔️ <b>${C[t][0]}</b> doğru yerde!`,"g")}
     else{Y.err++;yLog(v,i);flash(svg,i);FX.lose(true);yMark([{i,b:1}],1800);const d=dirOf(i,t);
-      toast(C[i][1]!==Y.k?`❌ Orası ${R[C[i][1]].ad} Bölgesi'nde (${C[i][0]}). <b>${C[t][0]}</b> gri alanın içinde!`:`❌ Orası <b>${C[i][0]}</b>. ${C[t][0]}, ${gen(C[i][0])} <b>${d?loc(d):"hemen yanında"}</b>.`,"r")}}
+      toast(C[i][1]!==Y.k?`❌ Orası ${R[C[i][1]].ad} Bölgesi'nde (${C[i][0]}). <b>${C[t][0]}</b> gri alanın içinde!`:`❌ Orası <b>${C[i][0]}</b>. ${C[t][0]}, ${gen(C[i][0])} <b>${d?loc(d):"hemen yanında"}</b>.${Y.sel===v?" Parça hâlâ seçili, yerini yeniden dene.":""}`,"r")}}
   yTray();yHud();if(Y.done.size===Y.items.length)yWin()}
 function yWin(){Y.over=true;Y.end=Date.now();clearInterval(Y.tm);const s=Math.round((Y.end-Y.t0)/1000),n=Y.items.length,lim=Y.reg?0:Math.ceil(n/8);
   const st=Y.err<=lim?3:Y.err<=lim+3?2:1,k=Y.k,old=S.A.yap.dn[k]||0,ob=S.A.yap.tm[k],nb=!ob||s<ob;
@@ -1773,10 +1773,10 @@ drawPick();
 const setNavH=()=>document.documentElement.style.setProperty("--navh",$("nav").offsetHeight+"px");setNavH();addEventListener("resize",setNavH);
 
 /* ===== Oyun sonu penceresi: can/süre bitince ya da oyun tamamlanınca ortada büyük mesaj ===== */
-function endPop(t,good){document.querySelectorAll(".epop").forEach(x=>x.remove());if(!good&&/Can|bitti/.test(t))document.querySelectorAll("#ahud .hearts > span").forEach(s=>s.classList.add("lost"));const nx=$("#anext"),d=document.createElement("div");d.className="epop";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");
+function endPop(t,good){document.querySelectorAll(".epop").forEach(x=>x.remove());if(!good&&/Can|bitti/.test(t))document.querySelectorAll("#ahud .hearts > span").forEach(s=>s.classList.add("lost"));const nx=$("#anext"),d=document.createElement("div");d.className="epop";d._t=Date.now();d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");
   d.innerHTML=`<div class="in"><div class="et ${good?"g":"r"}">${t}</div><div class="eb">${$("#amsg").innerHTML}</div><div class="row">${nx?`<button class="big" id="epn">${nx.textContent}</button>`:""}<button id="epc">${nx?"Kapat":"Tamam"}</button></div></div>`;
   document.body.appendChild(d);const close=()=>d.remove();d.querySelector("#epc").onclick=()=>{close();$("#amsg").scrollIntoView({block:"center"})};
-  const b=d.querySelector("#epn");if(b)b.onclick=()=>{close();nx.click()};d.onclick=e=>{if(e.target===d)close()};(b||d.querySelector("#epc")).focus()}
+  const b=d.querySelector("#epn");if(b)b.onclick=()=>{close();nx.click()};d.onclick=e=>{if(e.target===d){close();const u=document.elementFromPoint(e.clientX,e.clientY),x=$("#anext");if(x&&u&&x.contains(u)&&Date.now()-d._t>=600)x.click()}};(b||d.querySelector("#epc")).focus()}
 const wrapEnd=(f,fn,ms)=>function(...a){const r=f.apply(this,a);const x=fn(...a);if(x)setTimeout(()=>{if($("#ap").style.display!=="none")endPop(x[0],x[1])},ms||450);return r};
 const LOSE="💔 Oyun bitti!",TIME="⏰ Süre bitti!";
 boyaOver=wrapEnd(boyaOver,()=>[LOSE+" Canların bitti.",0]);boyaWin=wrapEnd(boyaWin,()=>[BLV[B.lv]==="all"?"🏆 Bütün Türkiye boyandı!":`🎉 ${R[BLV[B.lv]].ad} Bölgesi tamam!`,1]);
